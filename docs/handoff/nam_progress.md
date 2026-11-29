@@ -22,7 +22,7 @@
 - UK: LTI ≥ 4,5 tối đa 15% số hợp đồng vay mới, FCA FG14/8 (01/10/2014) và FG17/2 (02/2017). ✅
 - Pháp: DSTI ≤ 35%, HCSF D-HCSF-2021-7, 29/09/2021, hiệu lực 01/01/2022, Điều 1(i). ✅
 - Estonia: DSTI ≤ 50%, ngoại lệ 15% mỗi quý, Decree No. 17, bản hiện hành hiệu lực 16/06/2025, §4(2), §6. ✅
-- Việt Nam: CPI 2026 bình quân khoảng **4,5%**, NQ 244/2025/QH15 (13/11/2025), Điều 2 khoản 4. Repo đang dùng 4% → **báo Mạnh**.
+- Việt Nam: CPI 2026 bình quân khoảng **4,5%**, NQ 244/2025/QH15 (13/11/2025), Điều 2 khoản 4. Mạnh chốt giữ 4% làm ngưỡng rời rạc hóa (không phải mục tiêu), xem Ch.2.4.
 - Thu nhập theo ngành 2024: GSO, Báo cáo điều tra lao động việc làm 2024, Biểu 3.4 (trang 37 sách / trang 38 PDF), nghìn đồng/tháng, lao động làm công ăn lương.
 
 ## Sai lệch phát hiện khi đối chiếu Chương 2 (25/11)
@@ -35,7 +35,7 @@ Cần Mạnh xử lý (ngoài phạm vi Nam, không tự sửa):
 - `knowledge_base/README.md` dòng 11 vẫn ghi nguồn ngưỡng nợ là "FCA, ECB, Bank of Finland" và dòng 20 "Nam đối chiếu bản gốc"; thực tế đã đối chiếu xong, nguồn gốc là FCA, HCSF, Eesti Pank.
 - README dòng 21 nói thu nhập theo ngành "chưa trích được tự động"; Nam đã trích tay Biểu 3.4/3.5.
 - `debt_threshold_sources.csv`: cột `verification` cần cập nhật theo `nam_source_verification.csv`.
-- Ngưỡng lạm phát: giữ 4% (bỏ chữ "mục tiêu") hay đổi 4,5%?
+- Ngưỡng lạm phát: Mạnh đã chốt giữ 4% (27/11; bỏ chữ "mục tiêu"; Ch.2.4 đã ghi lý do). Không còn việc mở.
 
 ## Lưu ý còn mở
 - Chưa mở PDF quyết định HCSF 2023 (D-HCSF-2023-2, 2023-6); không đổi con số 35%/20%.

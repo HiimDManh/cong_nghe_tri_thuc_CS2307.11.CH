@@ -83,4 +83,4 @@
 ## Việc cần Mạnh duyệt trước khi ghép slide
 - Số 35 cạnh và 20 nút khớp `configs/bn_expert.yaml` (đã đếm: 35 dòng cạnh, 14 nút dữ liệu + 6 nút tri thức).
 - Slide 6 trích các số từ `reports/bn/expert_params.md`; nếu Mạnh chạy lại `train` làm đổi số, cần cập nhật.
-- Ngưỡng lạm phát 4% giữ nguyên (CPI mục tiêu 2026 là khoảng 4,5%, NQ 244/2025/QH15); slide ghi là "ngưỡng quy ước".
+- Ngưỡng lạm phát: đã chốt 4% (Mạnh, 27/11), là ngưỡng rời rạc hóa quy ước, không phải mục tiêu; CPI 2026 chính thức là khoảng 4,5% (NQ 244/2025/QH15). Slide 6 ghi "ngưỡng 4%/8%" và không gọi là mục tiêu.
