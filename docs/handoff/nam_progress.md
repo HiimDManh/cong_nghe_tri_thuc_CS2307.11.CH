@@ -1,11 +1,11 @@
 # Tiến độ phần việc của Nam (branch `Nam`)
 
-> File để mở lại phiên sau: biết đã xong gì, bắt đầu từ đâu. Cập nhật lần cuối: **25/11/2026**.
+> File để mở lại phiên sau: biết đã xong gì, bắt đầu từ đâu. Cập nhật lần cuối: **29/11/2026**.
 > Phạm vi được sửa: `reports/chapters/02_tri_thuc.md`, `docs/handoff/*`. Không sửa `src/`, `configs/`, `knowledge_base/*.csv`, `models/`, `experiments/`. Không tự gõ số vào báo cáo.
 
 ## Git
-- Branch `Nam` (tách từ `main` tại `8090424`). **Chưa push** (ahead `origin/Nam` 3 commit trước lượt này). Mạnh là owner, quyết định merge.
-- Đã commit: đối chiếu nguồn (`b1509ce`, `e577a75`), nháp Chương 2 (`ddd0a29`). Lượt 25/11 viết lại văn phong Chương 2 và sửa file này, **chưa commit**.
+- Branch `Nam`: đã merge `origin/main`, `origin/Khoi`, `origin/Phuc` (29/11). Mạnh là owner, quyết định merge vào `main`.
+- Lượt 29/11: thêm câu hỏi phản biện, chấm LLM (`samples_for_rating_nam.csv`), slide 4–6 (`nam_slides_draft.md`).
 
 ## Checklist (theo `docs/HANDOFF.md`)
 | Việc | Hạn | Trạng thái |
@@ -14,9 +14,9 @@
 | (COULD) Thu nhập theo ngành VN 2024 (GSO) | 26/11 | ✅ xong (Biểu 3.4, 3.5) |
 | Gửi kết quả đối chiếu cho Mạnh (file/PR) | 25/11 | ⬜ đã commit, chờ push/gửi |
 | Viết Chương 2 `reports/chapters/02_tri_thuc.md` (2.1–2.4) | 28/11 | ✅ nháp đủ 4 mục, đã viết lại giọng văn và đối chiếu với `expert_params.md` + `knowledge_base/README.md` (25/11); còn chờ Mạnh duyệt |
-| ≥ 8 câu hỏi phản biện (cùng Khôi), cuối `docs/handoff/slides_outline.md` hoặc tin nhắn | 29/11 | ⬜ |
-| Chấm tay LLM hồ sơ 0–14 và 45–49 (`experiments/llm_faithfulness/samples_for_rating.csv`, rubric `llm_rating_rubric.md`) | 30/11 | ⬜ |
-| Slide 4–6 (nguồn tri thức, DAG, CPT tri thức + giả định) | 01/12 | ⬜ |
+| ≥ 8 câu hỏi phản biện (cùng Khôi), cuối `docs/handoff/slides_outline.md` | 29/11 | ✅ xong 13 câu kèm hướng trả lời và nguồn số (29/11); chờ Khôi bổ sung, Mạnh duyệt |
+| Chấm tay LLM hồ sơ 0–14 và 45–49 (rubric `llm_rating_rubric.md`) | 30/11 | ✅ xong 60 dòng, `docs/handoff/samples_for_rating_nam.csv` (đúng dữ kiện TB: template 5,00; qwen3.8-27b 4,35; gpt-oss-120b 2,90). Chưa gộp vào file gốc, chờ gửi Mạnh |
+| Slide 4–6 (nguồn tri thức, DAG, CPT tri thức + giả định) | 01/12 | ✅ bản thảo `docs/handoff/nam_slides_draft.md` kèm lời thoại; chờ Phúc ghép `.pptx` |
 
 ## Kết quả đối chiếu nguồn (tóm tắt; chi tiết trong CSV)
 - UK: LTI ≥ 4,5 tối đa 15% số hợp đồng vay mới, FCA FG14/8 (01/10/2014) và FG17/2 (02/2017). ✅
@@ -44,6 +44,6 @@ Cần Mạnh xử lý (ngoài phạm vi Nam, không tự sửa):
 - ĐỪNG sửa config.
 
 ## Bắt đầu phiên sau từ đâu
-1. `git status` trên branch `Nam`; commit; hỏi Nam trước khi push rồi báo Mạnh.
-2. Soạn ≥ 8 câu hỏi phản biện (29/11), chấm LLM (30/11), slide 4–6 (01/12).
+1. `git status` trên branch `Nam`; hỏi Nam trước khi push rồi báo Mạnh.
+2. Nhận phần Khôi/Mạnh góp ý câu hỏi phản biện; gửi `samples_for_rating_nam.csv` và `nam_slides_draft.md` cho Mạnh/Phúc.
 3. Máy chưa có Python/venv; poppler đã cài (`winget`, 25/11).
