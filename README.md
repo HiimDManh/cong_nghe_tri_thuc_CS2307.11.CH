@@ -74,4 +74,4 @@ tests/          pytest
 
 Chạy local: `python -m src.cli app` (chỉ cần `models/*.json` đã commit, không cần dữ liệu Home Credit;
 cài tối thiểu: `pip install -r src/app/requirements.txt`). Triển khai: [docs/DEPLOY.md](docs/DEPLOY.md).
-_Link deploy: (cập nhật sau)._
+_Link deploy: https://congnghetrithuccs230711ch-qqbq3en2jbwbtqmn8q54nj.streamlit.app/

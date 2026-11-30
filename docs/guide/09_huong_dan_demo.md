@@ -74,6 +74,89 @@ Các tab tự cập nhật theo hồ sơ hiện tại, không cần bấm lại 
 | 5. Lời khuyên (LLM) | Nút "Tạo lời khuyên" → 4 mục; nhãn ✅/⚠️; dữ kiện JSON | LLM chỉ diễn đạt, không tự tính |
 | 6. Tri thức & CPT | Chọn nút → nguồn CPT, bảng CPT; bảng lý do từng cạnh; khác biệt so với FICO | Tri thức truy vết được nguồn |
 
+### 2.4. Chú giải chỉ số và ký hiệu
+
+**Thang điểm BN: 300–850**, cùng khoảng với FICO. Điểm được quy đổi từ P(vỡ nợ) do Mạng Bayes tính:
+
+> Điểm = 400 + 75,6 × ln((1 − p) / p), cắt về khoảng [300, 850] (`configs/bn_expert_cpt.yaml`, mục `scoring`).
+
+- Có hai điểm neo: p = 50% ↔ 400 điểm, p = 0,5% ↔ 800 điểm.
+- Cứ thêm khoảng **52 điểm** thì tỷ lệ "trả được / vỡ nợ" (odds) tốt gấp đôi. Chỉ số này gọi là PDO.
+- Điểm cao nghĩa là rủi ro thấp. Đây là điểm **minh họa**, không phải điểm tín dụng chính thức.
+
+| Mức rủi ro | Điểm | P(vỡ nợ) tương ứng |
+|---|---|---|
+| Rất tốt | ≥ 740 | ≤ 1,1% |
+| Tốt | 670–739 | ≈ 1,1–2,7% |
+| Trung bình | 580–669 | ≈ 2,7–8,5% |
+| Kém | 500–579 | ≈ 8,5–21% |
+| Rất kém | 300–499 | > 21% |
+
+Mốc tham khảo: 850 ↔ 0,26%, 400 ↔ 50%, 300 ↔ 79%. Tỷ lệ vỡ nợ chung của quần thể Home Credit khoảng 7,9%.
+
+**Tab Kết quả**
+| Chỉ số | Ý nghĩa |
+|---|---|
+| Điểm BN-Expert-Mono | Điểm 300–850 của Mạng Bayes với hồ sơ đang nhập |
+| Mức rủi ro | Nhãn theo bảng trên |
+| Xác suất vỡ nợ | P(vỡ nợ \| hồ sơ): xác suất hồ sơ này không trả được nợ, theo mô hình |
+| Số ô để Không rõ x/16 | Số ô nhập đang để trống. Rê chuột vào dấu ? để xem số nút BN tương ứng thiếu bằng chứng (x/13). Khi "Không đi làm" thì tổng là 14 ô |
+| Bảng so sánh – FICO | Điểm theo luật cố định của đề tài cũ (trọng số 35/30/15/10/10). Không có xác suất |
+| Bảng so sánh – XGBoost | Mô hình hộp đen trên cùng đầu vào; cùng công thức quy đổi điểm |
+| Biểu đồ yếu tố | Số điểm một yếu tố kéo lên hoặc xuống, **so với một người giống hệt nhưng yếu tố đó ở mức phổ biến**. 🟦 xanh: giúp tăng; 🟧 cam: kéo xuống |
+
+**Tab Đồ thị nhân quả**
+| Ký hiệu | Ý nghĩa |
+|---|---|
+| Nút xanh | Biến học từ dữ liệu (13 đầu vào) |
+| Nút cam | Tri thức chuyên gia (6 nút: lạm phát, chu kỳ kinh tế, mất việc, sức khỏe, chi phí sinh hoạt, hụt dòng tiền) |
+| Nút hồng | Vỡ nợ, hiển thị P(vỡ nợ) |
+| Viền đậm | Nút có bằng chứng, tức người dùng đã nhập |
+| Viền mảnh "Trạng thái (x%)" | Nút chưa biết: trạng thái có khả năng nhất và xác suất hậu nghiệm của nó |
+| Nút cam "P(…) = x%" | Xác suất biến cố xảy ra với hồ sơ này |
+| Mũi tên A → B | A là nguyên nhân trực tiếp của B (có lý do ở tab 6) |
+
+**Tab Suy luận ngược**
+| Chỉ số | Ý nghĩa |
+|---|---|
+| Điểm mục tiêu | Điểm muốn đạt (400–800) |
+| Phương án | Tổ hợp thay đổi do() trên các đòn bẩy điều chỉnh được (thu nhập, trả góp, dư nợ, chi tiêu, lịch sử, tra cứu…). "A → B" là đổi từ mức A sang mức B |
+| Điểm đạt được | Điểm sau khi áp dụng phương án, tính bằng suy luận chính xác |
+| Chi phí (giả định) | Độ khó tương đối (`configs/backward.yaml`), **không phải tiền**. Bảng xếp theo chi phí tăng dần |
+| "tối đa ≈ …" | Mục tiêu không đạt được; điểm cao nhất có thể đạt với mọi đòn bẩy |
+| "Đã đánh giá N tổ hợp" | Số phương án mô hình đã thử |
+| P(mức \| hồ sơ) | Phân phối của đòn bẩy ở những người giống hồ sơ này |
+| P(mức \| hồ sơ, đạt mục tiêu) | Phân phối đó, nhưng chỉ xét những người đạt mục tiêu (suy luận Bayes ngược) |
+| Hệ số nâng (lift) | Tỷ số của hai cột trên. **> 1** là mức này phổ biến hơn ở người đạt mục tiêu, nên là "điều kiện thuận lợi"; **< 1** là ngược lại |
+
+**Tab What-if**
+| Chỉ số | Ý nghĩa |
+|---|---|
+| Điểm khi có biến cố (±Δ) | Điểm mới sau khi bật biến cố; Δ là chênh lệch với điểm gốc |
+| Xác suất vỡ nợ (± điểm %) | P mới; "điểm %" là chênh lệch tuyệt đối (9,2% → 17,1% là +7,9 điểm %). Màu đỏ nghĩa là xấu đi |
+| P(hụt dòng tiền), P(mất việc) | Xác suất của hai nút tri thức sau khi bật biến cố |
+| λ = 0,3 | Tham số giả định: mức truyền của "hụt dòng tiền" sang vỡ nợ. Độ lớn của Δ phụ thuộc λ, nên chỉ đọc hướng và thứ tự |
+
+**Tab Lời khuyên (LLM)**
+| Ký hiệu | Ý nghĩa |
+|---|---|
+| ✅ Trung thành với dữ kiện | Đạt cả 3 kiểm tra tự động |
+| ⚠️ Có điểm chưa khớp dữ kiện | Ít nhất một kiểm tra không đạt; xem "số không có trong dữ kiện" |
+| Số khớp x% | Tỷ lệ con số trong lời khuyên có trong dữ kiện BN gửi (`number_precision`) |
+| Bao phủ x% | Lời khuyên có nhắc đủ điểm, mức rủi ro và yếu tố kéo xuống mạnh nhất không (`fact_coverage`) |
+| nguồn: template / groq (model) · cache | Ai viết lời khuyên; "cache" là lấy lại kết quả đã sinh trước đó |
+
+**Tab Tri thức & CPT**
+| Mục | Ý nghĩa |
+|---|---|
+| Lớp | "dữ liệu" (CPT học từ Home Credit) hoặc "tri thức chuyên gia" (CPT sinh từ `knowledge_base/` + giả định) |
+| Cha | Các nút ảnh hưởng trực tiếp đến nút này |
+| Bảng CPT | Mỗi hàng là một tổ hợp trạng thái cha; mỗi cột là P(trạng thái của nút \| cha); mỗi hàng cộng bằng 1 |
+
+**Một số trạng thái hay gặp:** DSTI = trả góp hằng tháng / thu nhập cá nhân; LTI = tổng dư nợ / thu nhập năm;
+Thu nhập "Nhóm 1–5" = ngũ phân vị thu nhập bình quân đầu người theo GSO 2024 (nhóm 5 cao nhất); Vùng 1/2/3 = đô
+thị lớn / đô thị khác / nông thôn.
+
 ---
 
 ## 3. Kịch bản demo chính (8–10 phút, một hồ sơ xuyên suốt)
