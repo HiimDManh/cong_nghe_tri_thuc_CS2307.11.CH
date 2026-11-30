@@ -10,6 +10,7 @@
 - **Chấm tay LLM:** `python -m src.cli rating` (`src/llm/ratings.py`) → `experiments/llm_rating/` → Bảng 11/11b/11c, Ch.4.11. Đúng dữ kiện: template 5,00 · qwen3.8-27b 4,61 · gpt-oss-120b 2,65 (đã loại 45 dòng bị cờ). α "đúng dữ kiện": Nam–Phúc 0,95; cặp có Khôi 0,13–0,16.
 - **Demo sửa theo QA Khôi:** bộ đếm "Số ô để Không rõ x/16" (theo ô nhập; số nút BN ở help); "Tình trạng việc làm" ra ngoài form → Không đi làm khóa ngay Ngành/Thâm niên/Mất việc; chú thích ô "?" chỉ áp dụng khi bấm Tính điểm. Kiểm bằng AppTest.
 - **Gemini:** model `gemini-3.5-flash-lite` (theo Phúc; Mạnh chưa kiểm – `.env` chưa có key), bỏ phần `thought` ở `client.py`.
+- **Hướng dẫn demo:** `docs/guide/09_huong_dan_demo.md` – chuẩn bị, giao diện, kịch bản chính 6 cảnh (hồ sơ "Nhân viên bán hàng trẻ": 573/Kém) + 6 kịch bản phụ, số mong đợi lấy từ AppTest 30/11; chạy lại nếu `models/` đổi.
 - **Yêu cầu Khôi sửa gấp:** `docs/handoff/khoi_fix_request.md` (chấm lại 15–29, lỗi #7, test mục F, 9 câu cần sửa ở Ch.4, slide 9–15, câu phản biện).
 
 ## Quyết định đã chốt
@@ -54,7 +55,8 @@
 1. (30/11) Push `main` (cần cho deploy); gửi `docs/handoff/khoi_fix_request.md` cho Khôi; nhận lại → chạy lại `cli rating`.
 2. (30/11–01/12) Deploy Streamlit Cloud cùng Phúc (`docs/DEPLOY.md`, Secrets `GROQ_API_KEY`) → điền link Ch.5.4.
 3. (01/12 sáng) Duyệt văn phong Ch.2 (Nam), Ch.4 thảo luận (Khôi), Ch.5 (Phúc); `cli report`; pytest; **trưa 01/12 đóng băng code**.
-4. (01/12) Slide: Khôi 9–15, Mạnh 7–8; Phúc ghép `.pptx`; tập dượt tối 01/12. Nộp + báo cáo 02/12.
+4. (01/12) Tập dượt demo theo `docs/guide/09_huong_dan_demo.md`; điền link deploy vào mục 1.1.
+5. (01/12) Slide: Khôi 9–15, Mạnh 7–8; Phúc ghép `.pptx`; tập dượt tối 01/12. Nộp + báo cáo 02/12.
 
 ## Nhật ký
 - 22/11 – G1 khởi tạo (`9d038ab`, `fc70414`, `d69f56a`); G2 tri thức & dữ liệu, DAG (`3c08196`).
@@ -67,3 +69,4 @@
 - 27/11 – Merge branch `Nam`; cập nhật nguồn nợ theo bản gốc; chốt ngưỡng lạm phát 4%; LLM mặc định qwen3.8-27b; chẩn đoán XGBoost-disc (min_child_weight, không phải early stopping) → bảng 5b, Ch.4.5; push.
 - 30/11 – Rà 3 nhánh nhóm (Nam gộp sẵn Khôi + Phúc); kiểm hồ sơ mẫu, file chấm, số trong câu phản biện, tái hiện lỗi QA bằng AppTest; ghép báo cáo trên nhánh Nam ổn.
 - 30/11 – Merge `origin/Nam` (ff); `cli rating` + Bảng 11, Ch.4.11; sửa demo theo QA Khôi #1–6; Gemini model + lọc thought; sửa Ch.5 (13+6 nút, 5.4, dẫn Bảng 11); `khoi_qa_bugs.csv` UTF-8 + cột xử lý; `khoi_fix_request.md`; 33 test pass.
+- 30/11 – Viết `docs/guide/09_huong_dan_demo.md` (kết quả mong đợi đo bằng AppTest), DEPLOY dùng `LLM_PROVIDER=groq`, cập nhật 06_llm_demo (Gemini, 54 hồ sơ).

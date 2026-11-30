@@ -30,7 +30,7 @@ Vì vậy dự án tách hai việc:
 ## 6.2. Nhà cung cấp LLM (`src/llm/client.py`, `configs/llm.yaml`)
 | Provider | Mô hình mặc định | Cần | Ghi chú |
 |---|---|---|---|
-| Gemini | `gemini-2.5-flash` | `GEMINI_API_KEY` (free tier) | Key gửi qua header `x-goog-api-key`, không đặt trong URL |
+| Gemini | `gemini-3.5-flash-lite` (30/11; `gemini-2.5-flash` trả 404 với key mới – Phúc báo, nhóm chưa tự kiểm) | `GEMINI_API_KEY` (free tier) | Key gửi qua header `x-goog-api-key`, không đặt trong URL; bỏ phần `thought` của Gemini 3.x |
 | Groq | `qwen/qwen3.8-27b` (`reasoning_effort: none`, mặc định từ 27/11 – faithful 94%); so sánh thêm `openai/gpt-oss-120b` (`low`, 72%) | `GROQ_API_KEY` (free tier) | API kiểu OpenAI; `llama-3.3-70b-versatile` đã bị gỡ (11/2026); lỗi 429 tự chờ rồi gọi lại |
 | Ollama | `qwen2.5:7b` | `OLLAMA_HOST` (chạy local) | Không cần Internet |
 | template | – | không | Lời khuyên tất định từ dữ kiện; dùng làm dự phòng và làm mốc |
@@ -79,8 +79,8 @@ Các cơ chế đi kèm:
 - `xgb_disc.json`: XGBoost lưu dạng JSON gốc, không dùng pickle;
 - sinh lại bằng `python -m src.cli train`.
 
-**Hồ sơ mẫu:** `data/samples/profiles.csv`, nạp từ sidebar. Phúc mở rộng lên ~50 hồ sơ theo
-`docs/handoff/phuc_profiles_spec.md`.
+**Hồ sơ mẫu:** `data/samples/profiles.csv` (54 hồ sơ, Phúc), nạp từ sidebar. Kịch bản demo + kết quả mong đợi:
+`09_huong_dan_demo.md`.
 
 **Triển khai:** `docs/DEPLOY.md`. Streamlit Community Cloud, file chính `src/app/streamlit_app.py`, thư viện gọn ở
 `src/app/requirements.txt`, key đặt trong Secrets.

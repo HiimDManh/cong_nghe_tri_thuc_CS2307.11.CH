@@ -9,6 +9,10 @@ Bộ tài liệu **không chứa kết quả thực nghiệm**. Số liệu kế
 đó được script sinh lại mỗi khi chạy thí nghiệm. Việc này tránh việc tài liệu ghi một con số còn báo cáo ghi con số
 khác.
 
+*Ngoại lệ:* tài liệu 9 (hướng dẫn demo) ghi **kết quả mong đợi trên màn hình demo** (chạy 30/11/2026 với
+`models/*.json` hiện tại), để người thao tác biết app đang chạy đúng. Số thực nghiệm trong lời thoại phải khớp
+`reports/results_summary.md`.
+
 ## Mục lục
 | # | Tài liệu | Nội dung | Thời gian đọc |
 |---|---|---|---|
@@ -20,6 +24,7 @@ khác.
 | 6 | [06_llm_demo.md](06_llm_demo.md) | LLM diễn giải, kiểm tra độ trung thành, demo Streamlit, triển khai, bảo mật key | 20 phút |
 | 7 | [07_cong_nghe.md](07_cong_nghe.md) | Công nghệ & thư viện, tái lập, kiểm thử, quy ước code/commit | 15 phút |
 | 8 | [08_thuat_ngu_hoi_dap.md](08_thuat_ngu_hoi_dap.md) | Bảng thuật ngữ Việt–Anh, câu hỏi hội đồng hay gặp và gợi ý trả lời | 20 phút |
+| 9 | [09_huong_dan_demo.md](09_huong_dan_demo.md) | **Hướng dẫn thực hiện demo**: chuẩn bị, giao diện, kịch bản 6 cảnh + 6 kịch bản phụ có kết quả mong đợi, xử lý sự cố | 30 phút + tập dượt |
 
 ## Lộ trình đọc theo người
 | Người | Bắt buộc | Nên đọc |
@@ -28,6 +33,7 @@ khác.
 | **Khôi** (QA, thực nghiệm, chương 4) | 1, 2, 4, 5, 8 | 6 |
 | **Phúc** (demo, LLM, chương 5) | 1, 4 (mục 4.6–4.8), 6, 7, 8 | 2, 5 |
 | **Mạnh** | toàn bộ (để thống nhất câu trả lời khi bảo vệ) | – |
+| **Cả nhóm** (trước buổi báo cáo) | 9 | – |
 
 Tài liệu liên quan:
 - `docs/HANDOFF.md` – việc của từng người, hạn, quy tắc.
