@@ -314,6 +314,14 @@ _Stratified 5-fold × 3 seed (mean ± std trên các fold), Home Credit 307.511 
 - **Hiệu chỉnh.** Mọi mô hình trừ Naive Bayes và TAN có ECE dưới 1%. BN-Expert-Mono có Log-loss
   0.2586, so với 0.2513 của XGBoost.
 
+XGBoost và LightGBM vượt trội vì dữ liệu chủ yếu là dạng bảng, có nhiều quan hệ phi tuyến và tương tác mà cây quyết
+định mô hình hóa trực tiếp. Tuy nhiên, khoảng cách AUC vừa phải không có nghĩa AI luôn thay thế được BN: khi xếp hạng
+rủi ro, chênh lệch nhỏ vẫn có ý nghĩa ở quy mô lớn; khi dự đoán xác suất, cần xét thêm hiệu chỉnh và độ tin cậy. BN có
+AUC thấp hơn do rời rạc hóa và cấu trúc thưa, nhưng bù lại cung cấp cấu trúc nhân quả để giải thích và phân tích what-if.
+
+TAN đạt AUC cao hơn BN-Expert vì học quan hệ phụ thuộc giữa các biến quan sát thay vì bị ràng buộc bởi cấu trúc chuyên
+gia. Tuy vậy, các quan hệ này chủ yếu là tương quan nên TAN không trả lời được câu hỏi can thiệp như “điều gì xảy ra
+nếu người dùng đổi chi tiêu”. Do đó, TAN phù hợp cho phân loại, còn BN-Expert phù hợp cho tư vấn và suy luận ngược.
 
 ### 4.3. Ý nghĩa thống kê (thí nghiệm 3)
 <!-- sinh tự động bởi `python -m src.cli eval tables` – không sửa tay -->
@@ -360,6 +368,14 @@ _DeLong trên dự báo OOF gộp của từng seed, hiệu chỉnh Holm trong m
 - XGBoost thắng mọi mô hình khác ở 15/15 cặp fold.
 - Với n lớn, khác biệt rất nhỏ vẫn có thể "có ý nghĩa thống kê". Vì vậy phải đọc kèm độ lớn hiệu ứng (cột Δ).
 
+Mẫu dữ liệu lớn giúp các sai khác theo fold được kiểm định đáng tin cậy, nhưng ý nghĩa thống kê không đồng nghĩa với
+ý nghĩa thực tế. Vì vậy, kết luận cần dựa trên cả Δ AUC, khoảng tin cậy và hiệu năng hiệu chỉnh, không chỉ p-value. Với
+dữ liệu đủ lớn, một chênh lệch rất nhỏ vẫn có thể "có ý nghĩa" mà chưa chắc mang lại lợi ích tài chính đáng kể.
+
+Hiệu chỉnh Holm cần thiết vì thí nghiệm so sánh nhiều mô hình cùng lúc; nếu kiểm định từng cặp ở mức thông thường, xác
+suất phát hiện sai sẽ tăng. T-test Nadeau–Bengio hiệu chỉnh sai số do các fold giao nhau, tránh coi các lần đánh giá phụ
+thuộc là độc lập. DeLong và Nadeau–Bengio bổ trợ nhau (phân biệt và tái sử dụng fold), nên chỉ kết luận khi cả hai
+phương pháp cùng ủng hộ.
 
 ### 4.4. Thiếu thông tin lúc suy luận (thí nghiệm 4)
 <!-- sinh tự động bởi `python -m src.cli eval tables` – không sửa tay -->
@@ -426,6 +442,16 @@ _Mô hình được học trên dữ liệu ĐẦY ĐỦ; chỉ che lúc suy lu�
 - Nguyên nhân: cấu trúc chuyên gia thưa. Khi mất biến mạnh nhất, thông tin từ học vấn, tuổi, ngành chỉ đến nút Vỡ
   nợ qua vài đường gián tiếp. Đây là cái giá của một cấu trúc dễ giải thích.
 
+Kết quả che ngẫu nhiên cho thấy mạng Bayes dễ điền biến thiếu qua phân bố biên hoặc marginal hơn các mô hình dùng nhánh
+NaN đặc biệt. Với demo, việc người dùng để trống các ô không nên bị hiểu là giá trị xấu; mô hình có thể vẫn trả về dự báo
+trung bình nhưng độ bất định cần được trình bày rõ. Điều này đặc biệt quan trọng với người trẻ, người mới làm việc hoặc
+hồ sơ mới chỉ có ít thông tin.
+
+Trái lại, thiếu có cấu trúc là kịch bản khó hơn che ngẫu nhiên. Khi mất điểm tín dụng ngoài hoặc lịch sử tín dụng, các
+mô hình học trực tiếp có thể nắm mối liên hệ với biến còn lại và duy trì phân biệt tốt. Mạng chuyên gia lại phụ thuộc vào
+đường truyền trong DAG; mất một biến quan trọng làm cấu trúc thưa của BN truyền rất ít thông tin xuống nút Vỡ nợ. Vì
+vậy, tính thiếu thông tin cần được kết hợp với người dùng khảo sát: không có dữ liệu không đồng nghĩa BN luôn tốt hơn,
+đặc biệt nếu biến còn lại không đủ để mô tả hồ sơ.
 
 ### 4.5. Dữ liệu ít (thí nghiệm 5)
 <!-- sinh tự động bởi `python -m src.cli eval tables` – không sửa tay -->
@@ -529,6 +555,14 @@ _Mô hình được học trên dữ liệu ĐẦY ĐỦ; chỉ che lúc suy lu�
 _ES = early stopping (100 vòng, val nội bộ 10% train); no ES = 500 cây cố định; mcw = min_child_weight (ngưỡng TỔNG hessian mỗi lá). best_iter, split_nodes: trung vị qua 5 fold; feasible_cols: số cột one-hot mà cả hai nhánh đạt tổng hessian ≥ mcw tại tỷ lệ nền. Chỉ để chẩn đoán – bảng learning curve chính thức giữ nguyên._
 
 
+BN-Expert phải học nhiều ô CPT nhưng dữ liệu không phân bố đều cho mọi tổ hợp cha. Khi dữ liệu ít, ước lượng cục bộ dễ
+dao động hoặc lùi về prior, trong khi LR và Naive Bayes có ít tham số hơn nên ổn định hơn. Ràng buộc đơn điệu giúp
+BN-Expert-Mono khôi phục một phần hiệu năng vì loại bỏ các cặp trạng thái trái tri thức, làm việc học bớt phụ thuộc vào
+dữ liệu của từng tổ hợp.
+
+Hướng khắc phục dài hạn là tham số hóa CPT cho nút nhiều cha bằng noisy-OR, logistic hoặc mô hình tuyến tính log-odds.
+Cách này chia sẻ thông tin giữa các tổ hợp cha, giảm số tham số cần học và giữ cấu trúc nhân quả, nhưng cần kiểm soát
+để không làm mất ràng buộc đơn điệu hay tạo tương tác trái tri thức.
 
 ### 4.6. Dịch chuyển theo ngành (thí nghiệm 6)
 <!-- sinh tự động bởi `python -m src.cli eval tables` – không sửa tay -->
@@ -581,6 +615,14 @@ _LOSO: học trên 9 nhóm ngành, kiểm tra trên nhóm còn lại; in-dist: d
   với Naive Bayes, so với 0.0085 của BN-Expert-Mono. Trạng thái chưa gặp ở nút con làm
   méo tỷ số hợp lý.
 
+CPT dạng bảng chỉ hoạt động tốt khi tổ hợp trạng thái cha đã xuất hiện trong dữ liệu. Với trạng thái mới, không có hàng CPT
+nào được quan sát để cập nhật, nên mô hình buộc phải dùng prior nền hoặc phân bố biên. Đây là hạn chế ngoại suy của cấu
+trúc bảng: khi gặp trạng thái lạ, mô hình có thể coi các biến cha khác gần như không cung cấp thông tin.
+
+Để cải thiện, có thể dùng CPT tham số hóa hoặc prior có cấu trúc để liên kết các nhóm ngành gần nhau, đồng thời giữ prior
+riêng cho nhóm chưa quan sát. Với người dùng thuộc ngành, nghề ít xuất hiện, demo nên hiển thị rõ mức bất định thay vì
+trình bày kết quả như chắc chắn. Việc kết hợp dữ liệu địa phương và tri thức Việt Nam cũng quan trọng, nhưng cần tránh
+suy ra quan hệ nhân quả từ dữ liệu quan sát thiếu đại diện.
 
 ### 4.7. Nhất quán với tri thức chuyên gia (thí nghiệm 7)
 <!-- sinh tự động bởi `python -m src.cli eval tables` – không sửa tay -->
@@ -630,6 +672,15 @@ _Hướng kỳ vọng (tăng biến): annuity_to_income: ↑ rủi ro, credit_to
 - Tri thức trong cấu trúc BN chặn được các quan hệ ngược này. Đó là điều kiện cần để tư vấn "nên giảm nợ" một cách
   nhất quán.
 
+Khi mô hình chỉ dùng để xếp hạng, một quan hệ ngược có thể chấp nhận được nếu nó đến từ tương tác giữa các biến
+hoặc thiên lệch chọn mẫu. Nhưng khi dùng để tư vấn, quan hệ ngược làm sai ý nghĩa hành động: người dùng có thể bị
+khuyên giảm thu nhập hoặc tăng nợ chỉ để cải thiện điểm. Điều này làm demo mất nhất quán với tri thức và có thể tạo
+tín hiệu tài chính nguy hại.
+
+Ràng buộc đơn điệu trong BN-Expert-Mono hạn chế các hành vi trái tri thức với những biến có hướng tác động đã xác
+định. Tuy vậy, nó không loại bỏ hoàn toàn mọi vi phạm, vì dữ liệu vẫn có thể mâu thuẫn ở các biến phẳng hoặc biến
+không được kiểm soát, và ràng buộc chỉ nên áp dụng cho các quan hệ điều khiển được. Vì vậy, mỗi khuyến nghị cần bám
+theo CPT nhưng vẫn được đối chiếu với giới hạn ngành nghề và điều kiện thực tế của người dùng.
 
 ### 4.8. Ổn định giải thích (thí nghiệm 8)
 <!-- sinh tự động bởi `python -m src.cli eval tables` – không sửa tay -->
@@ -766,8 +817,75 @@ _number_precision: tỷ lệ con số trong lời khuyên có trong dữ kiện 
     phòng bằng template khi lời khuyên không đạt. Từ kết quả này, demo dùng `qwen3.8-27b` làm model Groq mặc định
     (`configs/llm.yaml`), còn `gpt-oss-120b` chỉ giữ để so sánh.
   - Hạn chế: bộ kiểm tra hướng là heuristic. Ngoài ra, sau khi đọc lỗi, nhóm sửa một lỗi bắt nhầm: số thứ tự
-    "kế hoạch 2" không còn bị tính là số bịa. Sửa này áp dụng cho mọi nguồn lời khuyên; chấm tay của nhóm sẽ bổ sung
-    đánh giá chất lượng.
+    "kế hoạch 2" không còn bị tính là số bịa. Sửa này áp dụng cho mọi nguồn lời khuyên. Phần chấm tay dưới đây bổ
+    sung đánh giá chất lượng.
+
+**Chấm tay.** Ba thành viên chấm độc lập theo rubric 1–5 (`docs/handoff/llm_rating_rubric.md`). Mỗi người chấm 15 hồ
+sơ riêng và 5 hồ sơ chung, với cả 3 nguồn, tổng cộng 180 dòng. Kết quả tính bằng
+`python -m src.cli rating`.
+
+<!-- sinh tự động bởi `python -m src.cli eval tables` – không sửa tay -->
+**Bảng 11 – Chấm tay lời khuyên LLM (rubric 1–5)**
+
+| provider          |   n_ho_so |   dung_du_kien_1_5 |   de_hieu_1_5 |   huu_ich_1_5 |   n_dong_cham |   n_nguoi_cham |   dung_khi_auto_dat |   dung_khi_auto_khong_dat |
+|:------------------|----------:|-------------------:|--------------:|--------------:|--------------:|---------------:|--------------------:|--------------------------:|
+| groq:gpt-oss-120b |        35 |               2.65 |          3.7  |          3.89 |            45 |              3 |                2.97 |                      1.7  |
+| groq:qwen3.8-27b  |        35 |               4.61 |          4.88 |          4.34 |            45 |              3 |                4.64 |                      4.33 |
+| template          |        35 |               5    |          4.02 |          4.01 |            45 |              3 |                5    |                    nan    |
+
+_Mỗi (hồ sơ, nguồn) lấy TB các người chấm trước rồi TB theo nguồn; dòng bị cờ điền đồng loạt không tính (xem bảng kiểm tra người chấm). dung_khi_auto_dat / _khong_dat: điểm 'đúng dữ kiện' TB khi bộ kiểm tra tự động (Bảng 10) đánh giá đạt / không đạt._
+
+**Bảng 11b – Độ đồng thuận trên hồ sơ chấm chung (Krippendorff α, thang khoảng)**
+
+| cap       | tieu_chi         |   n_muc |   alpha |   lech_tb |   trung_khop |   lech_le_1 |
+|:----------|:-----------------|--------:|--------:|----------:|-------------:|------------:|
+| tất cả    | dung_du_kien_1_5 |      15 |   0.499 |   nan     |      nan     |     nan     |
+| Khoi–Nam  | dung_du_kien_1_5 |      15 |   0.131 |     0.733 |        0.533 |       0.8   |
+| Khoi–Phúc | dung_du_kien_1_5 |      15 |   0.157 |     0.867 |        0.467 |       0.8   |
+| Nam–Phúc  | dung_du_kien_1_5 |      15 |   0.952 |     0.133 |        0.867 |       1     |
+| tất cả    | de_hieu_1_5      |      15 |  -0.048 |   nan     |      nan     |     nan     |
+| Khoi–Nam  | de_hieu_1_5      |      15 |  -0.595 |     0.867 |        0.267 |       0.867 |
+| Khoi–Phúc | de_hieu_1_5      |      15 |  -0.45  |     0.8   |        0.333 |       0.867 |
+| Nam–Phúc  | de_hieu_1_5      |      15 |   0.762 |     0.2   |        0.8   |       1     |
+| tất cả    | huu_ich_1_5      |      15 |   0.194 |   nan     |      nan     |     nan     |
+| Khoi–Nam  | huu_ich_1_5      |      15 |  -0.208 |     0.533 |        0.533 |       0.933 |
+| Khoi–Phúc | huu_ich_1_5      |      15 |  -0.033 |     0.733 |        0.333 |       0.933 |
+| Nam–Phúc  | huu_ich_1_5      |      15 |   0.619 |     0.333 |        0.667 |       1     |
+
+_alpha: 1 = đồng thuận hoàn toàn, 0 = như ngẫu nhiên, < 0 = bất đồng có hệ thống. lech_tb: độ lệch tuyệt đối TB; trung_khop / lech_le_1: tỷ lệ mục cho cùng điểm / lệch ≤ 1 điểm._
+
+**Bảng 11c – Kiểm tra chất lượng người chấm**
+
+| nguoi_cham   |   n_dong |   n_ho_so |   n_dong_bi_co |   n_co_ghi_chu |   n_auto_so_ngoai_du_kien |   n_cham_dung_ge4_khi_auto_bao_so_ngoai |   dung_tb_khi_auto_bao_so_ngoai |
+|:-------------|---------:|----------:|---------------:|---------------:|--------------------------:|----------------------------------------:|--------------------------------:|
+| Khoi         |       60 |        20 |             45 |              0 |                         6 |                                       6 |                               4 |
+| Nam          |       60 |        20 |              0 |             30 |                         2 |                                       0 |                               2 |
+| Phúc         |       60 |        20 |              0 |             28 |                         6 |                                       0 |                               1 |
+
+_n_dong_bi_co: dòng thuộc khối hồ sơ riêng (≥ 10 hồ sơ) mà mọi nguồn, mọi tiêu chí đều cùng một điểm (luật cố định trong `configs/llm.yaml`). n_cham_dung_ge4_khi_auto_bao_so_ngoai: số lần cho 'đúng dữ kiện' ≥ 4 dù bộ tự động thấy con số không có trong dữ kiện (rubric quy định 1 điểm)._
+
+
+- **Đúng dữ kiện:** template 5.00, `qwen3.8-27b` 4.61,
+  `gpt-oss-120b` 2.65. Thứ tự này trùng với kiểm tra tự động (Bảng 10).
+- Người chấm và bộ kiểm tra tự động khớp nhau. Ở `gpt-oss-120b`, lời khuyên bị bộ tự động đánh "không đạt" chỉ được
+  1.70 điểm đúng dữ kiện, còn lời khuyên "đạt" được
+  2.97. Tuy vậy, điểm của lời khuyên "đạt" vẫn thấp hơn hẳn `qwen3.8-27b`.
+  Người chấm ghi lại những lỗi mà bộ tự động không bắt được: gắn đơn vị "%" cho `chi_phi`, so sánh nhầm đối tượng, bỏ
+  sót việc "không đạt được mục tiêu".
+- **Dễ hiểu, hữu ích:** `qwen3.8-27b` cao nhất (4.88 /
+  4.34). Template đúng tuyệt đối nhưng khô cứng
+  (4.02 / 4.01). Đây là lý do vẫn dùng LLM, có bộ kiểm tra đứng
+  sau, thay vì chỉ dùng template.
+- **Đồng thuận:** trên hồ sơ chung, Krippendorff α cho "đúng dữ kiện" là 0.50 khi tính cả
+  ba người. Cặp Nam–Phúc đạt 0.95, nhưng hai cặp có Khôi chỉ đạt
+  0.13 và 0.16. Với "dễ hiểu" và "hữu ích", α thấp hơn
+  nhiều, nghĩa là hai tiêu chí này mang tính chủ quan.
+- **Chất lượng chấm:** luật cố định trong `configs/llm.yaml` gắn cờ 45 dòng của một người
+  chấm. Ở 15 hồ sơ riêng của người này, mọi nguồn đều nhận cùng một bộ điểm, và có
+  6 lần người này cho ≥ 4 điểm "đúng dữ kiện" dù lời khuyên chứa số không có trong dữ kiện
+  (rubric quy định 1 điểm). Các dòng bị cờ không được tính vào bảng chính, nên bảng chính dùng
+  135 dòng; bảng 11c vẫn công bố chúng. Mẫu chấm nhỏ (≤ 35 hồ sơ mỗi nguồn) nên chỉ dùng để xác
+  nhận thứ tự, không dùng để so sánh sát nút.
 
 ### 4.12. Tổng hợp
 | Tiêu chí | Tốt hơn | Ghi chú |
@@ -783,6 +901,18 @@ _number_precision: tỷ lệ con số trong lời khuyên có trong dữ kiện 
 | Chi phí | **BN**, LR | |
 | Suy luận ngược, what-if biến cố, giải thích nhân quả | **Chỉ BN** | Không có ở ML hộp đen (định tính) |
 
+ML nhấn mạnh khả năng phân biệt, phù hợp khi mục tiêu chủ yếu là xếp hạng hồ sơ và dữ liệu đủ lớn để học các tương
+tác phi tuyến. XGBoost và LightGBM nên là mô hình tham chiếu cho độ phân biệt, còn BN-Expert-Mono phù hợp hơn khi cần
+giải thích, xử lý thiếu dữ liệu ngẫu nhiên, suy luận ngược và what-if.
+
+Hai hướng này không loại trừ nhau. ML có thể lọc danh sách rủi ro có độ phân biệt cao, sau đó BN-Expert-Mono diễn giải
+nguyên nhân, mô phỏng biến cố và đề xuất điều kiện cần đạt mục tiêu. Mô hình hợp nhất cần quy tắc ưu tiên rõ ràng: ưu
+tiên AUC cho xếp hạng, ưu tiên hiệu chỉnh và nhất quán tri thức cho tư vấn, đồng thời cảnh báo các trường hợp thiếu
+dữ liệu hoặc ngoài phân phối.
+
+Lời khuyên cho người dùng nên dựa trên kết quả của BN thay vì để LLM tự tính xác suất hoặc điểm. Template hoặc kết quả
+đã kiểm chứng là đường dự phòng; LLM chỉ diễn giải dữ kiện, đề xuất hành động cụ thể và nêu giới hạn. Cách này giữ
+phần tính toán thống kê trong mô hình, đồng thời cho phép ngôn ngữ tự nhiên được kiểm soát và dễ hiểu hơn.
 
 
 ## 5. Hệ thống demo và LLM diễn giải
@@ -802,11 +932,66 @@ src/llm/facts.py: dữ kiện JSON (mọi con số do BN tính)
    ▼
 LLMClient (Gemini / Groq / Ollama / template; cache) → lời khuyên → faithfulness.py kiểm tra số & hướng
 ```
-So sánh trong demo: FICO rule-based (đề tài cũ) và XGBoost (hộp đen, `models/xgb_disc.json`).
+
+Hệ thống demo được thiết kế theo kiến trúc tách biệt rõ ràng giữa **tầng suy luận xác suất chính xác** và **tầng diễn đạt ngôn ngữ tự nhiên**, gồm bốn bước nối tiếp:
+
+1. **Tiếp nhận và quy đổi đầu vào (`src/app/convert.py`).** Người dùng nhập hồ sơ bằng tiếng Việt theo đơn vị tiền tệ thực tế (triệu VND) trên ba nhóm thông tin: *Nghề nghiệp*, *Thu nhập & gia đình* và *Khoản vay & tín dụng*. Các biến liên tục được quy đổi sang trạng thái rời rạc của Mạng Bayes: thu nhập bình quân đầu người của hộ được xếp vào năm nhóm dựa trên trung điểm giữa mức trung bình hai ngũ phân vị kề nhau của GSO KSMS 2024 (*giả định* quy đổi do GSO không công bố cận phân vị); tỷ số trả góp trên thu nhập cá nhân (DSTI) và tổng dư nợ trên thu nhập năm (LTI) dùng ngưỡng nghiệp vụ cố định (`configs/discretize.yaml`); mức tự đánh giá lịch sử trả nợ và khu vực cư trú được ánh xạ sang ngũ phân vị điểm tín dụng ngoài và xếp hạng vùng của Home Credit (*giả định*). Nếu người dùng chọn trạng thái không đi làm, cả ngành và thâm niên đều tự động gán về `not_working`.
+2. **Suy luận Mạng Bayes và đối sánh mô hình (`src/bn/`, `models/`).** Mô hình mặc định là `BN-Expert-Mono` (có thể chuyển sang `BN-Expert` trên thanh bên để quan sát tác động của ràng buộc đơn điệu). Từ tập bằng chứng hợp lệ, bộ suy luận chính xác tính xác suất vỡ nợ hậu nghiệm, quy đổi sang thang điểm 300–850, xác định mức đóng góp của từng yếu tố so với phân phối biên của quần thể, giải bài toán phản thực `do()` cùng hậu nghiệm ngược, đồng thời cập nhật phân phối khi kích hoạt các biến cố ở lớp tri thức. Để người dùng đối chiếu trực quan trên cùng một hồ sơ, hệ thống chấm song song bộ luật FICO tái hiện đề tài cũ (`src/baselines/fico.py`, AUC thực nghiệm 0.692) và mô hình hộp đen XGBoost trên cùng đầu vào rời rạc (`models/xgb_disc.json`, AUC 0.731, so với 0.715 của `BN-Expert-Mono`).
+3. **Đóng gói dữ kiện tất định (`src/llm/facts.py`).** Mọi đầu ra định lượng—điểm số, phân hạng rủi ro, xác suất vỡ nợ cá nhân và trung bình quần thể, danh sách trường chưa biết, ba yếu tố kéo điểm xuống mạnh nhất, ba yếu tố nâng điểm, biến động điểm what-if và các phương án cải thiện khả thi—được tổng hợp thành một cấu trúc JSON duy nhất làm nguồn sự thật cho bước sinh lời khuyên.
+4. **Diễn giải bằng LLM và hậu kiểm tự động (`src/llm/client.py`, `src/llm/faithfulness.py`).** `LLMClient` gửi dữ kiện JSON tới nhà cung cấp được chọn (Gemini, Groq, Ollama hoặc mẫu tất định `template`), lưu đệm kết quả theo mã băm của prompt tại `.cache/llm/` và kiểm tra độ trung thành trước khi hiển thị lên giao diện.
 
 ### 5.2. Các màn hình
+Giao diện ứng dụng (`src/app/streamlit_app.py`) gồm thanh cài đặt bên trái—cho phép chọn mô hình Mạng Bayes, nguồn sinh lời khuyên và nạp nhanh bộ hơn 50 hồ sơ mẫu giả lập trong `data/samples/profiles.csv` (bao phủ đủ các nhóm ngành, người hưu trí/thất nghiệp, hồ sơ không nợ, hồ sơ trả góp nặng trên 40% thu nhập và hồ sơ khuyết thông tin)—cùng biểu mẫu nhập liệu ba cột ở phần đầu trang. Điểm khác biệt cốt lõi so với biểu mẫu chấm điểm cứng là **mọi trường đầu vào đều có tùy chọn *"Không rõ"***: khi người dùng để trống nhiều thông tin, hệ thống vẫn tính được điểm hợp lệ nhờ Mạng Bayes lấy biên chính xác trên các biến ẩn theo phân phối xác suất, thay vì phải điền giá trị trung vị hay gán điểm trung tính tùy ý. Ngay dưới biểu mẫu, hộp mở rộng *"Trạng thái BN sau quy đổi"* công khai toàn bộ trạng thái rời rạc và các giả định quy đổi để đảm bảo tính minh bạch.
+
+Kết quả phân tích được tổ chức thành sáu màn hình chuyên biệt:
+
+- **Tab 1 – Kết quả.** Màn hình tổng hợp điểm tín dụng (300–850), mức phân loại rủi ro, xác suất vỡ nợ ước tính và số ô nhập đang để *Không rõ* (phần chú thích cho biết số nút Mạng Bayes tương ứng không có bằng chứng, vì một ô có thể ảnh hưởng 0–2 nút). Bảng đối sánh đặt kết quả của Mạng Bayes cạnh điểm FICO rule-based và XGBoost, đi kèm biểu đồ thanh ngang biểu diễn số điểm cộng/trừ của từng yếu tố so với một hồ sơ có cùng các đặc trưng khác nhưng yếu tố đó ở mức phổ biến trong quần thể.
+
+![Màn hình Kết quả: điểm tín dụng, đối sánh FICO/XGBoost và biểu đồ đóng góp từng yếu tố](figures/demo_01_ket_qua.png)
+
+*Hình: Màn hình Kết quả: điểm tín dụng, đối sánh FICO/XGBoost và biểu đồ đóng góp từng yếu tố*
+
+- **Tab 2 – Đồ thị nhân quả.** Toàn bộ cấu trúc DAG 20 nút được trực quan hóa bằng Graphviz, phân biệt màu giữa 13 nút đầu vào học từ dữ liệu (xanh), 6 nút tri thức chuyên gia (cam) và nút đích Vỡ nợ (hồng cam; nút này cũng học từ dữ liệu, nên tổng cộng có 14 nút dữ liệu và 6 nút chuyên gia như ở Chương 2). Các nút đã có bằng chứng từ biểu mẫu được tô viền đậm, còn nhãn bên trong mỗi nút cập nhật trực tiếp trạng thái hoặc xác suất hậu nghiệm ứng với hồ sơ hiện tại, giúp người dùng theo dõi đường truyền tác động từ ngành nghề tới rủi ro vỡ nợ.
+
+![Màn hình Đồ thị nhân quả với trạng thái bằng chứng (viền đậm) và xác suất hậu nghiệm trên từng nút](figures/demo_02_do_thi.png)
+
+*Hình: Màn hình Đồ thị nhân quả với trạng thái bằng chứng (viền đậm) và xác suất hậu nghiệm trên từng nút*
+
+- **Tab 3 – Suy luận ngược.** Người dùng chọn mức điểm mục tiêu trên thanh trượt (400–800) để hệ thống duyệt lưới can thiệp `do()` trên 7 đòn bẩy có thể điều khiển (`configs/backward.yaml`) và liệt kê các phương án không bị trội có chi phí nỗ lực thấp nhất, hoặc thông báo mức điểm tối đa có thể đạt được nếu mục tiêu vượt quá giới hạn can thiệp ngắn và dài hạn. Phần dưới trình bày bảng *điều kiện cần* theo suy luận Bayes ngược (kèm hệ số nâng *lift*) đối với ba mục tiêu: không vỡ nợ, sở hữu nhà, hoặc sở hữu cả nhà và xe.
+
+![Màn hình Suy luận ngược: phương án can thiệp phản thực do() và phân phối hậu nghiệm điều kiện cần](figures/demo_03_suy_luan_nguoc.png)
+
+*Hình: Màn hình Suy luận ngược: phương án can thiệp phản thực do() và phân phối hậu nghiệm điều kiện cần*
+
+- **Tab 4 – What-if biến cố.** Màn hình cho phép bật giả lập các cú sốc ngoài dữ liệu lịch sử (mất việc, biến cố sức khỏe chi y tế lớn, lạm phát, kinh tế suy giảm, chi phí sinh hoạt tăng) để quan sát ngay mức sụt giảm điểm và xác suất hụt dòng tiền trung gian (trong thực nghiệm với $\lambda = 0{,}3$, biến cố mất việc làm giảm trung bình -72 điểm và biến cố sức khỏe làm giảm -48 điểm ở nhóm đang đi làm). Riêng với hồ sơ khai báo không đi làm, hộp kiểm *"Mất việc"* tự động bị khóa để ngăn bằng chứng bất khả ($P(e) = 0$) và giải thích rõ lý do trên giao diện.
+
+![Màn hình What-if biến cố: mô phỏng tác động của các cú sốc vĩ mô và cá nhân lên điểm tín dụng](figures/demo_04_what_if.png)
+
+*Hình: Màn hình What-if biến cố: mô phỏng tác động của các cú sốc vĩ mô và cá nhân lên điểm tín dụng*
+
+- **Tab 5 – Lời khuyên (LLM).** Khi nhấn tạo tư vấn, hệ thống hiển thị văn bản bốn mục bằng tiếng Việt dễ hiểu cho người không chuyên, đi kèm thanh trạng thái hậu kiểm (`✅ Trung thành với dữ kiện` hoặc `⚠️ Có điểm chưa khớp dữ kiện`), thông tin nhà cung cấp/mô hình, tỷ lệ khớp số liệu và độ bao phủ dữ kiện. Người dùng hoặc kiểm thử viên có thể mở khung *"Dữ kiện gửi cho LLM (JSON)"* ngay bên dưới để đối chiếu từng con số trong lời khuyên với đầu ra gốc của Mạng Bayes.
+
+![Màn hình Lời khuyên LLM kèm nhãn kiểm tra độ trung thành tự động và dữ kiện JSON gốc](figures/demo_05_llm.png)
+
+*Hình: Màn hình Lời khuyên LLM kèm nhãn kiểm tra độ trung thành tự động và dữ kiện JSON gốc*
+
+- **Tab 6 – Tri thức & CPT.** Màn hình tra cứu phục vụ kiểm toán mô hình: cho phép chọn bất kỳ nút nào trong mạng để xem lớp thuộc tính (dữ liệu hay chuyên gia), danh sách nút cha, trích dẫn nguồn xây dựng CPT và bảng xác suất có điều kiện chi tiết (với các nút có kích thước bảng vừa phải). Cuối trang tổng hợp danh mục toàn bộ cạnh nhân quả kèm lý do/bằng chứng đã được nhóm phê duyệt và bảng đối chiếu nguyên lý giữa đề tài FICO rule-based cũ với Mạng Bayes hiện tại.
+
+![Màn hình Tri thức & CPT: tra cứu bảng xác suất có điều kiện, nguồn tri thức và lý do từng cạnh](figures/demo_06_tri_thuc.png)
+
+*Hình: Màn hình Tri thức & CPT: tra cứu bảng xác suất có điều kiện, nguồn tri thức và lý do từng cạnh*
 
 ### 5.3. LLM diễn giải và kiểm tra độ trung thành
+Nguy cơ lớn nhất khi tích hợp LLM vào hệ thống hỗ trợ quyết định tài chính là hiện tượng **ảo giác số liệu** (tự bịa xác suất, tính nhẩm sai chênh lệch điểm) hoặc diễn giải ngược chiều tác động nhân quả. Để kiểm soát rủi ro này, nhóm áp dụng nguyên tắc thiết kế xuyên suốt: **LLM không tự tính xác suất mà chỉ diễn đạt lại dữ kiện đã được Mạng Bayes tính sẵn**.
+
+Cụ thể, prompt hệ thống (`src/llm/prompt.py`) đặt sáu ràng buộc cứng: (1) chỉ sử dụng đúng các con số xuất hiện trong JSON dữ kiện, không tự ước lượng hay làm tròn khác đi; (2) không suy diễn nguyên nhân ngoài danh sách yếu tố đã cho và tuyệt đối không đề cập thuộc tính nhạy cảm (giới tính, dân tộc, tôn giáo); (3) trình bày tiếng Việt tôn trọng, ngắn gọn (không quá 220 từ); (4) tuân thủ đúng bốn mục tiêu đề in đậm gồm **Tóm tắt**, **Yếu tố chính**, **Nên làm gì**, **Lưu ý**; (5) phần khuyến nghị hành động chỉ được dựa trên danh sách `ke_hoach` phản thực và kịch bản `what_if` trong dữ kiện; (6) nêu rõ đây là mô hình minh họa học từ dữ liệu công khai, không phải quyết định cấp tín dụng chính thức.
+
+Sau khi LLM trả lời, mô-đun `src/llm/faithfulness.py` tự động kiểm tra từng văn bản trên ba tiêu chí định lượng:
+- **Độ chính xác con số (`number_precision`):** tỷ lệ con số xuất hiện trong văn bản khớp với tập số liệu cho phép trích từ JSON dữ kiện (hỗ trợ cả định dạng dấu phẩy thập phân và dấu chấm phân tách hàng nghìn kiểu Việt Nam, đồng thời loại trừ các nhãn thứ tự như *"kế hoạch 2"*, *"phương án 1"* để tránh bắt nhầm).
+- **Độ bao phủ dữ kiện bắt buộc (`fact_coverage`):** kiểm tra văn bản có nêu đầy đủ điểm số ước tính, mức phân hạng rủi ro và tên yếu tố kéo điểm xuống mạnh nhất (nếu hồ sơ có yếu tố bất lợi) hay không.
+- **Đúng hướng tác động (`direction_ok`):** kiểm tra heuristic từng câu trong phần mô tả hiện trạng (trước mục khuyến nghị) nhằm phát hiện lỗi gọi nhầm yếu tố kéo điểm xuống thành *"điểm mạnh / giúp tăng điểm"* hoặc ngược lại.
+
+Một lời khuyên chỉ được gắn nhãn **trung thành (`faithful`)** khi đạt tuyệt đối cả ba tiêu chí trên. Để xác nhận bộ kiểm tra thực sự phát hiện được lỗi thay vì luôn cho qua, nhóm xây dựng thêm nguồn **đối chứng âm (`template_corrupted`)** bằng cách lấy lời khuyên chuẩn từ `template` rồi cố ý thay đổi điểm số và đảo ngược từ khóa hướng tác động của một yếu tố.
 
 <!-- sinh tự động bởi `python -m src.cli eval tables` – không sửa tay -->
 **Bảng 10 – Độ trung thành của lời khuyên LLM (kiểm tra tự động)**
@@ -821,7 +1006,17 @@ So sánh trong demo: FICO rule-based (đề tài cũ) và XGBoost (hộp đen, `
 _number_precision: tỷ lệ con số trong lời khuyên có trong dữ kiện BN cung cấp; fact_coverage: tỷ lệ dữ kiện bắt buộc được nhắc; direction_ok: không nói sai hướng tác động; faithful: đạt cả ba. n_so_ngoai_du_kien / n_sai_huong: số lời khuyên có ≥ 1 con số không có trong dữ kiện / nói sai hướng. template_corrupted: đối chứng âm (cố ý sửa sai). latency_s (giây) gồm cả thời gian chờ khi bị giới hạn tốc độ (HTTP 429) của gói miễn phí → không dùng để so tốc độ model._
 
 
+Kết quả đánh giá tự động trên 50 hồ sơ kiểm thử (Bảng 10) xác nhận `template` đạt độ trung thành 100%, trong khi đối chứng âm `template_corrupted` giảm về 0%, chứng minh bộ lọc bắt được hoàn toàn các ca sai lệch cố ý. Trên hai mô hình thực tế chạy qua Groq API, `qwen3.8-27b` đạt tỷ lệ trung thành 94% (không bịa bất kỳ con số nào ngoài dữ kiện, chỉ có 2 trường hợp vướng cảnh báo hướng heuristic), vượt xa mô hình có quy mô tham số lớn hơn là `gpt-oss-120b` (72%, do 12/50 lời khuyên tự thực hiện phép cộng trừ điểm dù prompt đã cấm). Từ bằng chứng thực nghiệm này, hệ thống chốt `qwen/qwen3.8-27b` làm mô hình Groq mặc định cho demo (`configs/llm.yaml`), đồng thời tự động chuyển về lời khuyên tất định `template` nếu gặp lỗi kết nối hoặc hết hạn mức truy cập sau khi đã thử lại (HTTP 429 retry).
+
+Vì quy tắc kiểm tra hướng `direction_ok` dựa trên khớp từ khóa nên vẫn có giới hạn với câu ghép phức tạp, nhóm kết hợp thêm bước **đánh giá thủ công độc lập** của ba thành viên trên bộ 150 lời khuyên (`experiments/llm_faithfulness/samples_for_rating.csv`, gồm 3 nguồn × 50 hồ sơ; mỗi người chấm 15 hồ sơ riêng và 5 hồ sơ chung để đo độ đồng thuận) theo thang điểm Rubric 1–5 (`docs/handoff/llm_rating_rubric.md`) trên ba khía cạnh: *Đúng dữ kiện*, *Dễ hiểu* và *Hữu ích*.
+
+Kết quả chấm tay (điểm trung bình theo nguồn, độ đồng thuận Krippendorff α và kiểm tra chất lượng người chấm) nằm ở Bảng 11, mục 4.11.
+
 ### 5.4. Triển khai
+Ứng dụng được đóng gói gọn nhẹ để vận hành hoàn toàn trên hạ tầng miễn phí mà **không cần tải tập dữ liệu gốc Home Credit** lên máy chủ (`docs/DEPLOY.md`). Toàn bộ tham số cần thiết cho suy luận trực tuyến đã được xuất sẵn ra định dạng văn bản JSON đặt trong thư mục `models/` (gồm `bn_expert_mono.json`, `bn_expert.json`, `discretizer.json` và mô hình đối sánh `xgb_disc.json` khoảng vài trăm KB), kết hợp cùng `configs/`, `knowledge_base/` và `data/samples/profiles.csv`. Tệp phụ thuộc riêng `src/app/requirements.txt` chỉ giữ các thư viện phục vụ giao diện và suy luận nhẹ (`streamlit`, `numpy`, `pandas`, `pyyaml`, `altair`, `graphviz`, `xgboost`), loại bỏ các thư viện huấn luyện/kiểm định nặng như `lightgbm`, `optuna`, `shap` hay `pgmpy` để rút ngắn thời gian khởi tạo container.
+
+Hệ thống được chuẩn bị để triển khai trên **Streamlit Community Cloud** (Python 3.12, điểm vào `src/app/streamlit_app.py`, hướng dẫn ở `docs/DEPLOY.md`), với Hugging Face Spaces làm phương án dự phòng. Về bảo mật, khóa API (`GROQ_API_KEY`, `GEMINI_API_KEY`) tuyệt đối không lưu trong mã nguồn hay lịch sử Git mà chỉ nạp qua biến môi trường `.env` khi chạy cục bộ hoặc qua kho **Secrets** (`st.secrets`) trên đám mây; khóa Gemini được truyền qua HTTP header `x-goog-api-key` thay vì gắn vào URL, và thông báo lỗi trên giao diện chỉ hiển thị loại sự cố mà không làm lộ thông tin xác thực. Ngay cả khi triển khai ở môi trường không cấu hình khóa API, toàn bộ sáu màn hình của demo vẫn hoạt động đầy đủ với chế độ lời khuyên `template`.
+
 
 
 ## 6. Kết luận, hạn chế và hướng phát triển

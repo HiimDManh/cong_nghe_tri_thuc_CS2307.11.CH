@@ -105,3 +105,21 @@ def test_report_placeholders_never_invent_numbers():
     missing: list[str] = []
     out = render("AUC {{num:auc.X}} và {{num:khong_co}} {{table:khong_co_bang}}", {"auc.X": "0.712"}, missing)
     assert "0.712" in out and "⟦THIẾU num:khong_co⟧" in out and len(missing) == 2
+
+
+def test_rating_alpha_and_constant_flag():
+    from src.llm.ratings import CRIT, flag_constant_blocks, krippendorff_interval
+
+    assert krippendorff_interval([[1, 1], [3, 3], [5, 5]]) == pytest.approx(1.0)
+    # hai người chấm lệch nhau đúng 1 điểm ở mọi mục -> đồng thuận chưa hoàn toàn
+    assert krippendorff_interval([[1, 2], [2, 3], [3, 4], [4, 5]]) < 1
+    rows = []
+    for p in range(12):  # A: điền đồng loạt; B: có thay đổi theo hồ sơ
+        for prov in ("t", "g"):
+            rows.append({"profile": p, "provider": prov, "nguoi_cham": "A", **dict.fromkeys(CRIT, 4.0)})
+            rows.append({"profile": p, "provider": prov, "nguoi_cham": "B", **dict.fromkeys(CRIT, float(1 + p % 5))})
+    rows.append({"profile": 99, "provider": "t", "nguoi_cham": "A", **dict.fromkeys(CRIT, 4.0)})  # hồ sơ chung
+    d = pd.DataFrame(rows)
+    f = flag_constant_blocks(d, shared=[99], min_block=10)
+    assert f[(d.nguoi_cham == "A") & (d.profile < 99)].all()
+    assert not f[d.nguoi_cham == "B"].any() and not f[d.profile == 99].any()

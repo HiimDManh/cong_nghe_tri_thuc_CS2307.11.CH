@@ -125,17 +125,31 @@ st.caption("Mạng Bayes: Ngành → Thu nhập → Biến cố → Khả năng 
            "(cần thay đổi gì để đạt mục tiêu) · LLM diễn giải. Mọi trường đều có thể để **Không rõ** – Mạng Bayes tự "
            "lấy trung bình theo xác suất.")
 
+# Ngoài form để đổi là áp dụng ngay: khi "Không đi làm", ô Ngành/Thâm niên khóa lại (QA Khôi #6).
+NW = "Không đi làm (hưu trí/thất nghiệp)"
+working = st.radio("Tình trạng việc làm", ["Đang đi làm", NW], index=0 if u0.working is not False else 1,
+                   key=f"work_{sk}", horizontal=True,
+                   help="Áp dụng ngay. 'Không đi làm' → Mạng Bayes gán Ngành và Thâm niên = 'Không đi làm'.")
+is_working = working == "Đang đi làm"
 with st.form("profile"):
+    st.caption("Ô **?** = Không rõ / không muốn khai. Mọi thay đổi trong biểu mẫu (kể cả ô **?**) chỉ áp dụng khi bấm "
+               "**Tính điểm** – lúc đó ô số tương ứng mới bị khóa.")
     c1, c2, c3 = st.columns(3)
     with c1:
         st.subheader("Nghề nghiệp")
-        sector = pick("Ngành", "sector", bn, u0.sector, f"sector_{sk}", exclude=("not_working",))
+        if is_working:
+            sector = pick("Ngành", "sector", bn, u0.sector, f"sector_{sk}", exclude=("not_working",))
+        else:
+            st.selectbox("Ngành", [NW], disabled=True, key=f"sector_nw_{sk}")
+            sector = None  # to_profile gán not_working
         occ = pick("Nhóm nghề", "occupation_group", bn, u0.occupation_group, f"occ_{sk}")
         edu = pick("Học vấn", "education", bn, u0.education, f"edu_{sk}")
-        working = st.radio("Tình trạng", ["Đang đi làm", "Không đi làm (hưu trí/thất nghiệp)"],
-                           index=0 if u0.working is not False else 1, key=f"work_{sk}", horizontal=True)
-        years = num("Thâm niên công việc hiện tại (năm)", u0.years_employed, f"years_{sk}", min_value=0.0,
-                    max_value=50.0, step=0.5)
+        if is_working:
+            years = num("Thâm niên công việc hiện tại (năm)", u0.years_employed, f"years_{sk}", min_value=0.0,
+                        max_value=50.0, step=0.5)
+        else:
+            st.selectbox("Thâm niên công việc hiện tại (năm)", ["Không đi làm"], disabled=True, key=f"years_nw_{sk}")
+            years = None
         age = num("Tuổi", u0.age, f"age_{sk}", min_value=18.0, max_value=90.0, step=1.0)
     with c2:
         st.subheader("Thu nhập & gia đình")
@@ -158,13 +172,22 @@ with st.form("profile"):
     submitted = st.form_submit_button("Tính điểm", type="primary", width="stretch")
 
 yn = {UNK: None, "Có": True, "Không": False}
-u = UserInput(sector=sector, occupation_group=occ, education=edu, age=age, working=working == "Đang đi làm",
+u = UserInput(sector=sector, occupation_group=occ, education=edu, age=age, working=is_working,
               years_employed=years, household_income_m=hh_inc, household_size=int(hh_size) if hh_size else None,
               personal_income_m=p_inc, n_children=int(kids) if kids is not None else None, own_house=yn[house],
               own_car=yn[car], monthly_installment_m=inst, total_debt_m=debt, credit_history=hist, inquiries=inq,
               region=region)
 profile = to_profile(u)
 ev = {k: v for k, v in profile.items() if v is not None}
+# Bộ đếm theo Ô NHẬP (QA Khôi #1–4); số nút BN thiếu bằng chứng để ở phần help vì một ô có thể ảnh hưởng 0–2 nút.
+form_fields = {"Ngành": sector, "Nhóm nghề": occ, "Học vấn": edu, "Thâm niên": years, "Tuổi": age,
+               "Thu nhập hộ": hh_inc, "Số người trong hộ": hh_size, "Thu nhập cá nhân": p_inc, "Số con": kids,
+               "Sở hữu nhà": yn[house], "Sở hữu xe": yn[car], "Trả góp": inst, "Dư nợ": debt, "Lịch sử trả nợ": hist,
+               "Tra cứu tín dụng": inq, "Khu vực": region}
+if not is_working:  # đã xác định bởi "Không đi làm"
+    form_fields.pop("Ngành"), form_fields.pop("Thâm niên")
+n_unk_fields = sum(v is None for v in form_fields.values())
+n_unk_nodes = sum(profile.get(k) is None for k in INPUTS)
 
 with st.expander("Trạng thái BN sau quy đổi (giả định quy đổi)", expanded=False):
     b = [round(x / 1000, 2) for x in gso_quintile_bounds()]
@@ -189,7 +212,10 @@ with tabs[0]:
     m1.metric(f"Điểm {model_name}", f"{score:.0f}", help="Thang 300–850; neo p=50% → 400, p=0,5% → 800 (PDO ≈ 52)")
     m2.metric("Mức rủi ro", risk_band(score))
     m3.metric("Xác suất vỡ nợ", f"{100 * p:.1f}%")
-    m4.metric("Số trường không rõ", f"{sum(v is None for k, v in profile.items() if k in INPUTS)}/{len(INPUTS)}")
+    m4.metric("Số ô để Không rõ", f"{n_unk_fields}/{len(form_fields)}",
+              help=f"Tương ứng {n_unk_nodes}/{len(INPUTS)} nút Mạng Bayes không có bằng chứng. Một ô có thể ảnh hưởng "
+                   "0–2 nút: Thu nhập hộ / Số người trong hộ → nút Thu nhập; Thu nhập cá nhân → DSTI và LTI; nhà + xe "
+                   "→ nút Tài sản (thiếu một trong hai là Không rõ).")
     st.markdown("**So sánh với mô hình khác**")
     comp = [{"Mô hình": model_name, "Điểm": round(score), "P(vỡ nợ)": f"{100 * p:.1f}%",
              "Ghi chú": "Mạng Bayes – suy luận xác suất, chịu được thiếu thông tin"},

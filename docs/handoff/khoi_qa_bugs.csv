@@ -1,8 +1,8 @@
-id,ngay,tab,ho_so_hoac_buoc_tai_hien,ket_qua_mong_doi,ket_qua_thuc_te,muc_do(cao/vua/thap),anh_chup
-1,28/11/2026,"Nh?p li?u (tab ??u, form)",?? Kh�ng r� tr??ng S? ng??i trong h?,S? tr??ng kh�ng r� t?ng,S? tr??ng kh�ng r� kh�ng thay ??i,tb,
-2,28/11/2026,"Nh?p li?u (tab ??u, form)",?? Kh�ng r� tr??ng Thu nh?p c� nh�n,S? tr??ng kh�ng r� t?ng,S? tr??ng kh�ng r� kh�ng thay ??i,tb,
-3,28/11/2026,"Nh?p li?u (tab ??u, form)",?? Kh�ng r� tr??ng S? h?u xe � t�,S? tr??ng kh�ng r� t?ng,S? tr??ng kh�ng r� kh�ng thay ??i,tb,
-4,28/11/2026,"Nh?p li?u (tab ??u, form)",S? tr??ng kh�ng r� l� 13 trong khi c� t?ng c?ng 16 tr??ng c� th? ch?n kh�ng r�,,,thap,
-5,28/11/2026,"Nh?p li?u (tab ??u, form)",Sau khi check/uncheck checkbox kh�ng r� -> Ph?i b?m t�nh ?i?m m?i textbox m?i disable/able,,,thap,
-6,28/11/2026,"Nh?p li?u (tab ??u, form)","Check � Kh�ng ?i l�m -> ng�nh t? th�nh ""Kh�ng ?i l�m"", � ""M?t vi?c"" ? tab What-if b? kh�a","Ng�nh t? th�nh ""Kh�ng ?i l�m"", � ""M?t vi?c"" ? tab What-if b? kh�a","Ng�nh kh�ng thay ??i, � ""M?t vi?c"" kh�ng b? kh�a",tb,
-7,28/11/2026,"Nh?p li?u (tab ??u, form)",Hi?n th? l?i,,,tb,
+﻿id,ngay,tab,ho_so_hoac_buoc_tai_hien,ket_qua_mong_doi,ket_qua_thuc_te,muc_do(cao/vua/thap),anh_chup,xu_ly
+1,28/11/2026,"Nhập liệu (tab đầu, form)",Để Không rõ trường Số người trong hộ,Số trường không rõ tăng,Số trường không rõ không thay đổi,tb,,Không phải lỗi tính toán: bộ đếm cũ đếm 13 nút BN (Số người trong hộ chỉ làm nút Thu nhập thành Không rõ nếu được áp dụng bằng Tính điểm). Đã đổi sang đếm theo ô nhập (x/16) – 30/11 Mạnh
+2,28/11/2026,"Nhập liệu (tab đầu, form)",Để Không rõ trường Thu nhập cá nhân,Số trường không rõ tăng,Số trường không rõ không thay đổi,tb,,Như #1: Thu nhập cá nhân ảnh hưởng nút DSTI+LTI. Đã đổi bộ đếm theo ô nhập – 30/11 Mạnh
+3,28/11/2026,"Nhập liệu (tab đầu, form)",Để Không rõ trường Sở hữu xe ô tô,Số trường không rõ tăng,Số trường không rõ không thay đổi,tb,,Như #1: xe + nhà gộp thành nút Tài sản. Đã đổi bộ đếm theo ô nhập – 30/11 Mạnh
+4,28/11/2026,"Nhập liệu (tab đầu, form)",Số trường không rõ là 13 trong khi có tổng cộng 16 trường có thể chọn không rõ,,,thap,,"Đúng (13 nút vs 16 ô). Đã sửa: hiển thị 'Số ô để Không rõ x/16' (x/14 khi Không đi làm), số nút BN ở phần help – 30/11 Mạnh"
+5,28/11/2026,"Nhập liệu (tab đầu, form)",Sau khi check/uncheck checkbox không rõ -> Phải bấm tính điểm mới textbox mới disable/able,,,thap,,Đúng – giới hạn của st.form (chỉ cập nhật khi bấm Tính điểm). Đã thêm chú thích đầu biểu mẫu – 30/11 Mạnh
+6,28/11/2026,"Nhập liệu (tab đầu, form)","Check ô Không đi làm -> ngành tự thành ""Không đi làm"", ô ""Mất việc"" ở tab What-if bị khóa","Ngành tự thành ""Không đi làm"", ô ""Mất việc"" ở tab What-if bị khóa","Ngành không thay đổi, ô ""Mất việc"" không bị khóa",tb,,"Đúng một phần (sau khi bấm Tính điểm thì Mất việc đã khóa, nhưng ô Ngành vẫn hiện ngành cũ). Đã sửa: đưa 'Tình trạng việc làm' ra ngoài form, chọn Không đi làm thì Ngành/Thâm niên khóa ngay – 30/11 Mạnh"
+7,28/11/2026,"Nhập liệu (tab đầu, form)",Hiển thị lỗi,,,tb,,"CHƯA XỬ LÝ ĐƯỢC: thiếu mô tả (lỗi gì, ở đâu, bước tái hiện, ảnh) – chờ Khôi bổ sung"

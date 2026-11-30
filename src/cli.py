@@ -8,6 +8,7 @@
     python -m src.cli tune     # Optuna cho XGBoost (≤ 25 trial, ~5 phút) -> experiments/tuning/
     python -m src.cli eval [thí nghiệm ...]  # thực nghiệm G4 -> experiments/, reports/ (mặc định: tất cả)
     python -m src.cli llm      # đánh giá độ trung thành của lời khuyên LLM -> experiments/llm_faithfulness/
+    python -m src.cli rating   # tổng hợp chấm tay lời khuyên LLM của nhóm -> experiments/llm_rating/
     python -m src.cli report   # ghép chương + bảng số liệu -> reports/report.md
     python -m src.cli app      # chạy Streamlit demo
 """
@@ -22,7 +23,7 @@ from src.common import load_config, path, set_seed, utf8_stdout
 
 def main(argv: list[str] | None = None) -> None:
     parser = argparse.ArgumentParser(prog="src.cli")
-    parser.add_argument("step", choices=["data", "eda", "knowledge", "dag", "train", "tune", "eval", "llm", "report", "app"])
+    parser.add_argument("step", choices=["data", "eda", "knowledge", "dag", "train", "tune", "eval", "llm", "rating", "report", "app"])
     parser.add_argument("extra", nargs="*", help="eval: tên thí nghiệm")
     args = parser.parse_args(argv)
     utf8_stdout()
@@ -61,6 +62,10 @@ def main(argv: list[str] | None = None) -> None:
         from src.llm.evaluate import main as llm_eval
 
         llm_eval()
+    elif args.step == "rating":
+        from src.llm.ratings import main as rating
+
+        rating()
     elif args.step == "report":
         from src.evaluation.report import main as build_report
 

@@ -73,19 +73,19 @@ Các thành viên dùng công cụ AI khác nhau (Claude, Gemini, Codex…) → 
 - [x] Độ nhạy λ (0–0.5) + what-if
 - [x] Bảng tổng hợp (`reports/results_summary.md`, Chương 4 phần kết quả) ⏸ **nhóm duyệt tối 29/11**
 - [x] (Mạnh) Chẩn đoán XGBoost-disc @1% AUC≈0.5 – 27/11: early stopping bị bác bỏ; nguyên nhân là `min_child_weight`≈37 (tinh chỉnh trên dữ liệu đầy đủ) chặn mọi phép tách trên ext_score → `eval xgb_disc_diag`, bảng 5b, Ch.4.5. Bảng chính thức giữ nguyên.
-- [~] **Đọc bảng sơ bộ, đặt câu hỏi phản biện** (như hội đồng sẽ hỏi) — **Khôi, Nam** · bảng sơ bộ · danh sách câu hỏi gửi Mạnh trước 30/11.
+- [~] **Đọc bảng sơ bộ, đặt câu hỏi phản biện** (như hội đồng sẽ hỏi) — **Khôi, Nam** · bảng sơ bộ · danh sách câu hỏi gửi Mạnh trước 30/11. _(30/11: Nam ✅ 13 câu cuối `slides_outline.md`, số đã đối chiếu; Khôi chưa – `docs/handoff/khoi_fix_request.md` §5.)_
 
 ## G5 – LLM, demo, báo cáo
 - [x] Bộ tài liệu hướng dẫn dự án `docs/guide/` + bàn giao `docs/HANDOFF.md`, `docs/handoff/` — Mạnh
 - [x] Khung báo cáo `reports/chapters/` + ghép tự động `python -m src.cli report` — Mạnh
 - [x] `LLMClient` (Gemini/Groq/Ollama/template, cache) + prompt diễn giải + faithfulness tự động + đối chứng âm — Mạnh · `src/llm/` · Groq gpt-oss-120b + qwen3.8-27b chạy thật 24/11
 - [x] Streamlit demo 6 tab (form VND, điểm, so sánh FICO/XGBoost, đồ thị nhân quả, suy luận ngược, what-if, LLM, CPT) — Mạnh · `src/app/`
-- [ ] **Bộ ~50 hồ sơ mẫu đa dạng** (ngành, tuổi, thu nhập VND, chi tiêu, nợ…) dạng bảng CSV theo mẫu Mạnh gửi — **Phúc** · – · trước 27/11. _(24/11: `data/samples/profiles.csv` mới có 6 mẫu Mạnh tạo; chờ ~45 mẫu của Phúc theo `docs/handoff/phuc_profiles_spec.md`.)_
+- [x] **Bộ ~50 hồ sơ mẫu đa dạng** (ngành, tuổi, thu nhập VND, chi tiêu, nợ…) dạng bảng CSV theo mẫu Mạnh gửi — **Phúc** · – · trước 27/11. _(24/11: `data/samples/profiles.csv` mới có 6 mẫu Mạnh tạo; chờ ~45 mẫu của Phúc theo `docs/handoff/phuc_profiles_spec.md`. 30/11: ✅ 54 hồ sơ, kiểm 0 trạng thái sai.)_
 - [x] **Tạo API key Gemini (free) / Groq (free)** để test; **tài khoản Streamlit Community Cloud hoặc HF Spaces** — **Phúc** · – · key chỉ gửi riêng cho Mạnh, KHÔNG dán vào repo/chat nhóm. _(24/11: Groq ✅ trong `.env`; Gemini chưa có – không bắt buộc.)_
-- [~] **Chấm thủ công lời khuyên LLM** (rubric 1–5: đúng, dễ hiểu, hữu ích; mỗi người 15 hồ sơ riêng + 5 hồ sơ chung × 3 nguồn) — **Nam, Khôi, Phúc** · file sẵn 24/11: `experiments/llm_faithfulness/samples_for_rating.csv` (150 dòng: template, gpt-oss-120b, qwen3.8-27b) + `docs/handoff/llm_rating_rubric.md` · gửi Mạnh trước 30/11.
-- [ ] (Mạnh) Gửi file chấm cho nhóm (24/11); nhận lại → tính điểm TB mỗi nguồn + độ đồng thuận → bảng trong Chương 4 · 30/11.
+- [~] **Chấm thủ công lời khuyên LLM** (rubric 1–5: đúng, dễ hiểu, hữu ích; mỗi người 15 hồ sơ riêng + 5 hồ sơ chung × 3 nguồn) — **Nam, Khôi, Phúc** · file sẵn 24/11: `experiments/llm_faithfulness/samples_for_rating.csv` (150 dòng: template, gpt-oss-120b, qwen3.8-27b) + `docs/handoff/llm_rating_rubric.md` · gửi Mạnh trước 30/11. _(30/11: Nam ✅, Phúc ✅; Khôi hồ sơ 15–29 điền đồng loạt → bị cờ, chờ chấm lại.)_
+- [x] (Mạnh) Gửi file chấm cho nhóm (24/11); nhận lại → tính điểm TB mỗi nguồn + độ đồng thuận → bảng trong Chương 4 · 30/11. _(`python -m src.cli rating` → `experiments/llm_rating/`, Bảng 11 + Ch.4.11; chạy lại khi Khôi chấm lại.)_
 - [x] (Mạnh) Chọn model LLM mặc định cho demo: **qwen3.8-27b** (faithful 94% vs gpt-oss-120b 72%) – chốt 27/11 trong `configs/llm.yaml`; không chạy lại `cli llm` để giữ nguyên file chấm tay.
-- [ ] **Kiểm thử demo (QA)** theo checklist: nhập liệu biên, thông báo lỗi, tốc độ, hiển thị tiếng Việt — **Khôi** · demo · danh sách lỗi gửi Mạnh trước 30/11.
+- [~] **Kiểm thử demo (QA)** theo checklist: nhập liệu biên, thông báo lỗi, tốc độ, hiển thị tiếng Việt — **Khôi** · demo · danh sách lỗi gửi Mạnh trước 30/11. _(30/11: 7 lỗi; Mạnh sửa #1–6 (bộ đếm theo ô nhập, 'Tình trạng việc làm' ngoài form, chú thích ô ?); #7 thiếu mô tả; mục F chưa test.)_
 - [ ] Deploy (Streamlit Cloud / HF Spaces) — Mạnh (+ Phúc hỗ trợ tài khoản) · repo đã push GitHub; cần tài khoản + đặt `GROQ_API_KEY` trong Secrets (`docs/DEPLOY.md`) · 28/11.
 - [~] Báo cáo `reports/report.md`: Mạnh soạn khung + mọi bảng/số/hình; chương văn bản: **Nam** (Thu thập & biểu diễn tri thức), **Khôi** (Thực nghiệm & thảo luận), **Phúc** (Hệ thống & demo), Mạnh (Giới thiệu, thuật giải, kết luận). Văn bản chỉ trích số từ `reports/`/`experiments/`, không tự tính lại. _(24/11: Ch.1, 3, 4-kết quả (kể cả 4.11 LLM thật), 6, 7 xong; Ch.2 (Nam), Ch.5 + ảnh demo `reports/figures/demo_*.png` (Phúc), thảo luận Ch.4 (Khôi) còn khung gợi ý; ghép tự động 0 placeholder thiếu.)_
 - [ ] Slide + tập dượt — cả nhóm (Khôi, Phúc dựng slide từ hình đã sinh) · mỗi người trình bày phần mình.

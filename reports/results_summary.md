@@ -321,6 +321,47 @@ _AUC/Log-loss/ECE: dự báo khi KHÔNG có bằng chứng biến cố (đúng n
 _number_precision: tỷ lệ con số trong lời khuyên có trong dữ kiện BN cung cấp; fact_coverage: tỷ lệ dữ kiện bắt buộc được nhắc; direction_ok: không nói sai hướng tác động; faithful: đạt cả ba. n_so_ngoai_du_kien / n_sai_huong: số lời khuyên có ≥ 1 con số không có trong dữ kiện / nói sai hướng. template_corrupted: đối chứng âm (cố ý sửa sai). latency_s (giây) gồm cả thời gian chờ khi bị giới hạn tốc độ (HTTP 429) của gói miễn phí → không dùng để so tốc độ model._
 
 
+<!-- sinh tự động bởi `python -m src.cli eval tables` – không sửa tay -->
+**Bảng 11 – Chấm tay lời khuyên LLM (rubric 1–5)**
+
+| provider          |   n_ho_so |   dung_du_kien_1_5 |   de_hieu_1_5 |   huu_ich_1_5 |   n_dong_cham |   n_nguoi_cham |   dung_khi_auto_dat |   dung_khi_auto_khong_dat |
+|:------------------|----------:|-------------------:|--------------:|--------------:|--------------:|---------------:|--------------------:|--------------------------:|
+| groq:gpt-oss-120b |        35 |               2.65 |          3.7  |          3.89 |            45 |              3 |                2.97 |                      1.7  |
+| groq:qwen3.8-27b  |        35 |               4.61 |          4.88 |          4.34 |            45 |              3 |                4.64 |                      4.33 |
+| template          |        35 |               5    |          4.02 |          4.01 |            45 |              3 |                5    |                    nan    |
+
+_Mỗi (hồ sơ, nguồn) lấy TB các người chấm trước rồi TB theo nguồn; dòng bị cờ điền đồng loạt không tính (xem bảng kiểm tra người chấm). dung_khi_auto_dat / _khong_dat: điểm 'đúng dữ kiện' TB khi bộ kiểm tra tự động (Bảng 10) đánh giá đạt / không đạt._
+
+**Bảng 11b – Độ đồng thuận trên hồ sơ chấm chung (Krippendorff α, thang khoảng)**
+
+| cap       | tieu_chi         |   n_muc |   alpha |   lech_tb |   trung_khop |   lech_le_1 |
+|:----------|:-----------------|--------:|--------:|----------:|-------------:|------------:|
+| tất cả    | dung_du_kien_1_5 |      15 |   0.499 |   nan     |      nan     |     nan     |
+| Khoi–Nam  | dung_du_kien_1_5 |      15 |   0.131 |     0.733 |        0.533 |       0.8   |
+| Khoi–Phúc | dung_du_kien_1_5 |      15 |   0.157 |     0.867 |        0.467 |       0.8   |
+| Nam–Phúc  | dung_du_kien_1_5 |      15 |   0.952 |     0.133 |        0.867 |       1     |
+| tất cả    | de_hieu_1_5      |      15 |  -0.048 |   nan     |      nan     |     nan     |
+| Khoi–Nam  | de_hieu_1_5      |      15 |  -0.595 |     0.867 |        0.267 |       0.867 |
+| Khoi–Phúc | de_hieu_1_5      |      15 |  -0.45  |     0.8   |        0.333 |       0.867 |
+| Nam–Phúc  | de_hieu_1_5      |      15 |   0.762 |     0.2   |        0.8   |       1     |
+| tất cả    | huu_ich_1_5      |      15 |   0.194 |   nan     |      nan     |     nan     |
+| Khoi–Nam  | huu_ich_1_5      |      15 |  -0.208 |     0.533 |        0.533 |       0.933 |
+| Khoi–Phúc | huu_ich_1_5      |      15 |  -0.033 |     0.733 |        0.333 |       0.933 |
+| Nam–Phúc  | huu_ich_1_5      |      15 |   0.619 |     0.333 |        0.667 |       1     |
+
+_alpha: 1 = đồng thuận hoàn toàn, 0 = như ngẫu nhiên, < 0 = bất đồng có hệ thống. lech_tb: độ lệch tuyệt đối TB; trung_khop / lech_le_1: tỷ lệ mục cho cùng điểm / lệch ≤ 1 điểm._
+
+**Bảng 11c – Kiểm tra chất lượng người chấm**
+
+| nguoi_cham   |   n_dong |   n_ho_so |   n_dong_bi_co |   n_co_ghi_chu |   n_auto_so_ngoai_du_kien |   n_cham_dung_ge4_khi_auto_bao_so_ngoai |   dung_tb_khi_auto_bao_so_ngoai |
+|:-------------|---------:|----------:|---------------:|---------------:|--------------------------:|----------------------------------------:|--------------------------------:|
+| Khoi         |       60 |        20 |             45 |              0 |                         6 |                                       6 |                               4 |
+| Nam          |       60 |        20 |              0 |             30 |                         2 |                                       0 |                               2 |
+| Phúc         |       60 |        20 |              0 |             28 |                         6 |                                       0 |                               1 |
+
+_n_dong_bi_co: dòng thuộc khối hồ sơ riêng (≥ 10 hồ sơ) mà mọi nguồn, mọi tiêu chí đều cùng một điểm (luật cố định trong `configs/llm.yaml`). n_cham_dung_ge4_khi_auto_bao_so_ngoai: số lần cho 'đúng dữ kiện' ≥ 4 dù bộ tự động thấy con số không có trong dữ kiện (rubric quy định 1 điểm)._
+
+
 ## Hình
 
 

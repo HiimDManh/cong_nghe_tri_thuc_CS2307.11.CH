@@ -267,8 +267,38 @@ hình boosting và RF lớn hơn 1–2 bậc độ lớn.
     phòng bằng template khi lời khuyên không đạt. Từ kết quả này, demo dùng `qwen3.8-27b` làm model Groq mặc định
     (`configs/llm.yaml`), còn `gpt-oss-120b` chỉ giữ để so sánh.
   - Hạn chế: bộ kiểm tra hướng là heuristic. Ngoài ra, sau khi đọc lỗi, nhóm sửa một lỗi bắt nhầm: số thứ tự
-    "kế hoạch 2" không còn bị tính là số bịa. Sửa này áp dụng cho mọi nguồn lời khuyên; chấm tay của nhóm sẽ bổ sung
-    đánh giá chất lượng.
+    "kế hoạch 2" không còn bị tính là số bịa. Sửa này áp dụng cho mọi nguồn lời khuyên. Phần chấm tay dưới đây bổ
+    sung đánh giá chất lượng.
+
+**Chấm tay.** Ba thành viên chấm độc lập theo rubric 1–5 (`docs/handoff/llm_rating_rubric.md`). Mỗi người chấm 15 hồ
+sơ riêng và 5 hồ sơ chung, với cả 3 nguồn, tổng cộng {{num:rating_n_rows}} dòng. Kết quả tính bằng
+`python -m src.cli rating`.
+
+{{table:llm_rating}}
+
+<!-- Mạnh: nếu Khôi chấm lại hồ sơ 15–29 thì chạy lại `cli rating` + `eval tables`, rồi sửa đoạn "Chất lượng chấm"
+bên dưới cho khớp. -->
+- **Đúng dữ kiện:** template {{num:rating_dung.template}}, `qwen3.8-27b` {{num:rating_dung.groq:qwen3.8-27b}},
+  `gpt-oss-120b` {{num:rating_dung.groq:gpt-oss-120b}}. Thứ tự này trùng với kiểm tra tự động (Bảng 10).
+- Người chấm và bộ kiểm tra tự động khớp nhau. Ở `gpt-oss-120b`, lời khuyên bị bộ tự động đánh "không đạt" chỉ được
+  {{num:rating_dung_khi_auto_khong_dat.groq:gpt-oss-120b}} điểm đúng dữ kiện, còn lời khuyên "đạt" được
+  {{num:rating_dung_khi_auto_dat.groq:gpt-oss-120b}}. Tuy vậy, điểm của lời khuyên "đạt" vẫn thấp hơn hẳn `qwen3.8-27b`.
+  Người chấm ghi lại những lỗi mà bộ tự động không bắt được: gắn đơn vị "%" cho `chi_phi`, so sánh nhầm đối tượng, bỏ
+  sót việc "không đạt được mục tiêu".
+- **Dễ hiểu, hữu ích:** `qwen3.8-27b` cao nhất ({{num:rating_de_hieu.groq:qwen3.8-27b}} /
+  {{num:rating_huu_ich.groq:qwen3.8-27b}}). Template đúng tuyệt đối nhưng khô cứng
+  ({{num:rating_de_hieu.template}} / {{num:rating_huu_ich.template}}). Đây là lý do vẫn dùng LLM, có bộ kiểm tra đứng
+  sau, thay vì chỉ dùng template.
+- **Đồng thuận:** trên hồ sơ chung, Krippendorff α cho "đúng dữ kiện" là {{num:rating_alpha.tất cả.dung}} khi tính cả
+  ba người. Cặp Nam–Phúc đạt {{num:rating_alpha.Nam–Phúc.dung}}, nhưng hai cặp có Khôi chỉ đạt
+  {{num:rating_alpha.Khoi–Nam.dung}} và {{num:rating_alpha.Khoi–Phúc.dung}}. Với "dễ hiểu" và "hữu ích", α thấp hơn
+  nhiều, nghĩa là hai tiêu chí này mang tính chủ quan.
+- **Chất lượng chấm:** luật cố định trong `configs/llm.yaml` gắn cờ {{num:rating_n_flagged.Khoi}} dòng của một người
+  chấm. Ở 15 hồ sơ riêng của người này, mọi nguồn đều nhận cùng một bộ điểm, và có
+  {{num:rating_n_contra.Khoi}} lần người này cho ≥ 4 điểm "đúng dữ kiện" dù lời khuyên chứa số không có trong dữ kiện
+  (rubric quy định 1 điểm). Các dòng bị cờ không được tính vào bảng chính, nên bảng chính dùng
+  {{num:rating_n_rows_used}} dòng; bảng 11c vẫn công bố chúng. Mẫu chấm nhỏ (≤ 35 hồ sơ mỗi nguồn) nên chỉ dùng để xác
+  nhận thứ tự, không dùng để so sánh sát nút.
 
 ### 4.12. Tổng hợp
 | Tiêu chí | Tốt hơn | Ghi chú |

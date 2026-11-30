@@ -328,9 +328,47 @@ def llm() -> str | None:
                   "hạn tốc độ (HTTP 429) của gói miễn phí → không dùng để so tốc độ model._")
 
 
+def llm_rating() -> str | None:
+    """Bảng 11 – chấm tay (từ `python -m src.cli rating`)."""
+    d = _r("llm_rating")
+    f_agr, f_qa = path("experiments", "llm_rating", "agreement.csv"), path("experiments", "llm_rating", "rater_qa.csv")
+    if d is None or not f_agr.exists() or not f_qa.exists():
+        return None
+    agr, qa = pd.read_csv(f_agr), pd.read_csv(f_qa)
+    crit = {"dung_du_kien_1_5": "dung", "de_hieu_1_5": "de_hieu", "huu_ich_1_5": "huu_ich"}
+    for _, r in d.iterrows():
+        for c, k in crit.items():
+            KEY[f"rating_{k}.{r['provider']}"] = f"{r[c]:.2f}"
+        KEY[f"rating_n_ho_so.{r['provider']}"] = f"{int(r['n_ho_so'])}"
+        for c in ("dung_khi_auto_dat", "dung_khi_auto_khong_dat"):
+            if pd.notna(r[c]):
+                KEY[f"rating_{c}.{r['provider']}"] = f"{r[c]:.2f}"
+    for _, r in agr.iterrows():
+        KEY[f"rating_alpha.{r['cap']}.{crit[r['tieu_chi']]}"] = f"{r['alpha']:.2f}"
+    for _, r in qa.iterrows():
+        KEY[f"rating_n_flagged.{r['nguoi_cham']}"] = f"{int(r['n_dong_bi_co'])}"
+        KEY[f"rating_n_contra.{r['nguoi_cham']}"] = f"{int(r['n_cham_dung_ge4_khi_auto_bao_so_ngoai'])}"
+    KEY["rating_n_rows"] = f"{int(qa['n_dong'].sum())}"
+    KEY["rating_n_rows_used"] = f"{int(qa['n_dong'].sum() - qa['n_dong_bi_co'].sum())}"
+    t1 = d.round(2).to_markdown(index=False)
+    t2 = agr.round(3).to_markdown(index=False)
+    t3 = qa.round(2).to_markdown(index=False)
+    return _write("llm_rating", "Bảng 11 – Chấm tay lời khuyên LLM (rubric 1–5)",
+                  t1 + "\n\n_Mỗi (hồ sơ, nguồn) lấy TB các người chấm trước rồi TB theo nguồn; dòng bị cờ điền đồng loạt "
+                  "không tính (xem bảng kiểm tra người chấm). dung_khi_auto_dat / _khong_dat: điểm 'đúng dữ kiện' TB "
+                  "khi bộ kiểm tra tự động (Bảng 10) đánh giá đạt / không đạt._\n\n"
+                  "**Bảng 11b – Độ đồng thuận trên hồ sơ chấm chung (Krippendorff α, thang khoảng)**\n\n" + t2 +
+                  "\n\n_alpha: 1 = đồng thuận hoàn toàn, 0 = như ngẫu nhiên, < 0 = bất đồng có hệ thống. lech_tb: độ "
+                  "lệch tuyệt đối TB; trung_khop / lech_le_1: tỷ lệ mục cho cùng điểm / lệch ≤ 1 điểm._\n\n"
+                  "**Bảng 11c – Kiểm tra chất lượng người chấm**\n\n" + t3 +
+                  "\n\n_n_dong_bi_co: dòng thuộc khối hồ sơ riêng (≥ 10 hồ sơ) mà mọi nguồn, mọi tiêu chí đều cùng một "
+                  "điểm (luật cố định trong `configs/llm.yaml`). n_cham_dung_ge4_khi_auto_bao_so_ngoai: số lần cho 'đúng "
+                  "dữ kiện' ≥ 4 dù bộ tự động thấy con số không có trong dữ kiện (rubric quy định 1 điểm)._")
+
+
 def main() -> None:
     parts = [f() for f in (main_cv, significance, missing, learning_curve, xgb_disc_diag, sector_shift, consistency,
-                           stability, cost, lambda_, llm)]
+                           stability, cost, lambda_, llm, llm_rating)]
     OUT.mkdir(parents=True, exist_ok=True)
     (OUT / "key_numbers.json").write_text(json.dumps(KEY, ensure_ascii=False, indent=1), encoding="utf-8")
     figs = sorted(p.name for p in path("reports", "figures").glob("exp_*.png"))

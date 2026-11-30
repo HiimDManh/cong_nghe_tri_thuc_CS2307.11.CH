@@ -108,7 +108,8 @@ class LLMClient:
                                                          "maxOutputTokens": c["max_tokens"]}})
             r.raise_for_status()
             parts = r.json()["candidates"][0]["content"]["parts"]
-            return "".join(x.get("text", "") for x in parts).strip()
+            # Gemini 3.x có thể trả kèm phần suy nghĩ ("thought": true) -> bỏ, chỉ giữ lời khuyên
+            return "".join(x.get("text", "") for x in parts if not x.get("thought")).strip()
         if self.provider == "groq":
             r = requests.post(p["url"], timeout=c["timeout_s"],
                               headers={"Authorization": f"Bearer {_env('GROQ_API_KEY')}"},

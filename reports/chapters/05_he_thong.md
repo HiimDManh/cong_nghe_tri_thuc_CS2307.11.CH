@@ -29,11 +29,11 @@ Giao diện ứng dụng (`src/app/streamlit_app.py`) gồm thanh cài đặt b�
 
 Kết quả phân tích được tổ chức thành sáu màn hình chuyên biệt:
 
-- **Tab 1 – Kết quả.** Màn hình tổng hợp điểm tín dụng (300–850), mức phân loại rủi ro, xác suất vỡ nợ ước tính và tỷ lệ trường thông tin chưa biết của hồ sơ đang xét. Bảng đối sánh đặt kết quả của Mạng Bayes cạnh điểm FICO rule-based và XGBoost, đi kèm biểu đồ thanh ngang biểu diễn số điểm cộng/trừ của từng yếu tố so với một hồ sơ có cùng các đặc trưng khác nhưng yếu tố đó ở mức phổ biến trong quần thể.
+- **Tab 1 – Kết quả.** Màn hình tổng hợp điểm tín dụng (300–850), mức phân loại rủi ro, xác suất vỡ nợ ước tính và số ô nhập đang để *Không rõ* (phần chú thích cho biết số nút Mạng Bayes tương ứng không có bằng chứng, vì một ô có thể ảnh hưởng 0–2 nút). Bảng đối sánh đặt kết quả của Mạng Bayes cạnh điểm FICO rule-based và XGBoost, đi kèm biểu đồ thanh ngang biểu diễn số điểm cộng/trừ của từng yếu tố so với một hồ sơ có cùng các đặc trưng khác nhưng yếu tố đó ở mức phổ biến trong quần thể.
 
 {{fig:demo_01_ket_qua.png|Màn hình Kết quả: điểm tín dụng, đối sánh FICO/XGBoost và biểu đồ đóng góp từng yếu tố}}
 
-- **Tab 2 – Đồ thị nhân quả.** Toàn bộ cấu trúc DAG 20 nút được trực quan hóa bằng Graphviz, phân biệt màu giữa 14 nút học từ dữ liệu (xanh), 5 nút tri thức chuyên gia (cam) và nút đích Vỡ nợ (hồng cam). Các nút đã có bằng chứng từ biểu mẫu được tô viền đậm, còn nhãn bên trong mỗi nút cập nhật trực tiếp trạng thái hoặc xác suất hậu nghiệm ứng với hồ sơ hiện tại, giúp người dùng theo dõi đường truyền tác động từ ngành nghề tới rủi ro vỡ nợ.
+- **Tab 2 – Đồ thị nhân quả.** Toàn bộ cấu trúc DAG 20 nút được trực quan hóa bằng Graphviz, phân biệt màu giữa 13 nút đầu vào học từ dữ liệu (xanh), 6 nút tri thức chuyên gia (cam) và nút đích Vỡ nợ (hồng cam; nút này cũng học từ dữ liệu, nên tổng cộng có 14 nút dữ liệu và 6 nút chuyên gia như ở Chương 2). Các nút đã có bằng chứng từ biểu mẫu được tô viền đậm, còn nhãn bên trong mỗi nút cập nhật trực tiếp trạng thái hoặc xác suất hậu nghiệm ứng với hồ sơ hiện tại, giúp người dùng theo dõi đường truyền tác động từ ngành nghề tới rủi ro vỡ nợ.
 
 {{fig:demo_02_do_thi.png|Màn hình Đồ thị nhân quả với trạng thái bằng chứng (viền đậm) và xác suất hậu nghiệm trên từng nút}}
 
@@ -71,11 +71,11 @@ Kết quả đánh giá tự động trên 50 hồ sơ kiểm thử (Bảng 10) 
 
 Vì quy tắc kiểm tra hướng `direction_ok` dựa trên khớp từ khóa nên vẫn có giới hạn với câu ghép phức tạp, nhóm kết hợp thêm bước **đánh giá thủ công độc lập** của ba thành viên trên bộ 150 lời khuyên (`experiments/llm_faithfulness/samples_for_rating.csv`, gồm 3 nguồn × 50 hồ sơ; mỗi người chấm 15 hồ sơ riêng và 5 hồ sơ chung để đo độ đồng thuận) theo thang điểm Rubric 1–5 (`docs/handoff/llm_rating_rubric.md`) trên ba khía cạnh: *Đúng dữ kiện*, *Dễ hiểu* và *Hữu ích*.
 
-<!-- Mạnh sẽ tổng hợp bảng điểm chấm tay trung bình & độ đồng thuận của Nam, Khôi, Phúc sau ngày 30/11 để đối chiếu bổ sung với Chương 4. -->
+Kết quả chấm tay (điểm trung bình theo nguồn, độ đồng thuận Krippendorff α và kiểm tra chất lượng người chấm) nằm ở Bảng 11, mục 4.11.
 
 ### 5.4. Triển khai
 Ứng dụng được đóng gói gọn nhẹ để vận hành hoàn toàn trên hạ tầng miễn phí mà **không cần tải tập dữ liệu gốc Home Credit** lên máy chủ (`docs/DEPLOY.md`). Toàn bộ tham số cần thiết cho suy luận trực tuyến đã được xuất sẵn ra định dạng văn bản JSON đặt trong thư mục `models/` (gồm `bn_expert_mono.json`, `bn_expert.json`, `discretizer.json` và mô hình đối sánh `xgb_disc.json` khoảng vài trăm KB), kết hợp cùng `configs/`, `knowledge_base/` và `data/samples/profiles.csv`. Tệp phụ thuộc riêng `src/app/requirements.txt` chỉ giữ các thư viện phục vụ giao diện và suy luận nhẹ (`streamlit`, `numpy`, `pandas`, `pyyaml`, `altair`, `graphviz`, `xgboost`), loại bỏ các thư viện huấn luyện/kiểm định nặng như `lightgbm`, `optuna`, `shap` hay `pgmpy` để rút ngắn thời gian khởi tạo container.
 
-Hệ thống được triển khai công khai trên **Streamlit Community Cloud** (Python 3.12, điểm vào `src/app/streamlit_app.py`, với Hugging Face Spaces làm phương án dự phòng). Về bảo mật, khóa API (`GROQ_API_KEY`, `GEMINI_API_KEY`) tuyệt đối không lưu trong mã nguồn hay lịch sử Git mà chỉ nạp qua biến môi trường `.env` khi chạy cục bộ hoặc qua kho **Secrets** (`st.secrets`) trên đám mây; khóa Gemini được truyền qua HTTP header `x-goog-api-key` thay vì gắn vào URL, và thông báo lỗi trên giao diện chỉ hiển thị loại sự cố mà không làm lộ thông tin xác thực. Ngay cả khi triển khai ở môi trường không cấu hình khóa API, toàn bộ sáu màn hình của demo vẫn hoạt động đầy đủ với chế độ lời khuyên `template`.
+Hệ thống được chuẩn bị để triển khai trên **Streamlit Community Cloud** (Python 3.12, điểm vào `src/app/streamlit_app.py`, hướng dẫn ở `docs/DEPLOY.md`), với Hugging Face Spaces làm phương án dự phòng. Về bảo mật, khóa API (`GROQ_API_KEY`, `GEMINI_API_KEY`) tuyệt đối không lưu trong mã nguồn hay lịch sử Git mà chỉ nạp qua biến môi trường `.env` khi chạy cục bộ hoặc qua kho **Secrets** (`st.secrets`) trên đám mây; khóa Gemini được truyền qua HTTP header `x-goog-api-key` thay vì gắn vào URL, và thông báo lỗi trên giao diện chỉ hiển thị loại sự cố mà không làm lộ thông tin xác thực. Ngay cả khi triển khai ở môi trường không cấu hình khóa API, toàn bộ sáu màn hình của demo vẫn hoạt động đầy đủ với chế độ lời khuyên `template`.
 
 <!-- Điền link sau khi deploy (28/11): Địa chỉ truy cập bản demo trực tuyến: https://...streamlit.app -->

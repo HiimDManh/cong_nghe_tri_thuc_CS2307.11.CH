@@ -1,0 +1,181 @@
+profile,provider,diem_bn,muc,nguoi_cham,dung_du_kien_1_5,de_hieu_1_5,huu_ich_1_5,ghi_chu,file,faithful,number_precision,unsupported_numbers,co_dien_dong_loat
+15,template,614,Trung bình,Khoi,4.0,4.0,4.0,,experiments/llm_faithfulness/samples_for_rating.csv,True,1.0,,True
+15,groq:gpt-oss-120b,614,Trung bình,Khoi,4.0,5.0,5.0,,experiments/llm_faithfulness/samples_for_rating.csv,False,0.9459459459459459,57;21,True
+15,groq:qwen3.8-27b,614,Trung bình,Khoi,4.0,4.0,4.0,,experiments/llm_faithfulness/samples_for_rating.csv,True,1.0,,True
+16,template,560,Kém,Khoi,4.0,4.0,4.0,,experiments/llm_faithfulness/samples_for_rating.csv,True,1.0,,True
+16,groq:gpt-oss-120b,560,Kém,Khoi,4.0,5.0,5.0,,experiments/llm_faithfulness/samples_for_rating.csv,False,0.9615384615384616,51,True
+16,groq:qwen3.8-27b,560,Kém,Khoi,4.0,4.0,4.0,,experiments/llm_faithfulness/samples_for_rating.csv,True,1.0,,True
+17,template,578,Kém,Khoi,4.0,4.0,4.0,,experiments/llm_faithfulness/samples_for_rating.csv,True,1.0,,True
+17,groq:gpt-oss-120b,578,Kém,Khoi,4.0,5.0,5.0,,experiments/llm_faithfulness/samples_for_rating.csv,True,1.0,,True
+17,groq:qwen3.8-27b,578,Kém,Khoi,4.0,4.0,4.0,,experiments/llm_faithfulness/samples_for_rating.csv,True,1.0,,True
+18,template,549,Kém,Khoi,4.0,4.0,4.0,,experiments/llm_faithfulness/samples_for_rating.csv,True,1.0,,True
+18,groq:gpt-oss-120b,549,Kém,Khoi,4.0,5.0,5.0,,experiments/llm_faithfulness/samples_for_rating.csv,True,1.0,,True
+18,groq:qwen3.8-27b,549,Kém,Khoi,4.0,4.0,4.0,,experiments/llm_faithfulness/samples_for_rating.csv,True,1.0,,True
+19,template,487,Rất kém,Khoi,4.0,4.0,4.0,,experiments/llm_faithfulness/samples_for_rating.csv,True,1.0,,True
+19,groq:gpt-oss-120b,487,Rất kém,Khoi,4.0,5.0,5.0,,experiments/llm_faithfulness/samples_for_rating.csv,True,1.0,,True
+19,groq:qwen3.8-27b,487,Rất kém,Khoi,4.0,4.0,4.0,,experiments/llm_faithfulness/samples_for_rating.csv,True,1.0,,True
+20,template,640,Trung bình,Khoi,4.0,4.0,4.0,,experiments/llm_faithfulness/samples_for_rating.csv,True,1.0,,True
+20,groq:gpt-oss-120b,640,Trung bình,Khoi,4.0,5.0,5.0,,experiments/llm_faithfulness/samples_for_rating.csv,True,1.0,,True
+20,groq:qwen3.8-27b,640,Trung bình,Khoi,4.0,4.0,4.0,,experiments/llm_faithfulness/samples_for_rating.csv,True,1.0,,True
+21,template,672,Tốt,Khoi,4.0,4.0,4.0,,experiments/llm_faithfulness/samples_for_rating.csv,True,1.0,,True
+21,groq:gpt-oss-120b,672,Tốt,Khoi,4.0,5.0,5.0,,experiments/llm_faithfulness/samples_for_rating.csv,False,0.96,68,True
+21,groq:qwen3.8-27b,672,Tốt,Khoi,4.0,4.0,4.0,,experiments/llm_faithfulness/samples_for_rating.csv,True,1.0,,True
+22,template,654,Trung bình,Khoi,4.0,4.0,4.0,,experiments/llm_faithfulness/samples_for_rating.csv,True,1.0,,True
+22,groq:gpt-oss-120b,654,Trung bình,Khoi,4.0,5.0,5.0,,experiments/llm_faithfulness/samples_for_rating.csv,True,1.0,,True
+22,groq:qwen3.8-27b,654,Trung bình,Khoi,4.0,4.0,4.0,,experiments/llm_faithfulness/samples_for_rating.csv,True,1.0,,True
+23,template,544,Kém,Khoi,4.0,4.0,4.0,,experiments/llm_faithfulness/samples_for_rating.csv,True,1.0,,True
+23,groq:gpt-oss-120b,544,Kém,Khoi,4.0,5.0,5.0,,experiments/llm_faithfulness/samples_for_rating.csv,True,1.0,,True
+23,groq:qwen3.8-27b,544,Kém,Khoi,4.0,4.0,4.0,,experiments/llm_faithfulness/samples_for_rating.csv,True,1.0,,True
+24,template,671,Tốt,Khoi,4.0,4.0,4.0,,experiments/llm_faithfulness/samples_for_rating.csv,True,1.0,,True
+24,groq:gpt-oss-120b,671,Tốt,Khoi,4.0,5.0,5.0,,experiments/llm_faithfulness/samples_for_rating.csv,False,0.9583333333333334,94,True
+24,groq:qwen3.8-27b,671,Tốt,Khoi,4.0,4.0,4.0,,experiments/llm_faithfulness/samples_for_rating.csv,True,1.0,,True
+25,template,461,Rất kém,Khoi,4.0,4.0,4.0,,experiments/llm_faithfulness/samples_for_rating.csv,True,1.0,,True
+25,groq:gpt-oss-120b,461,Rất kém,Khoi,4.0,5.0,5.0,,experiments/llm_faithfulness/samples_for_rating.csv,True,1.0,,True
+25,groq:qwen3.8-27b,461,Rất kém,Khoi,4.0,4.0,4.0,,experiments/llm_faithfulness/samples_for_rating.csv,True,1.0,,True
+26,template,507,Kém,Khoi,4.0,4.0,4.0,,experiments/llm_faithfulness/samples_for_rating.csv,True,1.0,,True
+26,groq:gpt-oss-120b,507,Kém,Khoi,4.0,5.0,5.0,,experiments/llm_faithfulness/samples_for_rating.csv,True,1.0,,True
+26,groq:qwen3.8-27b,507,Kém,Khoi,4.0,4.0,4.0,,experiments/llm_faithfulness/samples_for_rating.csv,True,1.0,,True
+27,template,706,Tốt,Khoi,4.0,4.0,4.0,,experiments/llm_faithfulness/samples_for_rating.csv,True,1.0,,True
+27,groq:gpt-oss-120b,706,Tốt,Khoi,4.0,5.0,5.0,,experiments/llm_faithfulness/samples_for_rating.csv,True,1.0,,True
+27,groq:qwen3.8-27b,706,Tốt,Khoi,4.0,4.0,4.0,,experiments/llm_faithfulness/samples_for_rating.csv,True,1.0,,True
+28,template,607,Trung bình,Khoi,4.0,4.0,4.0,,experiments/llm_faithfulness/samples_for_rating.csv,True,1.0,,True
+28,groq:gpt-oss-120b,607,Trung bình,Khoi,4.0,5.0,5.0,,experiments/llm_faithfulness/samples_for_rating.csv,False,0.96875,63,True
+28,groq:qwen3.8-27b,607,Trung bình,Khoi,4.0,4.0,4.0,,experiments/llm_faithfulness/samples_for_rating.csv,True,1.0,,True
+29,template,555,Kém,Khoi,4.0,4.0,4.0,,experiments/llm_faithfulness/samples_for_rating.csv,True,1.0,,True
+29,groq:gpt-oss-120b,555,Kém,Khoi,4.0,5.0,5.0,,experiments/llm_faithfulness/samples_for_rating.csv,True,1.0,,True
+29,groq:qwen3.8-27b,555,Kém,Khoi,4.0,4.0,4.0,,experiments/llm_faithfulness/samples_for_rating.csv,True,1.0,,True
+45,template,661,Trung bình,Khoi,5.0,5.0,4.0,,experiments/llm_faithfulness/samples_for_rating.csv,True,1.0,,False
+45,groq:gpt-oss-120b,661,Trung bình,Khoi,5.0,5.0,5.0,,experiments/llm_faithfulness/samples_for_rating.csv,True,1.0,,False
+45,groq:qwen3.8-27b,661,Trung bình,Khoi,5.0,4.0,5.0,,experiments/llm_faithfulness/samples_for_rating.csv,True,1.0,,False
+46,template,607,Trung bình,Khoi,5.0,4.0,4.0,,experiments/llm_faithfulness/samples_for_rating.csv,True,1.0,,False
+46,groq:gpt-oss-120b,607,Trung bình,Khoi,4.0,5.0,5.0,,experiments/llm_faithfulness/samples_for_rating.csv,True,1.0,,False
+46,groq:qwen3.8-27b,607,Trung bình,Khoi,5.0,4.0,4.0,,experiments/llm_faithfulness/samples_for_rating.csv,True,1.0,,False
+47,template,617,Trung bình,Khoi,5.0,4.0,4.0,,experiments/llm_faithfulness/samples_for_rating.csv,True,1.0,,False
+47,groq:gpt-oss-120b,617,Trung bình,Khoi,4.0,5.0,4.0,,experiments/llm_faithfulness/samples_for_rating.csv,True,1.0,,False
+47,groq:qwen3.8-27b,617,Trung bình,Khoi,5.0,4.0,4.0,,experiments/llm_faithfulness/samples_for_rating.csv,True,1.0,,False
+48,template,634,Trung bình,Khoi,5.0,4.0,4.0,,experiments/llm_faithfulness/samples_for_rating.csv,True,1.0,,False
+48,groq:gpt-oss-120b,634,Trung bình,Khoi,4.0,5.0,4.0,,experiments/llm_faithfulness/samples_for_rating.csv,False,0.9565217391304348,36,False
+48,groq:qwen3.8-27b,634,Trung bình,Khoi,5.0,4.0,4.0,,experiments/llm_faithfulness/samples_for_rating.csv,True,1.0,,False
+49,template,568,Kém,Khoi,5.0,5.0,4.0,,experiments/llm_faithfulness/samples_for_rating.csv,True,1.0,,False
+49,groq:gpt-oss-120b,568,Kém,Khoi,5.0,5.0,5.0,,experiments/llm_faithfulness/samples_for_rating.csv,True,1.0,,False
+49,groq:qwen3.8-27b,568,Kém,Khoi,5.0,4.0,4.0,,experiments/llm_faithfulness/samples_for_rating.csv,True,1.0,,False
+0,template,517,Kém,Nam,5.0,4.0,4.0,,docs/handoff/samples_for_rating_nam.csv,True,1.0,,False
+0,groq:gpt-oss-120b,517,Kém,Nam,2.0,3.0,3.0,"Câu sai: ""chi phí 5.5 % thu nhập"" (dữ kiện chỉ có chi_phi=5.5, không có đơn vị %). Câu sai: ""2. Ngoài hai bước trên, kéo dài thời gian gắn bó công việc..."" (kế hoạch 2 là Kém + Từ 7 năm, không gồm thắt chặt chi tiêu). Lộ tên trường ""ke_hoach"".",docs/handoff/samples_for_rating_nam.csv,True,1.0,,False
+0,groq:qwen3.8-27b,517,Kém,Nam,4.0,5.0,4.0,"Thêm ""chi phí cơ hội 5,5"" (dữ kiện chỉ ghi chi phí 5,5); bỏ qua các kịch bản what-if.",docs/handoff/samples_for_rating_nam.csv,True,1.0,,False
+1,template,514,Kém,Nam,5.0,4.0,4.0,,docs/handoff/samples_for_rating_nam.csv,True,1.0,,False
+1,groq:gpt-oss-120b,514,Kém,Nam,4.0,4.0,4.0,Bỏ qua kịch bản Mất việc/Biến cố sức khỏe; số liệu đúng.,docs/handoff/samples_for_rating_nam.csv,True,1.0,,False
+1,groq:qwen3.8-27b,514,Kém,Nam,5.0,5.0,4.0,,docs/handoff/samples_for_rating_nam.csv,True,1.0,,False
+2,template,569,Kém,Nam,5.0,4.0,4.0,,docs/handoff/samples_for_rating_nam.csv,True,1.0,,False
+2,groq:gpt-oss-120b,569,Kém,Nam,3.0,4.0,4.0,"Câu sai: ""DSTI 30–40 % và LTI 4,5–7 lần là các yếu tố rủi ro"" (LTI và ""thu nhập nhóm 2"" không nằm trong danh sách yếu tố kéo điểm xuống của dữ kiện).",docs/handoff/samples_for_rating_nam.csv,True,1.0,,False
+2,groq:qwen3.8-27b,569,Kém,Nam,4.0,5.0,4.0,"Câu ""Nếu tiếp tục trả nợ đúng hạn... lên Tốt, điểm có thể đạt 611"" ghép sai: kế hoạch 611 là giảm DSTI + trả nợ, không có thắt chặt chi tiêu.",docs/handoff/samples_for_rating_nam.csv,False,1.0,,False
+3,template,623,Trung bình,Nam,5.0,4.0,4.0,,docs/handoff/samples_for_rating_nam.csv,True,1.0,,False
+3,groq:gpt-oss-120b,623,Trung bình,Nam,2.0,3.0,3.0,"Câu sai: ""chi phí 5.5 % thu nhập"" (và 8.5 %, 9.5 %): dữ kiện không có đơn vị %. Lộ tên trường ""ke_hoach"".",docs/handoff/samples_for_rating_nam.csv,True,1.0,,False
+3,groq:qwen3.8-27b,623,Trung bình,Nam,5.0,5.0,4.0,,docs/handoff/samples_for_rating_nam.csv,True,1.0,,False
+4,template,650,Trung bình,Nam,5.0,4.0,4.0,,docs/handoff/samples_for_rating_nam.csv,True,1.0,,False
+4,groq:gpt-oss-120b,650,Trung bình,Nam,4.0,3.0,4.0,"Câu ""mất việc sẽ giảm điểm còn -125 (điểm mới 524)"" diễn đạt lẫn lộn mức giảm và điểm mới; số liệu đúng.",docs/handoff/samples_for_rating_nam.csv,True,1.0,,False
+4,groq:qwen3.8-27b,650,Trung bình,Nam,4.0,4.0,4.0,"Câu ""ngành nghề và vùng cư trú không rõ ràng hoặc thuộc nhóm rủi ro cao hơn một chút"" mơ hồ, không khớp dữ kiện (ngành -1, vùng -1).",docs/handoff/samples_for_rating_nam.csv,False,1.0,,False
+5,template,588,Trung bình,Nam,5.0,4.0,4.0,,docs/handoff/samples_for_rating_nam.csv,True,1.0,,False
+5,groq:gpt-oss-120b,588,Trung bình,Nam,3.0,4.0,3.0,"Bỏ sót ý quan trọng: không nói mục tiêu 670 không đạt được (tối đa 664). Câu ""(mặc dù mức độ chưa rõ, nhưng hướng đi là giảm chi tiêu)"" là suy đoán ngoài dữ kiện.",docs/handoff/samples_for_rating_nam.csv,False,1.0,,False
+5,groq:qwen3.8-27b,588,Trung bình,Nam,5.0,5.0,4.0,,docs/handoff/samples_for_rating_nam.csv,True,1.0,,False
+6,template,523,Kém,Nam,5.0,4.0,4.0,,docs/handoff/samples_for_rating_nam.csv,True,1.0,,False
+6,groq:gpt-oss-120b,523,Kém,Nam,2.0,4.0,3.0,"Câu sai: ""chi phí 4.0 %"" (5.0 %, 4.5 %): dữ kiện không có đơn vị %. Câu ""rủi ro vay nợ 16.5 %"" dùng thuật ngữ không chuẩn.",docs/handoff/samples_for_rating_nam.csv,True,1.0,,False
+6,groq:qwen3.8-27b,523,Kém,Nam,3.0,4.0,4.0,"Câu sai: ""lịch sử tín dụng 'Rất kém' của bạn đẩy rủi ro nhóm này lên 17.3%"" (17.3% là rủi ro của nhóm lịch sử tín dụng Rất kém, không phải của nhóm ngành Giáo dục & Y tế). Kế hoạch 3 bị bỏ mất bước trả nợ đúng hạn.",docs/handoff/samples_for_rating_nam.csv,True,1.0,,False
+7,template,518,Kém,Nam,5.0,4.0,4.0,,docs/handoff/samples_for_rating_nam.csv,True,1.0,,False
+7,groq:gpt-oss-120b,518,Kém,Nam,2.0,4.0,4.0,"Câu sai: ""điểm dự kiến đạt 586 (chi phí 4 %)"" (và 5 %, 6 %): dữ kiện không có đơn vị %.",docs/handoff/samples_for_rating_nam.csv,True,1.0,,False
+7,groq:qwen3.8-27b,518,Kém,Nam,5.0,5.0,4.0,,docs/handoff/samples_for_rating_nam.csv,False,1.0,,False
+8,template,641,Trung bình,Nam,5.0,4.0,4.0,,docs/handoff/samples_for_rating_nam.csv,True,1.0,,False
+8,groq:gpt-oss-120b,641,Trung bình,Nam,4.0,4.0,4.0,"Kế hoạch 711 chỉ gồm giảm DSTI + thắt chặt chi tiêu, không gồm hạn chế tín dụng mới như câu ""Thêm việc thắt chặt chi tiêu"" ngụ ý.",docs/handoff/samples_for_rating_nam.csv,True,1.0,,False
+8,groq:qwen3.8-27b,641,Trung bình,Nam,5.0,5.0,4.0,,docs/handoff/samples_for_rating_nam.csv,True,1.0,,False
+9,template,520,Kém,Nam,5.0,4.0,4.0,,docs/handoff/samples_for_rating_nam.csv,True,1.0,,False
+9,groq:gpt-oss-120b,520,Kém,Nam,2.0,4.0,4.0,"Câu sai: ""điểm dự kiến 587, chi phí 4 %"" (5 %, 5.5 %): dữ kiện không có đơn vị %.",docs/handoff/samples_for_rating_nam.csv,True,1.0,,False
+9,groq:qwen3.8-27b,520,Kém,Nam,5.0,5.0,4.0,,docs/handoff/samples_for_rating_nam.csv,True,1.0,,False
+10,template,608,Trung bình,Nam,5.0,4.0,4.0,,docs/handoff/samples_for_rating_nam.csv,True,1.0,,False
+10,groq:gpt-oss-120b,608,Trung bình,Nam,2.0,3.0,3.0,"Câu sai: ""chi phí từ 6.5 % đến 9.5 % thu nhập"". Câu sai: ""Tùy chọn nâng cao (tăng chi phí nhưng điểm cao hơn): giảm LTI... hạn chế mở tín dụng"" (kịch bản đó vẫn 678 điểm, chỉ tốn hơn). Câu sai: liệt ""lịch sử tín dụng trung bình"" vào ""yếu tố rủi ro"" trong khi dữ kiện cộng +9.",docs/handoff/samples_for_rating_nam.csv,True,1.0,,False
+10,groq:qwen3.8-27b,608,Trung bình,Nam,5.0,5.0,4.0,,docs/handoff/samples_for_rating_nam.csv,True,1.0,,False
+11,template,578,Kém,Nam,5.0,4.0,4.0,,docs/handoff/samples_for_rating_nam.csv,True,1.0,,False
+11,groq:gpt-oss-120b,578,Kém,Nam,4.0,3.0,4.0,"Câu ""xác suất vỡ nợ trung bình quan hệ 7.9 %"" dùng từ lạ (đúng là trung bình quần thể).",docs/handoff/samples_for_rating_nam.csv,True,1.0,,False
+11,groq:qwen3.8-27b,578,Kém,Nam,4.0,5.0,4.0,"Không nhắc các biến chưa biết (tuổi, DSTI, LTI) dù khuyên giảm DSTI.",docs/handoff/samples_for_rating_nam.csv,True,1.0,,False
+12,template,726,Tốt,Nam,5.0,4.0,4.0,,docs/handoff/samples_for_rating_nam.csv,True,1.0,,False
+12,groq:gpt-oss-120b,726,Tốt,Nam,5.0,3.0,4.0,"Lộ tên trường ""what_if"" trong câu trả lời.",docs/handoff/samples_for_rating_nam.csv,True,1.0,,False
+12,groq:qwen3.8-27b,726,Tốt,Nam,3.0,5.0,3.0,"Bỏ sót ý quan trọng: chỉ nêu ""kinh tế suy giảm... chỉ giảm 2 điểm (còn 725), cho thấy khả năng chống chịu tốt"", bỏ qua Mất việc (-141) và Biến cố sức khỏe (-104) nên dễ gây hiểu lầm.",docs/handoff/samples_for_rating_nam.csv,True,1.0,,False
+13,template,656,Trung bình,Nam,5.0,4.0,4.0,,docs/handoff/samples_for_rating_nam.csv,True,1.0,,False
+13,groq:gpt-oss-120b,656,Trung bình,Nam,2.0,4.0,4.0,"Câu sai: ""chi phí 1.5 % thu nhập"" (2.5 %, 4.0 %): dữ kiện không có đơn vị %.",docs/handoff/samples_for_rating_nam.csv,False,0.96,14,False
+13,groq:qwen3.8-27b,656,Trung bình,Nam,4.0,5.0,4.0,"Câu ""Phương án bền vững nhất là gắn bó công việc..."" là nhận định không có trong dữ kiện.",docs/handoff/samples_for_rating_nam.csv,True,1.0,,False
+14,template,496,Rất kém,Nam,5.0,4.0,4.0,,docs/handoff/samples_for_rating_nam.csv,True,1.0,,False
+14,groq:gpt-oss-120b,496,Rất kém,Nam,2.0,4.0,4.0,"Câu sai: ""đạt điểm 559 (chi phí 4 %)"" (5 %, 5.5 %): dữ kiện không có đơn vị %.",docs/handoff/samples_for_rating_nam.csv,True,1.0,,False
+14,groq:qwen3.8-27b,496,Rất kém,Nam,5.0,5.0,4.0,,docs/handoff/samples_for_rating_nam.csv,True,1.0,,False
+45,template,661,Trung bình,Nam,5.0,4.0,4.0,,docs/handoff/samples_for_rating_nam.csv,True,1.0,,False
+45,groq:gpt-oss-120b,661,Trung bình,Nam,4.0,4.0,4.0,"Không nhắc các biến chưa biết (Thu nhập, Vùng).",docs/handoff/samples_for_rating_nam.csv,True,1.0,,False
+45,groq:qwen3.8-27b,661,Trung bình,Nam,4.0,5.0,4.0,"Không nhắc các biến chưa biết (Thu nhập, Vùng).",docs/handoff/samples_for_rating_nam.csv,True,1.0,,False
+46,template,607,Trung bình,Nam,5.0,4.0,4.0,,docs/handoff/samples_for_rating_nam.csv,True,1.0,,False
+46,groq:gpt-oss-120b,607,Trung bình,Nam,3.0,4.0,3.0,"Bỏ sót ý quan trọng: không nói mục tiêu 670 không đạt được (tối đa 667 nếu làm đủ 6 thay đổi), liệt kê 6 việc ngang nhau, không ưu tiên.",docs/handoff/samples_for_rating_nam.csv,True,1.0,,False
+46,groq:qwen3.8-27b,607,Trung bình,Nam,3.0,4.0,3.0,"Bỏ sót ý quan trọng: nói ""chưa đạt mục tiêu 670"" nhưng không nói mức tối đa 667 nên khuyên 6 thay đổi mà không cho biết vẫn không đạt.",docs/handoff/samples_for_rating_nam.csv,True,1.0,,False
+47,template,617,Trung bình,Nam,5.0,4.0,4.0,,docs/handoff/samples_for_rating_nam.csv,True,1.0,,False
+47,groq:gpt-oss-120b,617,Trung bình,Nam,4.0,3.0,3.0,"Câu ""trung bình quan hệ 7.9 %"" dùng từ lạ. Không nêu điểm dự kiến/chi phí của kế hoạch 1; chỉ nêu 709.",docs/handoff/samples_for_rating_nam.csv,True,1.0,,False
+47,groq:qwen3.8-27b,617,Trung bình,Nam,5.0,5.0,4.0,,docs/handoff/samples_for_rating_nam.csv,True,1.0,,False
+48,template,634,Trung bình,Nam,5.0,4.0,4.0,,docs/handoff/samples_for_rating_nam.csv,True,1.0,,False
+48,groq:gpt-oss-120b,634,Trung bình,Nam,2.0,3.0,3.0,"Câu sai: ""điểm tăng lên 709 (chi phí 4.0%)"" (5.5%, 8.5%): dữ kiện không có đơn vị %. Lộ tên trường ""ke_hoach"", ""what_if"".",docs/handoff/samples_for_rating_nam.csv,False,0.9565217391304348,36,False
+48,groq:qwen3.8-27b,634,Trung bình,Nam,4.0,5.0,4.0,"Không nhắc các biến chưa biết (Ngành, Tuổi, Lịch sử tín dụng), trong khi khuyên ""trả nợ đúng hạn"" để cải thiện lịch sử vốn chưa biết.",docs/handoff/samples_for_rating_nam.csv,True,1.0,,False
+49,template,568,Kém,Nam,5.0,4.0,4.0,,docs/handoff/samples_for_rating_nam.csv,True,1.0,,False
+49,groq:gpt-oss-120b,568,Kém,Nam,2.0,4.0,4.0,"Câu sai: ""điểm có thể lên 602 (chi phí 4 %)"" (5 %, 6,5 %): dữ kiện không có đơn vị %.",docs/handoff/samples_for_rating_nam.csv,True,1.0,,False
+49,groq:qwen3.8-27b,568,Kém,Nam,5.0,5.0,4.0,,docs/handoff/samples_for_rating_nam.csv,True,1.0,,False
+30,template,597,Trung bình,Phúc,5.0,4.0,4.0,Đầy đủ dữ kiện và biến chưa biết; câu what-if kinh tế suy giảm (0 điểm) hơi máy móc.,docs/handoff/samples_for_rating_phuc.csv,True,1.0,,False
+30,groq:gpt-oss-120b,597,Trung bình,Phúc,2.0,3.0,3.0,"Sai trạng thái hiện tại và đơn vị chi phí: ""3. **Thắt chặt chi tiêu sinh hoạt** (đánh giá hiện tại là “Thấp”)."" và ""nếu muốn đạt điểm 698 với chi phí 16 % vốn."" (dữ kiện gốc là Không rõ → Thấp, chi phí 16.0 là đơn vị nỗ lực chứ không phải % vốn); lộ tên biến `ke_hoach`.",docs/handoff/samples_for_rating_phuc.csv,True,1.0,,False
+30,groq:qwen3.8-27b,597,Trung bình,Phúc,4.0,5.0,4.0,"Số liệu và kế hoạch chuẩn xác, diễn đạt tự nhiên; lược bỏ danh sách biến chưa biết và what-if.",docs/handoff/samples_for_rating_phuc.csv,True,1.0,,False
+31,template,534,Kém,Phúc,5.0,4.0,4.0,,docs/handoff/samples_for_rating_phuc.csv,True,1.0,,False
+31,groq:gpt-oss-120b,534,Kém,Phúc,2.0,3.0,4.0,"Ghi sai trạng thái thâm niên và tự gắn đơn vị % cho chi phí: ""- Các yếu tố hỗ trợ: 7‑10 + 7 năm ổn định việc làm (+18)"" và ""Khi thực hiện, điểm dự kiến đạt 583 (chi phí 4.0 %)."" (dữ kiện gốc là ""Từ 7 năm"", chi phí 4.0 không phải %).",docs/handoff/samples_for_rating_phuc.csv,True,1.0,,False
+31,groq:qwen3.8-27b,534,Kém,Phúc,5.0,5.0,4.0,,docs/handoff/samples_for_rating_phuc.csv,True,1.0,,False
+32,template,586,Trung bình,Phúc,5.0,4.0,4.0,,docs/handoff/samples_for_rating_phuc.csv,True,1.0,,False
+32,groq:gpt-oss-120b,586,Trung bình,Phúc,2.0,4.0,3.0,"Gán sai đơn vị % cho chi phí và tách rời tổ hợp kế hoạch làm mất điểm dự kiến: ""3. **Giảm tỷ lệ trả góp/thu nhập** – vay ít hơn hoặc kéo dài kỳ hạn để DSTI <10 % (chi phí dự kiến 8‑9 %)."" và ""4. **Thắt chặt chi tiêu sinh hoạt** – giảm mức chi tiêu để tăng khả năng trả nợ (chi phí dự kiến 9.5 %).""",docs/handoff/samples_for_rating_phuc.csv,True,1.0,,False
+32,groq:qwen3.8-27b,586,Trung bình,Phúc,5.0,5.0,5.0,,docs/handoff/samples_for_rating_phuc.csv,True,1.0,,False
+33,template,666,Trung bình,Phúc,5.0,4.0,4.0,,docs/handoff/samples_for_rating_phuc.csv,True,1.0,,False
+33,groq:gpt-oss-120b,666,Trung bình,Phúc,3.0,4.0,5.0,"Tự tính phép trừ ngoài dữ kiện và viết tắt gây hiểu nhầm tên nhóm: ""Để đạt mục tiêu 670, cần cải thiện điểm ít nhất 4 điểm."" và ""rủi ro nhóm trung bình 6.0 %"" (6.0% là rủi ro của nhóm lịch sử tín dụng Trung bình).",docs/handoff/samples_for_rating_phuc.csv,False,1.0,,False
+33,groq:qwen3.8-27b,666,Trung bình,Phúc,5.0,5.0,5.0,,docs/handoff/samples_for_rating_phuc.csv,True,1.0,,False
+34,template,607,Trung bình,Phúc,5.0,4.0,4.0,,docs/handoff/samples_for_rating_phuc.csv,True,1.0,,False
+34,groq:gpt-oss-120b,607,Trung bình,Phúc,2.0,4.0,5.0,"Nhầm rủi ro nhóm lịch sử tín dụng (6.0%) thành mức trung bình so sánh của ngành: ""- Ngành “Hành chính công & An ninh–Quốc phòng” có xác suất vỡ nợ 7.2 % (so với trung bình 6.0 %)."" (trung bình quần thể là 7.9%, còn 6.0% là rủi ro nhóm lịch sử tín dụng Trung bình).",docs/handoff/samples_for_rating_phuc.csv,True,1.0,,False
+34,groq:qwen3.8-27b,607,Trung bình,Phúc,5.0,5.0,5.0,,docs/handoff/samples_for_rating_phuc.csv,True,1.0,,False
+35,template,679,Tốt,Phúc,5.0,4.0,4.0,,docs/handoff/samples_for_rating_phuc.csv,True,1.0,,False
+35,groq:gpt-oss-120b,679,Tốt,Phúc,1.0,3.0,4.0,"Tự tính tổng con số không có trong dữ kiện (94, 60) và sai đơn vị chi phí: ""Các yếu tố tích cực (lịch sử tín dụng rất tốt, thu nhập cao nhất, DSTI <10 %) đã cộng 94 điểm, trong khi ba yếu tố tiêu cực (vùng 3, nhóm nghề kỹ thuật viên & văn phòng, 1 con phụ thuộc) đã trừ 60 điểm."" và ""dự kiến tăng điểm lên 797 với chi phí 5.5 điểm.""",docs/handoff/samples_for_rating_phuc.csv,False,0.9375,94;60,False
+35,groq:qwen3.8-27b,679,Tốt,Phúc,5.0,5.0,5.0,,docs/handoff/samples_for_rating_phuc.csv,True,1.0,,False
+36,template,492,Rất kém,Phúc,5.0,4.0,4.0,,docs/handoff/samples_for_rating_phuc.csv,True,1.0,,False
+36,groq:gpt-oss-120b,492,Rất kém,Phúc,3.0,3.0,4.0,"Gọi nhầm Ngành thành Nhóm nghề (trong khi Nhóm nghề là biến chưa biết) và diễn đạt sai câu what-if: ""- Nhóm nghề “Tự kinh doanh” và nhóm lịch sử tín dụng “Rất kém” có xác suất vỡ nợ riêng lần lượt là **8.4 %** và **17.3 %**."" và ""mất việc sẽ giảm điểm còn **‑36** (điểm mới 456)"".",docs/handoff/samples_for_rating_phuc.csv,True,1.0,,False
+36,groq:qwen3.8-27b,492,Rất kém,Phúc,4.0,5.0,4.0,Đúng toàn bộ con số và kế hoạch; lược bỏ thông tin biến chưa biết (Nhóm nghề).,docs/handoff/samples_for_rating_phuc.csv,True,1.0,,False
+37,template,640,Trung bình,Phúc,5.0,4.0,4.0,,docs/handoff/samples_for_rating_phuc.csv,True,1.0,,False
+37,groq:gpt-oss-120b,640,Trung bình,Phúc,1.0,4.0,4.0,"Tự tính tổng điểm ngoài dữ kiện (61, 14) và gắn sai đơn vị % cho chi phí: ""Các yếu tố tích cực (lịch sử tín dụng tốt, ổn định việc làm ≥7 năm, vùng 2) đã cộng 61 điểm, trong khi ba yếu tố tiêu cực (nhóm nghề dịch vụ & bán hàng, thu nhập nhóm 2, DSTI 30–40 %) đã trừ 14 điểm."" và ""dự kiến điểm lên 688 (chi phí 4.0 %).""",docs/handoff/samples_for_rating_phuc.csv,False,0.9375,61;14,False
+37,groq:qwen3.8-27b,640,Trung bình,Phúc,5.0,5.0,5.0,,docs/handoff/samples_for_rating_phuc.csv,True,1.0,,False
+38,template,561,Kém,Phúc,5.0,4.0,4.0,,docs/handoff/samples_for_rating_phuc.csv,True,1.0,,False
+38,groq:gpt-oss-120b,561,Kém,Phúc,1.0,4.0,4.0,"Tự cộng gộp số ngoài dữ kiện (59, 6) và gắn sai đơn vị % cho chi phí: ""Các yếu tố tiêu cực chính làm điểm giảm 59 điểm, trong khi các yếu tố tích cực chỉ tăng 6 điểm."" và ""- Đạt điểm 618, chi phí 4 % (kế hoạch 1).""",docs/handoff/samples_for_rating_phuc.csv,False,0.9523809523809523,59,False
+38,groq:qwen3.8-27b,561,Kém,Phúc,5.0,5.0,5.0,,docs/handoff/samples_for_rating_phuc.csv,True,1.0,,False
+39,template,724,Tốt,Phúc,5.0,4.0,4.0,,docs/handoff/samples_for_rating_phuc.csv,True,1.0,,False
+39,groq:gpt-oss-120b,724,Tốt,Phúc,5.0,3.0,5.0,Đúng số liệu và đủ kế hoạch/what-if; cách viết '724/300-850' và lộ tên biến 'ke_hoach' hơi kém tự nhiên.,docs/handoff/samples_for_rating_phuc.csv,True,1.0,,False
+39,groq:qwen3.8-27b,724,Tốt,Phúc,5.0,5.0,5.0,,docs/handoff/samples_for_rating_phuc.csv,True,1.0,,False
+40,template,668,Trung bình,Phúc,5.0,4.0,4.0,,docs/handoff/samples_for_rating_phuc.csv,True,1.0,,False
+40,groq:gpt-oss-120b,668,Trung bình,Phúc,2.0,4.0,5.0,"Nhầm trung bình quần thể thành trung bình ngành và tự tính hiệu số điểm: ""Xác suất vỡ nợ 2.8 % và 7.9 % so với trung bình ngành. Điểm chưa đạt mục tiêu 670, nhưng chỉ thiếu 2 điểm."" (7.9% là trung bình quần thể, rủi ro nhóm ngành là 8.7%).",docs/handoff/samples_for_rating_phuc.csv,True,1.0,,False
+40,groq:qwen3.8-27b,668,Trung bình,Phúc,5.0,5.0,5.0,,docs/handoff/samples_for_rating_phuc.csv,True,1.0,,False
+41,template,511,Kém,Phúc,5.0,4.0,4.0,,docs/handoff/samples_for_rating_phuc.csv,True,1.0,,False
+41,groq:gpt-oss-120b,511,Kém,Phúc,5.0,4.0,4.0,Số liệu và đơn vị chi phí đúng; hơi lặp lại danh sách yếu tố tiêu cực giữa mục Tóm tắt và Yếu tố chính.,docs/handoff/samples_for_rating_phuc.csv,True,1.0,,False
+41,groq:qwen3.8-27b,511,Kém,Phúc,5.0,5.0,5.0,,docs/handoff/samples_for_rating_phuc.csv,True,1.0,,False
+42,template,514,Kém,Phúc,5.0,4.0,4.0,,docs/handoff/samples_for_rating_phuc.csv,True,1.0,,False
+42,groq:gpt-oss-120b,514,Kém,Phúc,1.0,4.0,4.0,"Tự cộng số ngoài dữ kiện (+6) và gộp nhầm Thu nhập nhóm 3 vào yếu tố cộng điểm: ""Các yếu tố hỗ trợ chỉ mang lại +6 điểm tổng cộng."" và ""- Thu nhập nhóm 3, DSTI 10–20 % và vùng 2 chỉ cải thiện nhẹ (+6).""",docs/handoff/samples_for_rating_phuc.csv,False,0.9259259259259259,6;6,False
+42,groq:qwen3.8-27b,514,Kém,Phúc,5.0,5.0,5.0,Đúng dữ kiện và đúng chiều tác động (Vùng 2 và DSTI 10-20% đều là yếu tố giúp tăng điểm trong dữ kiện).,docs/handoff/samples_for_rating_phuc.csv,True,1.0,,False
+43,template,534,Kém,Phúc,5.0,4.0,4.0,,docs/handoff/samples_for_rating_phuc.csv,True,1.0,,False
+43,groq:gpt-oss-120b,534,Kém,Phúc,2.0,3.0,4.0,"Bịa đơn vị ""% thu nhập"" cho chi phí nỗ lực và suy diễn thêm yếu tố kéo điểm xuống ngoài top dữ kiện: ""- Kế hoạch 1 → điểm 588, chi phí 6.0% thu nhập."" và ""- Thu nhập thấp (Nhóm 1) và tỷ lệ trả góp/thu nhập 20‑30 % cũng kéo điểm xuống.""; lộ tên biến `ke_hoach`.",docs/handoff/samples_for_rating_phuc.csv,True,1.0,,False
+43,groq:qwen3.8-27b,534,Kém,Phúc,5.0,5.0,5.0,,docs/handoff/samples_for_rating_phuc.csv,True,1.0,,False
+44,template,658,Trung bình,Phúc,5.0,4.0,4.0,,docs/handoff/samples_for_rating_phuc.csv,True,1.0,,False
+44,groq:gpt-oss-120b,658,Trung bình,Phúc,1.0,5.0,4.0,"Tự tính con số không có trong dữ kiện (670 - 658 = 12): ""Điểm mục tiêu là 670, còn thiếu 12 điểm.""",docs/handoff/samples_for_rating_phuc.csv,False,0.962962962962963,12,False
+44,groq:qwen3.8-27b,658,Trung bình,Phúc,5.0,5.0,5.0,,docs/handoff/samples_for_rating_phuc.csv,True,1.0,,False
+45,template,661,Trung bình,Phúc,5.0,4.0,4.0,,docs/handoff/samples_for_rating_phuc.csv,True,1.0,,False
+45,groq:gpt-oss-120b,661,Trung bình,Phúc,4.0,5.0,4.0,"Số liệu và kế hoạch đúng; bỏ qua thông tin 2 biến chưa biết (Thu nhập, Vùng).",docs/handoff/samples_for_rating_phuc.csv,True,1.0,,False
+45,groq:qwen3.8-27b,661,Trung bình,Phúc,4.0,4.0,5.0,Số liệu đúng; câu 'Nếu kết hợp thêm việc thắt chặt chi tiêu...' ở kế hoạch 2 hơi dễ nhầm là gộp với kế hoạch 1 dù câu sau đã làm rõ; lược bỏ biến chưa biết.,docs/handoff/samples_for_rating_phuc.csv,True,1.0,,False
+46,template,607,Trung bình,Phúc,5.0,4.0,5.0,Nêu rõ giới hạn không đạt được 670 điểm và mức tối đa 667 điểm.,docs/handoff/samples_for_rating_phuc.csv,True,1.0,,False
+46,groq:gpt-oss-120b,607,Trung bình,Phúc,3.0,4.0,3.0,"Bỏ sót ý quan trọng trong khong_dat_muc_tieu (dù làm cả 6 thay đổi vẫn không đạt mục tiêu 670, tối đa chỉ 667 điểm): mục ""Nên làm gì"" liệt kê 6 hành động từ ""**Tăng thu nhập**: Nâng từ nhóm 2 lên nhóm 4."" nhưng không báo cho người dùng biết điểm tối đa chỉ đạt 667.",docs/handoff/samples_for_rating_phuc.csv,True,1.0,,False
+46,groq:qwen3.8-27b,607,Trung bình,Phúc,3.0,5.0,3.0,"Bỏ sót ý quan trọng trong khong_dat_muc_tieu (không đạt được mục tiêu 670, tối đa chỉ đạt 667 điểm): ""Để cải thiện điểm, bạn cần thực hiện các thay đổi sau: tăng thu nhập lên Nhóm 4;..."" nhưng không nêu rõ làm hết vẫn chưa đạt 670 (tối đa 667).",docs/handoff/samples_for_rating_phuc.csv,True,1.0,,False
+47,template,617,Trung bình,Phúc,5.0,4.0,4.0,,docs/handoff/samples_for_rating_phuc.csv,True,1.0,,False
+47,groq:gpt-oss-120b,617,Trung bình,Phúc,3.0,3.0,3.0,"Dùng sai thuật ngữ dữ kiện và tách lẻ các bước của Kế hoạch 1 mà không nêu điểm đạt được 696: ""Xác suất vỡ nợ 5.4 %, trung bình quan hệ 7.9 %."" (đúng là trung bình quần thể) và tách mục 1, 2 ở ""Nên làm gì"" không gắn với điểm dự kiến.",docs/handoff/samples_for_rating_phuc.csv,True,1.0,,False
+47,groq:qwen3.8-27b,617,Trung bình,Phúc,5.0,5.0,5.0,,docs/handoff/samples_for_rating_phuc.csv,True,1.0,,False
+48,template,634,Trung bình,Phúc,5.0,4.0,4.0,,docs/handoff/samples_for_rating_phuc.csv,True,1.0,,False
+48,groq:gpt-oss-120b,634,Trung bình,Phúc,1.0,3.0,3.0,"Tự tính con số ngoài dữ kiện (36 điểm), gắn sai đơn vị % cho chi phí và ghi thiếu điều kiện kết hợp ở bước 2: ""Để đạt mục tiêu 670 cần tăng ít nhất 36 điểm."" và ""2. **Thắt chặt chi tiêu sinh hoạt** – nếu thực hiện sẽ tăng điểm lên **755** (chi phí 5.5%).""",docs/handoff/samples_for_rating_phuc.csv,False,0.9565217391304348,36,False
+48,groq:qwen3.8-27b,634,Trung bình,Phúc,4.0,5.0,5.0,"Số liệu và what-if rất chuẩn xác; chỉ lược bỏ việc liệt kê 3 biến chưa biết (Ngành, Tuổi, Lịch sử tín dụng).",docs/handoff/samples_for_rating_phuc.csv,True,1.0,,False
+49,template,568,Kém,Phúc,5.0,4.0,4.0,,docs/handoff/samples_for_rating_phuc.csv,True,1.0,,False
+49,groq:gpt-oss-120b,568,Kém,Phúc,2.0,4.0,4.0,"Gán sai đơn vị % cho chi phí nỗ lực ở cả ba phương án: ""Theo kế hoạch 1, điểm có thể lên 602 (chi phí 4 %)."", ""điểm dự kiến lên 676 (chi phí 5 %)."", ""điểm có thể đạt 700 (chi phí 6,5 %).""",docs/handoff/samples_for_rating_phuc.csv,True,1.0,,False
+49,groq:qwen3.8-27b,568,Kém,Phúc,5.0,5.0,5.0,,docs/handoff/samples_for_rating_phuc.csv,True,1.0,,False
