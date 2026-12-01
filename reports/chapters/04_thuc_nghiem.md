@@ -273,14 +273,13 @@ hình boosting và RF lớn hơn 1–2 bậc độ lớn.
     "kế hoạch 2" không còn bị tính là số bịa. Sửa này áp dụng cho mọi nguồn lời khuyên. Phần chấm tay dưới đây bổ
     sung đánh giá chất lượng.
 
-**Chấm tay.** Ba thành viên chấm độc lập theo rubric 1–5 (`docs/handoff/llm_rating_rubric.md`). Mỗi người chấm 15 hồ
-sơ riêng và 5 hồ sơ chung, với cả 3 nguồn, tổng cộng {{num:rating_n_rows}} dòng. Kết quả tính bằng
+**Chấm tay.** Các thành viên chấm độc lập theo rubric 1–5 (`docs/handoff/llm_rating_rubric.md`). Mỗi hồ sơ được chấm với cả 3
+nguồn; 5 hồ sơ chung (45–49) do ba người cùng chấm. Hồ sơ 15–29 ban đầu do Khôi chấm nhưng điểm điền đồng loạt (bị cờ),
+nên được Nam chấm lại; tổng cộng {{num:rating_n_rows}} dòng. Kết quả tính bằng
 `python -m src.cli rating`.
 
 {{table:llm_rating}}
 
-<!-- Mạnh: nếu Khôi chấm lại hồ sơ 15–29 thì chạy lại `cli rating` + `eval tables`, rồi sửa đoạn "Chất lượng chấm"
-bên dưới cho khớp. -->
 - **Đúng dữ kiện:** template {{num:rating_dung.template}}, `qwen3.8-27b` {{num:rating_dung.groq:qwen3.8-27b}},
   `gpt-oss-120b` {{num:rating_dung.groq:gpt-oss-120b}}. Thứ tự này trùng với kiểm tra tự động (Bảng 10).
 - Người chấm và bộ kiểm tra tự động khớp nhau. Ở `gpt-oss-120b`, lời khuyên bị bộ tự động đánh "không đạt" chỉ được
@@ -296,12 +295,12 @@ bên dưới cho khớp. -->
   ba người. Cặp Nam–Phúc đạt {{num:rating_alpha.Nam–Phúc.dung}}, nhưng hai cặp có Khôi chỉ đạt
   {{num:rating_alpha.Khoi–Nam.dung}} và {{num:rating_alpha.Khoi–Phúc.dung}}. Với "dễ hiểu" và "hữu ích", α thấp hơn
   nhiều, nghĩa là hai tiêu chí này mang tính chủ quan.
-- **Chất lượng chấm:** luật cố định trong `configs/llm.yaml` gắn cờ {{num:rating_n_flagged.Khoi}} dòng của một người
-  chấm. Ở 15 hồ sơ riêng của người này, mọi nguồn đều nhận cùng một bộ điểm, và có
-  {{num:rating_n_contra.Khoi}} lần người này cho ≥ 4 điểm "đúng dữ kiện" dù lời khuyên chứa số không có trong dữ kiện
-  (rubric quy định 1 điểm). Các dòng bị cờ không được tính vào bảng chính, nên bảng chính dùng
-  {{num:rating_n_rows_used}} dòng; bảng 11c vẫn công bố chúng. Mẫu chấm nhỏ (≤ 35 hồ sơ mỗi nguồn) nên chỉ dùng để xác
-  nhận thứ tự, không dùng để so sánh sát nút.
+- **Chất lượng chấm:** lần chấm đầu của hồ sơ 15–29 (Khôi) bị luật trong `configs/llm.yaml` gắn cờ: mọi nguồn nhận
+  cùng một bộ điểm và có nhiều lần cho ≥ 4 điểm "đúng dữ kiện" dù lời khuyên chứa số không có trong dữ kiện. Khối này
+  được Nam chấm lại, mỗi dòng đối chiếu `facts_json`, và dòng nào "đúng dữ kiện" ≤ 3 đều chép câu sai vào `ghi_chu`. Sau
+  khi chấm lại, {{num:rating_n_flagged.Nam}} dòng bị cờ và bảng chính dùng {{num:rating_n_rows_used}} dòng. Phần của Khôi
+  còn lại là 5 hồ sơ chung, nên các cặp có Khôi (α ở trên) chỉ dựa trên 15 mục. Mẫu chấm nhỏ (≤ 50 hồ sơ mỗi nguồn)
+  nên chỉ dùng để xác nhận thứ tự, không dùng để so sánh sát nút.
 
 ### 4.12. Tổng hợp
 | Tiêu chí | Tốt hơn | Ghi chú |

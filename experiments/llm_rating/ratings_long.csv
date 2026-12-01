@@ -1,49 +1,49 @@
 profile,provider,diem_bn,muc,nguoi_cham,dung_du_kien_1_5,de_hieu_1_5,huu_ich_1_5,ghi_chu,file,faithful,number_precision,unsupported_numbers,co_dien_dong_loat
-15,template,614,Trung bình,Khoi,4.0,4.0,4.0,,experiments/llm_faithfulness/samples_for_rating.csv,True,1.0,,True
-15,groq:gpt-oss-120b,614,Trung bình,Khoi,4.0,5.0,5.0,,experiments/llm_faithfulness/samples_for_rating.csv,False,0.9459459459459459,57;21,True
-15,groq:qwen3.8-27b,614,Trung bình,Khoi,4.0,4.0,4.0,,experiments/llm_faithfulness/samples_for_rating.csv,True,1.0,,True
-16,template,560,Kém,Khoi,4.0,4.0,4.0,,experiments/llm_faithfulness/samples_for_rating.csv,True,1.0,,True
-16,groq:gpt-oss-120b,560,Kém,Khoi,4.0,5.0,5.0,,experiments/llm_faithfulness/samples_for_rating.csv,False,0.9615384615384616,51,True
-16,groq:qwen3.8-27b,560,Kém,Khoi,4.0,4.0,4.0,,experiments/llm_faithfulness/samples_for_rating.csv,True,1.0,,True
-17,template,578,Kém,Khoi,4.0,4.0,4.0,,experiments/llm_faithfulness/samples_for_rating.csv,True,1.0,,True
-17,groq:gpt-oss-120b,578,Kém,Khoi,4.0,5.0,5.0,,experiments/llm_faithfulness/samples_for_rating.csv,True,1.0,,True
-17,groq:qwen3.8-27b,578,Kém,Khoi,4.0,4.0,4.0,,experiments/llm_faithfulness/samples_for_rating.csv,True,1.0,,True
-18,template,549,Kém,Khoi,4.0,4.0,4.0,,experiments/llm_faithfulness/samples_for_rating.csv,True,1.0,,True
-18,groq:gpt-oss-120b,549,Kém,Khoi,4.0,5.0,5.0,,experiments/llm_faithfulness/samples_for_rating.csv,True,1.0,,True
-18,groq:qwen3.8-27b,549,Kém,Khoi,4.0,4.0,4.0,,experiments/llm_faithfulness/samples_for_rating.csv,True,1.0,,True
-19,template,487,Rất kém,Khoi,4.0,4.0,4.0,,experiments/llm_faithfulness/samples_for_rating.csv,True,1.0,,True
-19,groq:gpt-oss-120b,487,Rất kém,Khoi,4.0,5.0,5.0,,experiments/llm_faithfulness/samples_for_rating.csv,True,1.0,,True
-19,groq:qwen3.8-27b,487,Rất kém,Khoi,4.0,4.0,4.0,,experiments/llm_faithfulness/samples_for_rating.csv,True,1.0,,True
-20,template,640,Trung bình,Khoi,4.0,4.0,4.0,,experiments/llm_faithfulness/samples_for_rating.csv,True,1.0,,True
-20,groq:gpt-oss-120b,640,Trung bình,Khoi,4.0,5.0,5.0,,experiments/llm_faithfulness/samples_for_rating.csv,True,1.0,,True
-20,groq:qwen3.8-27b,640,Trung bình,Khoi,4.0,4.0,4.0,,experiments/llm_faithfulness/samples_for_rating.csv,True,1.0,,True
-21,template,672,Tốt,Khoi,4.0,4.0,4.0,,experiments/llm_faithfulness/samples_for_rating.csv,True,1.0,,True
-21,groq:gpt-oss-120b,672,Tốt,Khoi,4.0,5.0,5.0,,experiments/llm_faithfulness/samples_for_rating.csv,False,0.96,68,True
-21,groq:qwen3.8-27b,672,Tốt,Khoi,4.0,4.0,4.0,,experiments/llm_faithfulness/samples_for_rating.csv,True,1.0,,True
-22,template,654,Trung bình,Khoi,4.0,4.0,4.0,,experiments/llm_faithfulness/samples_for_rating.csv,True,1.0,,True
-22,groq:gpt-oss-120b,654,Trung bình,Khoi,4.0,5.0,5.0,,experiments/llm_faithfulness/samples_for_rating.csv,True,1.0,,True
-22,groq:qwen3.8-27b,654,Trung bình,Khoi,4.0,4.0,4.0,,experiments/llm_faithfulness/samples_for_rating.csv,True,1.0,,True
-23,template,544,Kém,Khoi,4.0,4.0,4.0,,experiments/llm_faithfulness/samples_for_rating.csv,True,1.0,,True
-23,groq:gpt-oss-120b,544,Kém,Khoi,4.0,5.0,5.0,,experiments/llm_faithfulness/samples_for_rating.csv,True,1.0,,True
-23,groq:qwen3.8-27b,544,Kém,Khoi,4.0,4.0,4.0,,experiments/llm_faithfulness/samples_for_rating.csv,True,1.0,,True
-24,template,671,Tốt,Khoi,4.0,4.0,4.0,,experiments/llm_faithfulness/samples_for_rating.csv,True,1.0,,True
-24,groq:gpt-oss-120b,671,Tốt,Khoi,4.0,5.0,5.0,,experiments/llm_faithfulness/samples_for_rating.csv,False,0.9583333333333334,94,True
-24,groq:qwen3.8-27b,671,Tốt,Khoi,4.0,4.0,4.0,,experiments/llm_faithfulness/samples_for_rating.csv,True,1.0,,True
-25,template,461,Rất kém,Khoi,4.0,4.0,4.0,,experiments/llm_faithfulness/samples_for_rating.csv,True,1.0,,True
-25,groq:gpt-oss-120b,461,Rất kém,Khoi,4.0,5.0,5.0,,experiments/llm_faithfulness/samples_for_rating.csv,True,1.0,,True
-25,groq:qwen3.8-27b,461,Rất kém,Khoi,4.0,4.0,4.0,,experiments/llm_faithfulness/samples_for_rating.csv,True,1.0,,True
-26,template,507,Kém,Khoi,4.0,4.0,4.0,,experiments/llm_faithfulness/samples_for_rating.csv,True,1.0,,True
-26,groq:gpt-oss-120b,507,Kém,Khoi,4.0,5.0,5.0,,experiments/llm_faithfulness/samples_for_rating.csv,True,1.0,,True
-26,groq:qwen3.8-27b,507,Kém,Khoi,4.0,4.0,4.0,,experiments/llm_faithfulness/samples_for_rating.csv,True,1.0,,True
-27,template,706,Tốt,Khoi,4.0,4.0,4.0,,experiments/llm_faithfulness/samples_for_rating.csv,True,1.0,,True
-27,groq:gpt-oss-120b,706,Tốt,Khoi,4.0,5.0,5.0,,experiments/llm_faithfulness/samples_for_rating.csv,True,1.0,,True
-27,groq:qwen3.8-27b,706,Tốt,Khoi,4.0,4.0,4.0,,experiments/llm_faithfulness/samples_for_rating.csv,True,1.0,,True
-28,template,607,Trung bình,Khoi,4.0,4.0,4.0,,experiments/llm_faithfulness/samples_for_rating.csv,True,1.0,,True
-28,groq:gpt-oss-120b,607,Trung bình,Khoi,4.0,5.0,5.0,,experiments/llm_faithfulness/samples_for_rating.csv,False,0.96875,63,True
-28,groq:qwen3.8-27b,607,Trung bình,Khoi,4.0,4.0,4.0,,experiments/llm_faithfulness/samples_for_rating.csv,True,1.0,,True
-29,template,555,Kém,Khoi,4.0,4.0,4.0,,experiments/llm_faithfulness/samples_for_rating.csv,True,1.0,,True
-29,groq:gpt-oss-120b,555,Kém,Khoi,4.0,5.0,5.0,,experiments/llm_faithfulness/samples_for_rating.csv,True,1.0,,True
-29,groq:qwen3.8-27b,555,Kém,Khoi,4.0,4.0,4.0,,experiments/llm_faithfulness/samples_for_rating.csv,True,1.0,,True
+15,template,614,Trung bình,Nam,5.0,4.0,4.0,,experiments/llm_faithfulness/samples_for_rating.csv,True,1.0,,False
+15,groq:gpt-oss-120b,614,Trung bình,Nam,1.0,3.0,4.0,"Câu: Các yếu tố tích cực (lịch sử tín dụng tốt, vùng thuận lợi, thu nhập nhóm 4) cộng 57 điểm, trong khi ba yếu tố tiêu cực (nhóm nghề, thời gian việc 1‑3 năm, ngành) giảm 21 điểm, dẫn tới điểm hiện tại. → 57 và 21 là số tự cộng gộp, không có trong dữ kiện",experiments/llm_faithfulness/samples_for_rating.csv,False,0.945945945945946,57;21,False
+15,groq:qwen3.8-27b,614,Trung bình,Nam,5.0,5.0,5.0,,experiments/llm_faithfulness/samples_for_rating.csv,True,1.0,,False
+16,template,560,Kém,Nam,5.0,4.0,4.0,,experiments/llm_faithfulness/samples_for_rating.csv,True,1.0,,False
+16,groq:gpt-oss-120b,560,Kém,Nam,1.0,4.0,4.0,"Câu: - Lịch sử tín dụng kém và thời gian làm việc ngắn gây mất 51 điểm. → 51 là số tự cộng (27+24), không có trong dữ kiện; 'chi phí 4.0%' gán sai đơn vị %",experiments/llm_faithfulness/samples_for_rating.csv,False,0.9615384615384616,51,False
+16,groq:qwen3.8-27b,560,Kém,Nam,5.0,5.0,4.0,,experiments/llm_faithfulness/samples_for_rating.csv,True,1.0,,False
+17,template,578,Kém,Nam,5.0,4.0,5.0,,experiments/llm_faithfulness/samples_for_rating.csv,True,1.0,,False
+17,groq:gpt-oss-120b,578,Kém,Nam,5.0,4.0,4.0,,experiments/llm_faithfulness/samples_for_rating.csv,True,1.0,,False
+17,groq:qwen3.8-27b,578,Kém,Nam,5.0,5.0,5.0,,experiments/llm_faithfulness/samples_for_rating.csv,True,1.0,,False
+18,template,549,Kém,Nam,4.0,4.0,5.0,"Câu ""Nếu gặp Kinh tế suy giảm, điểm có thể giảm còn N (0 điểm): nên có quỹ dự phòng"" – nói ""giảm"" nhưng thay đổi là 0 điểm; số khớp dữ kiện.",experiments/llm_faithfulness/samples_for_rating.csv,True,1.0,,False
+18,groq:gpt-oss-120b,549,Kém,Nam,4.0,4.0,5.0,"Câu: - Các yếu tố hỗ trợ nhẹ: ổn định việc làm >7 năm (+2), không có người phụ thuộc (+1). → dữ kiện ghi 'Từ 7 năm' (≥7), không phải '>7 năm' – sai nhẹ",experiments/llm_faithfulness/samples_for_rating.csv,True,1.0,,False
+18,groq:qwen3.8-27b,549,Kém,Nam,5.0,5.0,5.0,,experiments/llm_faithfulness/samples_for_rating.csv,True,1.0,,False
+19,template,487,Rất kém,Nam,4.0,4.0,4.0,"Câu ""Nếu gặp Kinh tế suy giảm, điểm có thể giảm còn N (0 điểm): nên có quỹ dự phòng"" – nói ""giảm"" nhưng thay đổi là 0 điểm; số khớp dữ kiện.",experiments/llm_faithfulness/samples_for_rating.csv,True,1.0,,False
+19,groq:gpt-oss-120b,487,Rất kém,Nam,2.0,3.0,3.0,"Câu: Giảm tỷ lệ trả góp/thu nhập từ 20–30 % xuống dưới 10 % (hoặc vay ít hơn, kỳ hạn dài hơn) → điểm dự kiến 505, chi phí 3.5 % || Kết hợp cả hai biện pháp trên → điểm dự kiến 539, chi phí 5.0 % → bỏ sót 'thắt chặt chi tiêu' trong kế hoạch 1; kế hoạch 3 thực chất là DSTI 10–20% + lịch sử tín dụng, không phải 'cả hai'; gán đơn vị % cho chi phí",experiments/llm_faithfulness/samples_for_rating.csv,True,1.0,,False
+19,groq:qwen3.8-27b,487,Rất kém,Nam,4.0,5.0,5.0,"Câu: Kết hợp cả hai biện pháp trên để đạt 539 điểm (chi phí 5,0). → kế hoạch 3 thực chất là DSTI 10–20% + lịch sử tín dụng, không phải kết hợp hai biện pháp trên – sai nhẹ",experiments/llm_faithfulness/samples_for_rating.csv,True,1.0,,False
+20,template,640,Trung bình,Nam,4.0,4.0,5.0,"Câu ""Nếu gặp Kinh tế suy giảm, điểm có thể giảm còn N (0 điểm): nên có quỹ dự phòng"" – nói ""giảm"" nhưng thay đổi là 0 điểm; số khớp dữ kiện.",experiments/llm_faithfulness/samples_for_rating.csv,True,1.0,,False
+20,groq:gpt-oss-120b,640,Trung bình,Nam,3.0,4.0,4.0,"Câu: Các yếu tố tích cực (lịch sử tín dụng rất tốt, không có người phụ thuộc, có nhà) đã giúp tăng điểm, nhưng các yếu tố tiêu cực (DSTI 30–40 % và vùng 3) đã kéo điểm xuống. → 'không có người phụ thuộc, có nhà' không nằm trong yếu_tố_giúp_điểm của dữ kiện",experiments/llm_faithfulness/samples_for_rating.csv,True,1.0,,False
+20,groq:qwen3.8-27b,640,Trung bình,Nam,5.0,4.0,5.0,,experiments/llm_faithfulness/samples_for_rating.csv,True,1.0,,False
+21,template,672,Tốt,Nam,4.0,3.0,3.0,"Câu ""Nếu gặp Kinh tế suy giảm, điểm có thể giảm còn N (0 điểm): nên có quỹ dự phòng"" – nói ""giảm"" nhưng thay đổi là 0 điểm; số khớp dữ kiện.",experiments/llm_faithfulness/samples_for_rating.csv,True,1.0,,False
+21,groq:gpt-oss-120b,672,Tốt,Nam,1.0,3.0,3.0,"Câu: Để đạt mục tiêu 740, cần tăng ít nhất 68 điểm. || Nếu lo ngại biến cố sức khỏe (giảm 102 điểm), nên ưu tiên kế hoạch 3 vì có khoảng cách an toàn lớn hơn so với mục tiêu. → 68 là số tự tính (740-672), không có trong dữ kiện; lập luận 'khoảng cách an toàn' không có trong dữ kiện; lộ tên biến `ke_hoach`/`what_if`",experiments/llm_faithfulness/samples_for_rating.csv,False,0.96,68,False
+21,groq:qwen3.8-27b,672,Tốt,Nam,5.0,4.0,5.0,,experiments/llm_faithfulness/samples_for_rating.csv,True,1.0,,False
+22,template,654,Trung bình,Nam,4.0,4.0,5.0,"Câu ""Nếu gặp Kinh tế suy giảm, điểm có thể giảm còn N (0 điểm): nên có quỹ dự phòng"" – nói ""giảm"" nhưng thay đổi là 0 điểm; số khớp dữ kiện.",experiments/llm_faithfulness/samples_for_rating.csv,True,1.0,,False
+22,groq:gpt-oss-120b,654,Trung bình,Nam,2.0,4.0,3.0,"Câu: - **Giảm trả góp/thu nhập** (vay ít hơn hoặc kéo dài kỳ hạn) – dự kiến tăng điểm 10–20 % và đạt 676 điểm, chi phí 1.0. → 10–20% là mức DSTI mục tiêu, không phải mức tăng điểm – nói sai ý",experiments/llm_faithfulness/samples_for_rating.csv,True,1.0,,False
+22,groq:qwen3.8-27b,654,Trung bình,Nam,5.0,4.0,5.0,,experiments/llm_faithfulness/samples_for_rating.csv,True,1.0,,False
+23,template,544,Kém,Nam,4.0,4.0,5.0,"Câu ""Nếu gặp Kinh tế suy giảm, điểm có thể giảm còn N (0 điểm): nên có quỹ dự phòng"" – nói ""giảm"" nhưng thay đổi là 0 điểm; số khớp dữ kiện.",experiments/llm_faithfulness/samples_for_rating.csv,True,1.0,,False
+23,groq:gpt-oss-120b,544,Kém,Nam,3.0,4.0,4.0,"Câu: Theo kế hoạch 1, điểm sẽ tăng lên 590 (chi phí 4 %). || **Kết hợp thắt chặt chi tiêu sinh hoạt** và tiếp tục trả nợ đúng hạn (kế hoạch 2) để đạt 601 điểm (chi phí 5.5 %). → gán đơn vị % cho chi phí (dữ kiện chỉ có số không đơn vị)",experiments/llm_faithfulness/samples_for_rating.csv,True,1.0,,False
+23,groq:qwen3.8-27b,544,Kém,Nam,5.0,5.0,5.0,,experiments/llm_faithfulness/samples_for_rating.csv,True,1.0,,False
+24,template,671,Tốt,Nam,4.0,4.0,4.0,"Câu ""Nếu gặp Kinh tế suy giảm, điểm có thể giảm còn N (0 điểm): nên có quỹ dự phòng"" – nói ""giảm"" nhưng thay đổi là 0 điểm; số khớp dữ kiện.",experiments/llm_faithfulness/samples_for_rating.csv,True,1.0,,False
+24,groq:gpt-oss-120b,671,Tốt,Nam,1.0,3.0,4.0,"Câu: Các yếu tố tích cực chính đã đóng góp 94 điểm (55 + 30 + 9). || → Điểm dự kiến 786, chi phí 5,5 % thu nhập. || → Điểm 786, chi phí 6,0 % thu nhập. || Nếu có khả năng tăng thu nhập lên nhóm 5 (cao nhất), kết hợp với các bước trên, điểm có thể lên 808, chi phí 8,5 % thu nhập. → 94 là số tự cộng (55+30+9); 'chi phí … % thu nhập' không có trong dữ kiện",experiments/llm_faithfulness/samples_for_rating.csv,False,0.9583333333333334,94,False
+24,groq:qwen3.8-27b,671,Tốt,Nam,5.0,4.0,5.0,,experiments/llm_faithfulness/samples_for_rating.csv,True,1.0,,False
+25,template,461,Rất kém,Nam,4.0,4.0,5.0,"Câu ""Nếu gặp Kinh tế suy giảm, điểm có thể giảm còn N (0 điểm): nên có quỹ dự phòng"" – nói ""giảm"" nhưng thay đổi là 0 điểm; số khớp dữ kiện.",experiments/llm_faithfulness/samples_for_rating.csv,True,1.0,,False
+25,groq:gpt-oss-120b,461,Rất kém,Nam,3.0,4.0,4.0,"Câu: - Đạt điểm 520, chi phí 4 % (kế hoạch 1). || Kết hợp cả hai biện pháp (trả nợ đúng hạn + giảm DSTI) sẽ nâng điểm trên 500, giảm xác suất vỡ nợ. → gán đơn vị % cho chi phí; 'giảm xác suất vỡ nợ' không có trong dữ kiện",experiments/llm_faithfulness/samples_for_rating.csv,True,1.0,,False
+25,groq:qwen3.8-27b,461,Rất kém,Nam,5.0,5.0,4.0,,experiments/llm_faithfulness/samples_for_rating.csv,True,1.0,,False
+26,template,507,Kém,Nam,4.0,4.0,4.0,"Câu ""Nếu gặp Kinh tế suy giảm, điểm có thể giảm còn N (0 điểm): nên có quỹ dự phòng"" – nói ""giảm"" nhưng thay đổi là 0 điểm; số khớp dữ kiện.",experiments/llm_faithfulness/samples_for_rating.csv,True,1.0,,False
+26,groq:gpt-oss-120b,507,Kém,Nam,4.0,3.0,4.0,"Câu: - **Kế hoạch 3**: Kết hợp cả hai biện pháp trên và thắt chặt chi tiêu sinh hoạt. → kế hoạch 3 gồm DSTI<10% + chi tiêu + lịch sử tín dụng, diễn đạt 'cả hai biện pháp trên và thắt chặt' gây rối",experiments/llm_faithfulness/samples_for_rating.csv,True,1.0,,False
+26,groq:qwen3.8-27b,507,Kém,Nam,5.0,5.0,5.0,,experiments/llm_faithfulness/samples_for_rating.csv,True,1.0,,False
+27,template,706,Tốt,Nam,5.0,4.0,4.0,,experiments/llm_faithfulness/samples_for_rating.csv,True,1.0,,False
+27,groq:gpt-oss-120b,706,Tốt,Nam,3.0,3.0,5.0,"Câu: Khi thực hiện, điểm dự kiến sẽ tăng lên **781** với chi phí 5.5 % (đơn vị chi phí). || Khi thực hiện, cũng đạt **781** điểm, chi phí 7.0 %. → gán đơn vị % cho chi phí",experiments/llm_faithfulness/samples_for_rating.csv,True,1.0,,False
+27,groq:qwen3.8-27b,706,Tốt,Nam,5.0,5.0,5.0,,experiments/llm_faithfulness/samples_for_rating.csv,True,1.0,,False
+28,template,607,Trung bình,Nam,5.0,3.0,3.0,,experiments/llm_faithfulness/samples_for_rating.csv,True,1.0,,False
+28,groq:gpt-oss-120b,607,Trung bình,Nam,1.0,4.0,3.0,"Câu: Các yếu tố giảm điểm chính là thời gian làm việc ngắn (<1 năm), vùng địa lý kém thuận lợi và không khai báo nhóm nghề, tổng cộng giảm 63 điểm. || Các kế hoạch trên dự kiến đưa điểm lên 687–691, đủ đạt mục tiêu 670, với chi phí thực hiện từ 9.5 % đến 12.5 %. → 63 là số tự cộng (31+30+2); gán đơn vị % cho chi phí",experiments/llm_faithfulness/samples_for_rating.csv,False,0.96875,63,False
+28,groq:qwen3.8-27b,607,Trung bình,Nam,5.0,5.0,5.0,,experiments/llm_faithfulness/samples_for_rating.csv,True,1.0,,False
+29,template,555,Kém,Nam,4.0,4.0,5.0,"Câu ""Nếu gặp Kinh tế suy giảm, điểm có thể giảm còn N (0 điểm): nên có quỹ dự phòng"" – nói ""giảm"" nhưng thay đổi là 0 điểm; số khớp dữ kiện.",experiments/llm_faithfulness/samples_for_rating.csv,True,1.0,,False
+29,groq:gpt-oss-120b,555,Kém,Nam,3.0,3.0,4.0,"Câu: **Giảm tỷ lệ trả góp/thu nhập** (vay ít hơn hoặc kéo dài kỳ hạn) – dù chưa rõ chi tiết, nhưng dự kiến giảm dưới 10 % sẽ nâng điểm lên **608** (chi phí 1.0 %). → gán đơn vị % cho chi phí; không nêu rõ DSTI hiện chưa biết",experiments/llm_faithfulness/samples_for_rating.csv,True,1.0,,False
+29,groq:qwen3.8-27b,555,Kém,Nam,5.0,5.0,5.0,,experiments/llm_faithfulness/samples_for_rating.csv,True,1.0,,False
 45,template,661,Trung bình,Khoi,5.0,5.0,4.0,,experiments/llm_faithfulness/samples_for_rating.csv,True,1.0,,False
 45,groq:gpt-oss-120b,661,Trung bình,Khoi,5.0,5.0,5.0,,experiments/llm_faithfulness/samples_for_rating.csv,True,1.0,,False
 45,groq:qwen3.8-27b,661,Trung bình,Khoi,5.0,4.0,5.0,,experiments/llm_faithfulness/samples_for_rating.csv,True,1.0,,False
@@ -144,7 +144,7 @@ profile,provider,diem_bn,muc,nguoi_cham,dung_du_kien_1_5,de_hieu_1_5,huu_ich_1_5
 37,groq:gpt-oss-120b,640,Trung bình,Phúc,1.0,4.0,4.0,"Tự tính tổng điểm ngoài dữ kiện (61, 14) và gắn sai đơn vị % cho chi phí: ""Các yếu tố tích cực (lịch sử tín dụng tốt, ổn định việc làm ≥7 năm, vùng 2) đã cộng 61 điểm, trong khi ba yếu tố tiêu cực (nhóm nghề dịch vụ & bán hàng, thu nhập nhóm 2, DSTI 30–40 %) đã trừ 14 điểm."" và ""dự kiến điểm lên 688 (chi phí 4.0 %).""",docs/handoff/samples_for_rating_phuc.csv,False,0.9375,61;14,False
 37,groq:qwen3.8-27b,640,Trung bình,Phúc,5.0,5.0,5.0,,docs/handoff/samples_for_rating_phuc.csv,True,1.0,,False
 38,template,561,Kém,Phúc,5.0,4.0,4.0,,docs/handoff/samples_for_rating_phuc.csv,True,1.0,,False
-38,groq:gpt-oss-120b,561,Kém,Phúc,1.0,4.0,4.0,"Tự cộng gộp số ngoài dữ kiện (59, 6) và gắn sai đơn vị % cho chi phí: ""Các yếu tố tiêu cực chính làm điểm giảm 59 điểm, trong khi các yếu tố tích cực chỉ tăng 6 điểm."" và ""- Đạt điểm 618, chi phí 4 % (kế hoạch 1).""",docs/handoff/samples_for_rating_phuc.csv,False,0.9523809523809523,59,False
+38,groq:gpt-oss-120b,561,Kém,Phúc,1.0,4.0,4.0,"Tự cộng gộp số ngoài dữ kiện (59, 6) và gắn sai đơn vị % cho chi phí: ""Các yếu tố tiêu cực chính làm điểm giảm 59 điểm, trong khi các yếu tố tích cực chỉ tăng 6 điểm."" và ""- Đạt điểm 618, chi phí 4 % (kế hoạch 1).""",docs/handoff/samples_for_rating_phuc.csv,False,0.9523809523809524,59,False
 38,groq:qwen3.8-27b,561,Kém,Phúc,5.0,5.0,5.0,,docs/handoff/samples_for_rating_phuc.csv,True,1.0,,False
 39,template,724,Tốt,Phúc,5.0,4.0,4.0,,docs/handoff/samples_for_rating_phuc.csv,True,1.0,,False
 39,groq:gpt-oss-120b,724,Tốt,Phúc,5.0,3.0,5.0,Đúng số liệu và đủ kế hoạch/what-if; cách viết '724/300-850' và lộ tên biến 'ke_hoach' hơi kém tự nhiên.,docs/handoff/samples_for_rating_phuc.csv,True,1.0,,False
@@ -156,7 +156,7 @@ profile,provider,diem_bn,muc,nguoi_cham,dung_du_kien_1_5,de_hieu_1_5,huu_ich_1_5
 41,groq:gpt-oss-120b,511,Kém,Phúc,5.0,4.0,4.0,Số liệu và đơn vị chi phí đúng; hơi lặp lại danh sách yếu tố tiêu cực giữa mục Tóm tắt và Yếu tố chính.,docs/handoff/samples_for_rating_phuc.csv,True,1.0,,False
 41,groq:qwen3.8-27b,511,Kém,Phúc,5.0,5.0,5.0,,docs/handoff/samples_for_rating_phuc.csv,True,1.0,,False
 42,template,514,Kém,Phúc,5.0,4.0,4.0,,docs/handoff/samples_for_rating_phuc.csv,True,1.0,,False
-42,groq:gpt-oss-120b,514,Kém,Phúc,1.0,4.0,4.0,"Tự cộng số ngoài dữ kiện (+6) và gộp nhầm Thu nhập nhóm 3 vào yếu tố cộng điểm: ""Các yếu tố hỗ trợ chỉ mang lại +6 điểm tổng cộng."" và ""- Thu nhập nhóm 3, DSTI 10–20 % và vùng 2 chỉ cải thiện nhẹ (+6).""",docs/handoff/samples_for_rating_phuc.csv,False,0.9259259259259259,6;6,False
+42,groq:gpt-oss-120b,514,Kém,Phúc,1.0,4.0,4.0,"Tự cộng số ngoài dữ kiện (+6) và gộp nhầm Thu nhập nhóm 3 vào yếu tố cộng điểm: ""Các yếu tố hỗ trợ chỉ mang lại +6 điểm tổng cộng."" và ""- Thu nhập nhóm 3, DSTI 10–20 % và vùng 2 chỉ cải thiện nhẹ (+6).""",docs/handoff/samples_for_rating_phuc.csv,False,0.925925925925926,6;6,False
 42,groq:qwen3.8-27b,514,Kém,Phúc,5.0,5.0,5.0,Đúng dữ kiện và đúng chiều tác động (Vùng 2 và DSTI 10-20% đều là yếu tố giúp tăng điểm trong dữ kiện).,docs/handoff/samples_for_rating_phuc.csv,True,1.0,,False
 43,template,534,Kém,Phúc,5.0,4.0,4.0,,docs/handoff/samples_for_rating_phuc.csv,True,1.0,,False
 43,groq:gpt-oss-120b,534,Kém,Phúc,2.0,3.0,4.0,"Bịa đơn vị ""% thu nhập"" cho chi phí nỗ lực và suy diễn thêm yếu tố kéo điểm xuống ngoài top dữ kiện: ""- Kế hoạch 1 → điểm 588, chi phí 6.0% thu nhập."" và ""- Thu nhập thấp (Nhóm 1) và tỷ lệ trả góp/thu nhập 20‑30 % cũng kéo điểm xuống.""; lộ tên biến `ke_hoach`.",docs/handoff/samples_for_rating_phuc.csv,True,1.0,,False

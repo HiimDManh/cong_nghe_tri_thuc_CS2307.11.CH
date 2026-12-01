@@ -823,8 +823,9 @@ _number_precision: tỷ lệ con số trong lời khuyên có trong dữ kiện 
     "kế hoạch 2" không còn bị tính là số bịa. Sửa này áp dụng cho mọi nguồn lời khuyên. Phần chấm tay dưới đây bổ
     sung đánh giá chất lượng.
 
-**Chấm tay.** Ba thành viên chấm độc lập theo rubric 1–5 (`docs/handoff/llm_rating_rubric.md`). Mỗi người chấm 15 hồ
-sơ riêng và 5 hồ sơ chung, với cả 3 nguồn, tổng cộng 180 dòng. Kết quả tính bằng
+**Chấm tay.** Các thành viên chấm độc lập theo rubric 1–5 (`docs/handoff/llm_rating_rubric.md`). Mỗi hồ sơ được chấm với cả 3
+nguồn; 5 hồ sơ chung (45–49) do ba người cùng chấm. Hồ sơ 15–29 ban đầu do Khôi chấm nhưng điểm điền đồng loạt (bị cờ),
+nên được Nam chấm lại; tổng cộng 180 dòng. Kết quả tính bằng
 `python -m src.cli rating`.
 
 <!-- sinh tự động bởi `python -m src.cli eval tables` – không sửa tay -->
@@ -832,9 +833,9 @@ sơ riêng và 5 hồ sơ chung, với cả 3 nguồn, tổng cộng 180 dòng. 
 
 | provider          |   n_ho_so |   dung_du_kien_1_5 |   de_hieu_1_5 |   huu_ich_1_5 |   n_dong_cham |   n_nguoi_cham |   dung_khi_auto_dat |   dung_khi_auto_khong_dat |
 |:------------------|----------:|-------------------:|--------------:|--------------:|--------------:|---------------:|--------------------:|--------------------------:|
-| groq:gpt-oss-120b |        35 |               2.65 |          3.7  |          3.89 |            45 |              3 |                2.97 |                      1.7  |
-| groq:qwen3.8-27b  |        35 |               4.61 |          4.88 |          4.34 |            45 |              3 |                4.64 |                      4.33 |
-| template          |        35 |               5    |          4.02 |          4.01 |            45 |              3 |                5    |                    nan    |
+| groq:gpt-oss-120b |        50 |               2.59 |          3.65 |          3.88 |            60 |              3 |                3.04 |                      1.45 |
+| groq:qwen3.8-27b  |        50 |               4.71 |          4.83 |          4.5  |            60 |              3 |                4.73 |                      4.33 |
+| template          |        50 |               4.8  |          3.97 |          4.11 |            60 |              3 |                4.8  |                    nan    |
 
 _Mỗi (hồ sơ, nguồn) lấy TB các người chấm trước rồi TB theo nguồn; dòng bị cờ điền đồng loạt không tính (xem bảng kiểm tra người chấm). dung_khi_auto_dat / _khong_dat: điểm 'đúng dữ kiện' TB khi bộ kiểm tra tự động (Bảng 10) đánh giá đạt / không đạt._
 
@@ -861,34 +862,34 @@ _alpha: 1 = đồng thuận hoàn toàn, 0 = như ngẫu nhiên, < 0 = bất đ�
 
 | nguoi_cham   |   n_dong |   n_ho_so |   n_dong_bi_co |   n_co_ghi_chu |   n_auto_so_ngoai_du_kien |   n_cham_dung_ge4_khi_auto_bao_so_ngoai |   dung_tb_khi_auto_bao_so_ngoai |
 |:-------------|---------:|----------:|---------------:|---------------:|--------------------------:|----------------------------------------:|--------------------------------:|
-| Khoi         |       60 |        20 |             45 |              0 |                         6 |                                       6 |                               4 |
-| Nam          |       60 |        20 |              0 |             30 |                         2 |                                       0 |                               2 |
-| Phúc         |       60 |        20 |              0 |             28 |                         6 |                                       0 |                               1 |
+| Khoi         |       15 |         5 |              0 |              0 |                         1 |                                       1 |                            4    |
+| Nam          |      105 |        35 |              0 |             55 |                         7 |                                       0 |                            1.29 |
+| Phúc         |       60 |        20 |              0 |             28 |                         6 |                                       0 |                            1    |
 
 _n_dong_bi_co: dòng thuộc khối hồ sơ riêng (≥ 10 hồ sơ) mà mọi nguồn, mọi tiêu chí đều cùng một điểm (luật cố định trong `configs/llm.yaml`). n_cham_dung_ge4_khi_auto_bao_so_ngoai: số lần cho 'đúng dữ kiện' ≥ 4 dù bộ tự động thấy con số không có trong dữ kiện (rubric quy định 1 điểm)._
 
 
-- **Đúng dữ kiện:** template 5.00, `qwen3.8-27b` 4.61,
-  `gpt-oss-120b` 2.65. Thứ tự này trùng với kiểm tra tự động (Bảng 10).
+- **Đúng dữ kiện:** template 4.80, `qwen3.8-27b` 4.71,
+  `gpt-oss-120b` 2.59. Thứ tự này trùng với kiểm tra tự động (Bảng 10).
 - Người chấm và bộ kiểm tra tự động khớp nhau. Ở `gpt-oss-120b`, lời khuyên bị bộ tự động đánh "không đạt" chỉ được
-  1.70 điểm đúng dữ kiện, còn lời khuyên "đạt" được
-  2.97. Tuy vậy, điểm của lời khuyên "đạt" vẫn thấp hơn hẳn `qwen3.8-27b`.
+  1.45 điểm đúng dữ kiện, còn lời khuyên "đạt" được
+  3.04. Tuy vậy, điểm của lời khuyên "đạt" vẫn thấp hơn hẳn `qwen3.8-27b`.
   Người chấm ghi lại những lỗi mà bộ tự động không bắt được: gắn đơn vị "%" cho `chi_phi`, so sánh nhầm đối tượng, bỏ
   sót việc "không đạt được mục tiêu".
-- **Dễ hiểu, hữu ích:** `qwen3.8-27b` cao nhất (4.88 /
-  4.34). Template đúng tuyệt đối nhưng khô cứng
-  (4.02 / 4.01). Đây là lý do vẫn dùng LLM, có bộ kiểm tra đứng
+- **Dễ hiểu, hữu ích:** `qwen3.8-27b` cao nhất (4.83 /
+  4.50). Template đúng tuyệt đối nhưng khô cứng
+  (3.97 / 4.11). Đây là lý do vẫn dùng LLM, có bộ kiểm tra đứng
   sau, thay vì chỉ dùng template.
 - **Đồng thuận:** trên hồ sơ chung, Krippendorff α cho "đúng dữ kiện" là 0.50 khi tính cả
   ba người. Cặp Nam–Phúc đạt 0.95, nhưng hai cặp có Khôi chỉ đạt
   0.13 và 0.16. Với "dễ hiểu" và "hữu ích", α thấp hơn
   nhiều, nghĩa là hai tiêu chí này mang tính chủ quan.
-- **Chất lượng chấm:** luật cố định trong `configs/llm.yaml` gắn cờ 45 dòng của một người
-  chấm. Ở 15 hồ sơ riêng của người này, mọi nguồn đều nhận cùng một bộ điểm, và có
-  6 lần người này cho ≥ 4 điểm "đúng dữ kiện" dù lời khuyên chứa số không có trong dữ kiện
-  (rubric quy định 1 điểm). Các dòng bị cờ không được tính vào bảng chính, nên bảng chính dùng
-  135 dòng; bảng 11c vẫn công bố chúng. Mẫu chấm nhỏ (≤ 35 hồ sơ mỗi nguồn) nên chỉ dùng để xác
-  nhận thứ tự, không dùng để so sánh sát nút.
+- **Chất lượng chấm:** lần chấm đầu của hồ sơ 15–29 (Khôi) bị luật trong `configs/llm.yaml` gắn cờ: mọi nguồn nhận
+  cùng một bộ điểm và có nhiều lần cho ≥ 4 điểm "đúng dữ kiện" dù lời khuyên chứa số không có trong dữ kiện. Khối này
+  được Nam chấm lại, mỗi dòng đối chiếu `facts_json`, và dòng nào "đúng dữ kiện" ≤ 3 đều chép câu sai vào `ghi_chu`. Sau
+  khi chấm lại, 0 dòng bị cờ và bảng chính dùng 180 dòng. Phần của Khôi
+  còn lại là 5 hồ sơ chung, nên các cặp có Khôi (α ở trên) chỉ dựa trên 15 mục. Mẫu chấm nhỏ (≤ 50 hồ sơ mỗi nguồn)
+  nên chỉ dùng để xác nhận thứ tự, không dùng để so sánh sát nút.
 
 ### 4.12. Tổng hợp
 | Tiêu chí | Tốt hơn | Ghi chú |

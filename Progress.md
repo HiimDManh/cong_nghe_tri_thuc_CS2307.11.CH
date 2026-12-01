@@ -7,7 +7,7 @@
 - **Giai đoạn:** G3 ✅, G4 ✅, G5: LLM/demo/báo cáo ✅ gần đủ; còn chấm lại của Khôi, deploy, slide.
 - **Chạy được:** `python -m src.cli data|eda|knowledge|dag|train|tune|eval|llm|rating|report|app`; `pytest` **33 test pass** (30/11, ~20 s).
 - **Repo (30/11):** đã merge fast-forward `origin/Nam` (gộp sẵn Khôi + Phúc: hồ sơ mẫu, Ch.5, ảnh demo, chấm LLM, câu phản biện, nháp slide, thảo luận Ch.4) vào `main`.
-- **Chấm tay LLM:** `python -m src.cli rating` (`src/llm/ratings.py`) → `experiments/llm_rating/` → Bảng 11/11b/11c, Ch.4.11. Đúng dữ kiện: template 5,00 · qwen3.8-27b 4,61 · gpt-oss-120b 2,65 (đã loại 45 dòng bị cờ). α "đúng dữ kiện": Nam–Phúc 0,95; cặp có Khôi 0,13–0,16.
+- **Chấm tay LLM:** `python -m src.cli rating` (`src/llm/ratings.py`) → `experiments/llm_rating/` → Bảng 11/11b/11c, Ch.4.11. Đúng dữ kiện (01/12, sau khi Nam chấm lại 15–29, 0 dòng bị cờ): template 4,80 · qwen3.8-27b 4,71 · gpt-oss-120b 2,59. α "đúng dữ kiện": Nam–Phúc 0,95; cặp có Khôi 0,13–0,16.
 - **Demo sửa theo QA Khôi:** bộ đếm "Số ô để Không rõ x/16" (theo ô nhập; số nút BN ở help); "Tình trạng việc làm" ra ngoài form → Không đi làm khóa ngay Ngành/Thâm niên/Mất việc; chú thích ô "?" chỉ áp dụng khi bấm Tính điểm. Kiểm bằng AppTest.
 - **Gemini:** model `gemini-3.5-flash-lite` (theo Phúc; Mạnh chưa kiểm – `.env` chưa có key), bỏ phần `thought` ở `client.py`.
 - **Hướng dẫn demo:** `docs/guide/09_huong_dan_demo.md` – chuẩn bị, giao diện, kịch bản chính 6 cảnh (hồ sơ "Nhân viên bán hàng trẻ": 573/Kém) + 6 kịch bản phụ, số mong đợi lấy từ AppTest 30/11; chạy lại nếu `models/` đổi.
@@ -45,7 +45,7 @@
 - LLM (50 hồ sơ, `reports/results/llm.md`): template 100%, đối chứng âm 0%; **qwen3.8-27b 94%**, **gpt-oss-120b 72%** (12/50 lời khuyên tự tính số, dù prompt cấm). Latency bị nhiễu do chờ 429.
 
 ## Vấn đề tồn đọng
-- **Chấm LLM Khôi 15–29** điền đồng loạt (4/4/4 · 4/5/5 · 4/4/4 cho cả 15 hồ sơ, 0 ghi chú, 6 lần cho ≥4 dù có số bịa) → luật cờ loại 45 dòng khỏi bảng chính. Khi Khôi chấm lại: chạy `cli rating` + `eval tables` + `report`, sửa đoạn "Chất lượng chấm" ở Ch.4.11.
+- **Chấm LLM Khôi 15–29** điền đồng loạt (4/4/4 · 4/5/5 · 4/4/4 cho cả 15 hồ sơ, 0 ghi chú, 6 lần cho ≥4 dù có số bịa) → luật cờ loại 45 dòng khỏi bảng chính. Đã được Nam chấm lại 01/12 (file gốc, `nguoi_cham=Nam`, có ghi chú câu sai); lần chấm cũ của Khôi nằm trong git history. Khi chấm lại: chạy `cli rating` + `eval tables` + `report`, sửa đoạn "Chất lượng chấm" ở Ch.4.11.
 - QA #7 "Hiển thị lỗi" chưa có mô tả; mục F checklist (LLM thật, mất mạng/key sai) chưa test.
 - Thảo luận Ch.4 (Khôi) có câu sai cơ chế (4.2 rời rạc hóa, 4.5 Mono "loại cặp trạng thái", 4.7 "quan hệ điều khiển được") – chờ Khôi sửa, nếu không kịp Mạnh tự sửa.
 - Thu nhập theo ngành VN (GSO Biểu 3.4) chưa ánh xạ A–U → 10 nhóm – COULD, ghi ở Ch.2.4.
@@ -71,3 +71,4 @@
 - 30/11 – Merge `origin/Nam` (ff); `cli rating` + Bảng 11, Ch.4.11; sửa demo theo QA Khôi #1–6; Gemini model + lọc thought; sửa Ch.5 (13+6 nút, 5.4, dẫn Bảng 11); `khoi_qa_bugs.csv` UTF-8 + cột xử lý; `khoi_fix_request.md`; 33 test pass.
 - 30/11 – Viết `docs/guide/09_huong_dan_demo.md` (kết quả mong đợi đo bằng AppTest), DEPLOY dùng `LLM_PROVIDER=groq`, cập nhật 06_llm_demo (Gemini, 54 hồ sơ).
 - 01/12 – Nhánh `Nam-onMac`: sửa 9 câu thảo luận Ch.4 theo `khoi_fix_request.md` §4 (đã đối chiếu Bảng 1, Bảng 6, `configs/backward.yaml`); tạo `docs/handoff/khoi_rerating_worksheet.csv` (số không có trong facts ở 15 dòng, chỉ để Khôi tham khảo, KHÔNG phải điểm chấm); AppTest F(b)+thời gian vào checklist. Còn chờ Khôi: chấm lại LLM 15–29 (tự đọc), lỗi QA #7, F(a).
+- 01/12 – Nam chấm lại LLM 15–29 (45 dòng, có ghi chú) → `cli rating` + `eval tables` + `report`; sửa đoạn 'Chất lượng chấm' Ch.4.11. Số bảng 11 đổi so với bản 30/11.
