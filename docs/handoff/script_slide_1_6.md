@@ -22,15 +22,19 @@ Vì vậy nhóm vẽ thành một chuỗi, như trên slide: ngành và nghề d
 
 Trên chuỗi này, nhóm làm bốn việc. Một, tính xác suất vỡ nợ và đổi thành điểm 300 đến 850. Hai, làm ngược lại: đặt mục tiêu điểm, rồi tìm cần thay đổi gì. Ba, nhờ LLM viết lời khuyên tiếng Việt và kiểm tra để không bịa số. Bốn, thử trên 307.511 hồ sơ vay thật của Home Credit.
 
-## Slide 3 – Khác biệt so với đề tài FICO cũ · Nam · ~45 giây
+## Slide 3 – Khác biệt so với đề tài FICO cũ · Nam · ~75 giây (dài hơn bản trước ~30 giây)
 
-Đề tài này nối tiếp đề tài cũ là chấm điểm theo luật FICO. Vì không còn mã nguồn cũ, nhóm làm lại bộ luật FICO với 5 nhóm yếu tố, trọng số cố định 35, 30, 15, 10, 10, để có mốc so sánh bằng số.
+Đề tài này nối tiếp đề tài cũ là chấm điểm theo luật FICO. Vì không còn mã nguồn cũ, nhóm làm lại bộ luật FICO với 5 nhóm yếu tố, trọng số cố định 35, 30, 15, 10, 10, để làm mốc so sánh.
 
-Nhìn bảng: FICO cho ra một điểm cố định, không xét ngành nghề, không có biến cố. Khi thiếu thông tin thì gán sẵn mức trung bình 0,5. Và không làm ngược được.
+Điểm khác đầu tiên là cách tạo ra điểm. Ở FICO, người ta tự đặt luật: mức nào được bao nhiêu điểm, yếu tố nào nặng bao nhiêu. Các con số này cố định, không học từ dữ liệu. Ở Mạng Bayes, nhóm chỉ vẽ cấu trúc: yếu tố nào ảnh hưởng đến yếu tố nào, và mỗi mũi tên đều có lý do. Còn các con số xác suất thì máy học từ 307.511 hồ sơ thật. Điểm 300 đến 850 chỉ là bước cuối, đổi từ xác suất vỡ nợ.
 
-Mạng Bayes của nhóm thì khác. Nó học xác suất từ dữ liệu, có thêm các ràng buộc theo hiểu biết chuyên gia. Khi thiếu thông tin, nó tính từ những gì đã biết. Nó cũng cho phép thử thay đổi một yếu tố để xem điểm đổi thế nào.
+Điểm khác thứ hai là cách nhìn người vay. FICO chỉ nhìn hồ sơ hiện tại, không có ngành nghề, không có biến cố. Mạng Bayes đi theo chuỗi nguyên nhân: ngành và nghề quyết định thu nhập và độ ổn định, thêm các biến cố như mất việc, bệnh nặng, lạm phát, rồi mới ra khả năng vỡ nợ.
 
-Trên Home Credit, chỉ số AUC của mô hình này là 0,715, FICO là 0,692. Mô hình thắng ở cả 15 trên 15 lần chia dữ liệu. Xác suất dự báo cũng sát thực tế hơn.
+Điểm khác thứ ba là hai lớp hiểu biết. Phần học từ dữ liệu và phần hiểu biết chuyên gia được nối bằng một cách tính riêng, để thêm biến cố vào mà không làm lệch phần đã học. Nhóm cũng ép mô hình theo lẽ thường: nợ nặng hơn thì rủi ro không được thấp đi.
+
+Điểm khác thứ tư là khi thiếu thông tin. FICO gán sẵn mức trung bình 0,5. Mạng Bayes chỉ tính từ những gì đã biết. Cuối cùng, Mạng Bayes làm được những việc FICO không làm được: đặt mục tiêu rồi tìm điều cần thay đổi, và thử giả định như "nếu mất việc thì điểm giảm bao nhiêu".
+
+Về kết quả, mô hình này nhỉnh hơn FICO một chút: AUC 0,715 so với 0,692, ở cả 15 trên 15 lần chia dữ liệu.
 
 ## Slide 4 – Dữ liệu và nguồn tri thức · Nam · ~45 giây
 
@@ -69,6 +73,7 @@ Em xin mời bạn Mạnh trình bày cách học và cách tính.
 | 1 | Bỏ "đại diện nhóm", "mở đầu bài báo cáo", "9 thí nghiệm đối chứng với học máy hộp đen" → "các mô hình học máy khó giải thích" | Ngắn, đỡ từ trừu tượng |
 | 2 | Bỏ "Ngành, Nhóm nghề, Độ ổn định, tác động qua khả năng chống chịu"; thay bằng chuỗi 4 bước; "suy luận ngược/do()" → "đặt mục tiêu điểm rồi tìm cần thay đổi gì"; bỏ liệt kê World Bank/WHO/GSO (đã nói ở slide 4) | Trùng nguồn với slide 4; từ chuyên môn |
 | 3 | "tất định", "Platt", "lấy biên chính xác", "hiệu chỉnh" → nói bằng ví dụ; thêm AUC 0,715 vs 0,692 (đúng `key_numbers.json`) | Người nghe không rành xác suất; bỏ "+0,022" vì 0,715−0,692 = 0,023 dễ gây thắc mắc do làm tròn (số chính xác 0,0222) |
+| 3 (soạn lại lần 2) | Tập trung vào *cách triển khai* khác nhau: (1) luật đặt tay vs cấu trúc vẽ + xác suất học từ dữ liệu, (2) chuỗi nguyên nhân có ngành nghề và biến cố, (3) hai lớp dữ liệu + chuyên gia và ràng buộc "nợ nặng hơn không được rủi ro thấp hơn", (4) cách xử lý thiếu thông tin, (5) suy luận ngược/what-if. Số liệu chỉ còn 1 câu cuối | Theo yêu cầu: nói kỹ khác biệt, bớt số. Mọi ý đều có trong `01_gioi_thieu.md` §1.3–1.4, `03_mo_hinh.md` §3.4–3.5, `configs/fico.yaml` |
 | 4 | "ISIC/ISCO/DSTI/LTI/CPT" → mô tả bằng lời; bỏ "mở trực tiếp… khớp chính xác" dài dòng | Dễ nghe |
 | 5 | "Cramér's V" → "mối liên hệ 0 đến 1"; V của DSTI nói 0,02 (repo: 0,017 ở `bn_expert_edge_support.md`, 0,019 trong yaml); thêm câu "mới là giả thuyết" | Đúng Progress/Ch.2: chưa kiểm chứng giả thuyết thiên lệch chọn mẫu |
 | 6 | Bỏ câu hệ số biến động ngành (có trong bảng slide); sửa câu "λ gần như không đổi độ chính xác" → nêu số thật 0,717 → 0,715; thêm "chỉ xem hướng và thứ tự" (khớp câu phản biện #6) | Tránh nói quá; Progress.md ghi λ "không hoàn toàn trung lập" |
