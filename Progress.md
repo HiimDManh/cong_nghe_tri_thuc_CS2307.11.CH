@@ -11,6 +11,7 @@
 - **Demo sửa theo QA Khôi:** bộ đếm "Số ô để Không rõ x/16" (theo ô nhập; số nút BN ở help); "Tình trạng việc làm" ra ngoài form → Không đi làm khóa ngay Ngành/Thâm niên/Mất việc; chú thích ô "?" chỉ áp dụng khi bấm Tính điểm. Kiểm bằng AppTest.
 - **Gemini:** model `gemini-3.5-flash-lite` (theo Phúc; Mạnh chưa kiểm – `.env` chưa có key), bỏ phần `thought` ở `client.py`.
 - **Hướng dẫn demo:** `docs/guide/09_huong_dan_demo.md` – chuẩn bị, giao diện, kịch bản chính 6 cảnh (hồ sơ "Nhân viên bán hàng trẻ": 573/Kém) + 6 kịch bản phụ, số mong đợi lấy từ AppTest 30/11; chạy lại nếu `models/` đổi.
+- **Script slide 1–6 (Nam):** viết lại dễ hiểu, đã đối chiếu số với repo → `docs/handoff/script_slide_1_6.md` (chỉ sửa ghi chú slide 1–6, slide 7–19 giữ nguyên).
 - **Yêu cầu Khôi sửa gấp:** `docs/handoff/khoi_fix_request.md` (chấm lại 15–29, lỗi #7, test mục F, 9 câu cần sửa ở Ch.4, slide 9–15, câu phản biện).
 
 ## Quyết định đã chốt
@@ -70,3 +71,4 @@
 - 30/11 – Rà 3 nhánh nhóm (Nam gộp sẵn Khôi + Phúc); kiểm hồ sơ mẫu, file chấm, số trong câu phản biện, tái hiện lỗi QA bằng AppTest; ghép báo cáo trên nhánh Nam ổn.
 - 30/11 – Merge `origin/Nam` (ff); `cli rating` + Bảng 11, Ch.4.11; sửa demo theo QA Khôi #1–6; Gemini model + lọc thought; sửa Ch.5 (13+6 nút, 5.4, dẫn Bảng 11); `khoi_qa_bugs.csv` UTF-8 + cột xử lý; `khoi_fix_request.md`; 33 test pass.
 - 30/11 – Viết `docs/guide/09_huong_dan_demo.md` (kết quả mong đợi đo bằng AppTest), DEPLOY dùng `LLM_PROVIDER=groq`, cập nhật 06_llm_demo (Gemini, 54 hồ sơ).
+- 01/12 – Viết lại script slide 1–6 (bỏ từ chuyên môn, đối chiếu số liệu, sửa câu về λ cho đúng 0,717→0,715); `docs/handoff/script_slide_1_6.md`.
