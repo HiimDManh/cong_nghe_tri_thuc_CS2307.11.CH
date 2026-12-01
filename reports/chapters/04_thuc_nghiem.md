@@ -42,9 +42,11 @@ reports/results/key_numbers.json). -->
 <!-- Khôi – thảo luận 4.2: vì sao boosting mạnh trên dữ liệu bảng; khoảng cách AUC này có ý nghĩa thực tế ra sao với
 ngân hàng (xếp hạng vs xác suất); vì sao TAN tốt hơn BN-Expert về AUC nhưng không dùng được cho suy luận nhân quả. -->
 XGBoost và LightGBM vượt trội vì dữ liệu chủ yếu là dạng bảng, có nhiều quan hệ phi tuyến và tương tác mà cây quyết
-định mô hình hóa trực tiếp. Tuy nhiên, khoảng cách AUC vừa phải không có nghĩa AI luôn thay thế được BN: khi xếp hạng
+định mô hình hóa trực tiếp. Tuy nhiên, khoảng cách AUC vừa phải không có nghĩa mô hình boosting/ML hộp đen luôn thay thế được BN: khi xếp hạng
 rủi ro, chênh lệch nhỏ vẫn có ý nghĩa ở quy mô lớn; khi dự đoán xác suất, cần xét thêm hiệu chỉnh và độ tin cậy. BN có
-AUC thấp hơn do rời rạc hóa và cấu trúc thưa, nhưng bù lại cung cấp cấu trúc nhân quả để giải thích và phân tích what-if.
+AUC thấp hơn chủ yếu do cấu trúc thưa: nút Vỡ nợ chỉ có 6 cha (lịch sử tín dụng, thâm niên, nhóm nghề, DSTI, vùng, hụt
+dòng tiền), các biến khác chỉ tác động gián tiếp và CPT dạng bảng không học được tương tác nằm ngoài DAG. Rời rạc hóa
+chỉ là phần nhỏ, vì XGBoost-disc dùng cùng đầu vào rời rạc vẫn cao hơn BN-Expert-Mono (Bảng 1). Bù lại, BN cung cấp cấu trúc nhân quả để giải thích và phân tích what-if.
 
 TAN đạt AUC cao hơn BN-Expert vì học quan hệ phụ thuộc giữa các biến quan sát thay vì bị ràng buộc bởi cấu trúc chuyên
 gia. Tuy vậy, các quan hệ này chủ yếu là tương quan nên TAN không trả lời được câu hỏi can thiệp như “điều gì xảy ra
@@ -61,7 +63,7 @@ nếu người dùng đổi chi tiêu”. Do đó, TAN phù hợp cho phân lo�
 - Với n lớn, khác biệt rất nhỏ vẫn có thể "có ý nghĩa thống kê". Vì vậy phải đọc kèm độ lớn hiệu ứng (cột Δ).
 
 <!-- Khôi – thảo luận 4.3: ý nghĩa thống kê vs ý nghĩa thực tế; vì sao cần hiệu chỉnh Holm và t-test hiệu chỉnh. -->
-Mẫu dữ liệu lớn giúp các sai khác theo fold được kiểm định đáng tin cậy, nhưng ý nghĩa thống kê không đồng nghĩa với
+Khi n lớn, sai số chuẩn nhỏ, nên chênh lệch rất nhỏ cũng cho p-value rất nhỏ; ý nghĩa thống kê không đồng nghĩa với
 ý nghĩa thực tế. Vì vậy, kết luận cần dựa trên cả Δ AUC, khoảng tin cậy và hiệu năng hiệu chỉnh, không chỉ p-value. Với
 dữ liệu đủ lớn, một chênh lệch rất nhỏ vẫn có thể "có ý nghĩa" mà chưa chắc mang lại lợi ích tài chính đáng kể.
 
@@ -96,7 +98,7 @@ phương pháp cùng ủng hộ.
   nợ qua vài đường gián tiếp. Đây là cái giá của một cấu trúc dễ giải thích.
 
 <!-- Khôi – thảo luận 4.4: ý nghĩa với demo (người dùng hay để trống), với khách hàng chưa có lịch sử tín dụng. -->
-Kết quả che ngẫu nhiên cho thấy mạng Bayes dễ điền biến thiếu qua phân bố biên hoặc marginal hơn các mô hình dùng nhánh
+Kết quả che ngẫu nhiên cho thấy mạng Bayes xử lý biến thiếu tốt hơn: BN không cần điền giá trị thiếu, suy luận chính xác lấy tổng (marginalize) theo phân phối của biến thiếu, nên ổn định hơn các mô hình dùng nhánh
 NaN đặc biệt. Với demo, việc người dùng để trống các ô không nên bị hiểu là giá trị xấu; mô hình có thể vẫn trả về dự báo
 trung bình nhưng độ bất định cần được trình bày rõ. Điều này đặc biệt quan trọng với người trẻ, người mới làm việc hoặc
 hồ sơ mới chỉ có ít thông tin.
@@ -104,8 +106,8 @@ hồ sơ mới chỉ có ít thông tin.
 Trái lại, thiếu có cấu trúc là kịch bản khó hơn che ngẫu nhiên. Khi mất điểm tín dụng ngoài hoặc lịch sử tín dụng, các
 mô hình học trực tiếp có thể nắm mối liên hệ với biến còn lại và duy trì phân biệt tốt. Mạng chuyên gia lại phụ thuộc vào
 đường truyền trong DAG; mất một biến quan trọng làm cấu trúc thưa của BN truyền rất ít thông tin xuống nút Vỡ nợ. Vì
-vậy, tính thiếu thông tin cần được kết hợp với người dùng khảo sát: không có dữ liệu không đồng nghĩa BN luôn tốt hơn,
-đặc biệt nếu biến còn lại không đủ để mô tả hồ sơ.
+vậy, khi thiếu biến quan trọng như điểm tín dụng ngoài, demo nên yêu cầu người dùng bổ sung thông tin thay vì chỉ dựa vào
+BN: BN không luôn tốt hơn khi các biến còn lại không đủ để mô tả hồ sơ.
 
 ### 4.5. Dữ liệu ít (thí nghiệm 5)
 {{table:learning_curve}}
@@ -144,8 +146,8 @@ vậy, tính thiếu thông tin cần được kết hợp với người dùng 
 <!-- Khôi – thảo luận 4.5: đánh đổi số tham số – dữ liệu; gợi ý CPT tham số hóa (noisy-OR/logistic) cho nút nhiều cha. -->
 BN-Expert phải học nhiều ô CPT nhưng dữ liệu không phân bố đều cho mọi tổ hợp cha. Khi dữ liệu ít, ước lượng cục bộ dễ
 dao động hoặc lùi về prior, trong khi LR và Naive Bayes có ít tham số hơn nên ổn định hơn. Ràng buộc đơn điệu giúp
-BN-Expert-Mono khôi phục một phần hiệu năng vì loại bỏ các cặp trạng thái trái tri thức, làm việc học bớt phụ thuộc vào
-dữ liệu của từng tổ hợp.
+BN-Expert-Mono khôi phục một phần hiệu năng vì chiếu CPT lên tập đơn điệu (isotonic/POCS): các ô kề nhau vi phạm thứ tự
+được gộp lại, nên ô ít dữ liệu mượn thông tin từ ô bên cạnh thay vì phụ thuộc hoàn toàn vào dữ liệu của chính nó.
 
 Hướng khắc phục dài hạn là tham số hóa CPT cho nút nhiều cha bằng noisy-OR, logistic hoặc mô hình tuyến tính log-odds.
 Cách này chia sẻ thông tin giữa các tổ hợp cha, giảm số tham số cần học và giữ cấu trúc nhân quả, nhưng cần kiểm soát
@@ -210,9 +212,10 @@ khuyên giảm thu nhập hoặc tăng nợ chỉ để cải thiện điểm. �
 tín hiệu tài chính nguy hại.
 
 Ràng buộc đơn điệu trong BN-Expert-Mono hạn chế các hành vi trái tri thức với những biến có hướng tác động đã xác
-định. Tuy vậy, nó không loại bỏ hoàn toàn mọi vi phạm, vì dữ liệu vẫn có thể mâu thuẫn ở các biến phẳng hoặc biến
-không được kiểm soát, và ràng buộc chỉ nên áp dụng cho các quan hệ điều khiển được. Vì vậy, mỗi khuyến nghị cần bám
-theo CPT nhưng vẫn được đối chiếu với giới hạn ngành nghề và điều kiện thực tế của người dùng.
+định. Tuy vậy, nó không loại bỏ hoàn toàn mọi vi phạm, vì vi phạm còn lại tập trung ở thâm niên, biến không nằm trong tập ràng buộc (Bảng 6); biến phẳng thì không tính vi
+phạm. Ràng buộc chỉ áp dụng cho các quan hệ có hướng tác động được tri thức/quy định xác nhận (DSTI, lịch sử tín dụng),
+không phụ thuộc biến đó có điều khiển được hay không. Vì vậy, suy luận ngược chỉ đề xuất trên 7 đòn bẩy điều khiển được,
+có chi phí.
 
 ### 4.8. Ổn định giải thích (thí nghiệm 8)
 {{table:stability}}

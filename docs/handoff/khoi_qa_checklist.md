@@ -35,7 +35,7 @@ Ghi mỗi lỗi một dòng vào `docs/handoff/khoi_qa_bugs.csv` (hoặc gửi f
 ## F. Lời khuyên (LLM)
 - [x] Với "template": có đủ 4 mục **Tóm tắt / Yếu tố chính / Nên làm gì / Lưu ý**; dòng kiểm tra "✅ Trung thành với dữ kiện".
 - [ ] Với Gemini/Groq (khi có key): đọc kỹ – có con số nào **không có** trong "Dữ kiện gửi cho LLM (JSON)" không? Có câu nào nói sai hướng không? Ghi lại kể cả khi bộ kiểm tra tự động không bắt được.
-- [ ] Ngắt mạng / key sai → demo vẫn chạy, hiện cảnh báo và dùng template (không lộ key trên màn hình).
+- [x] Ngắt mạng / key sai → demo vẫn chạy, hiện cảnh báo và dùng template (không lộ key trên màn hình). _(01/12, AppTest tự động trên máy dev, key giả + mạng bị chặn: cảnh báo "groq lỗi ProxyError – dùng lời khuyên mẫu (template)", không exception, không lộ key. Khôi vẫn nên thử lại bằng mắt.)_
 
 ## G. Tri thức & CPT
 - [x] Chọn từng nút tri thức (Lạm phát, Mất việc, …) → có dòng "Nguồn CPT" và bảng CPT.
@@ -43,3 +43,4 @@ Ghi mỗi lỗi một dòng vào `docs/handoff/khoi_qa_bugs.csv` (hoặc gửi f
 
 ## H. Hiệu năng
 - [x] Ghi thời gian từ khi bấm "Tính điểm" đến khi có kết quả (mục tiêu < 5 giây); thời gian tạo lời khuyên LLM.
+  - _Đo bằng AppTest (01/12, CPU container, chưa phải số của Khôi):_ tải app 3,2 s · Tính điểm 1,0 s · tạo lời khuyên template 1,8 s · Groq lỗi mạng → fallback 2,2 s (đều < 5 s).

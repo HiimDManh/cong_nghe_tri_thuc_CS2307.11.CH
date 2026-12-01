@@ -70,3 +70,4 @@
 - 30/11 – Rà 3 nhánh nhóm (Nam gộp sẵn Khôi + Phúc); kiểm hồ sơ mẫu, file chấm, số trong câu phản biện, tái hiện lỗi QA bằng AppTest; ghép báo cáo trên nhánh Nam ổn.
 - 30/11 – Merge `origin/Nam` (ff); `cli rating` + Bảng 11, Ch.4.11; sửa demo theo QA Khôi #1–6; Gemini model + lọc thought; sửa Ch.5 (13+6 nút, 5.4, dẫn Bảng 11); `khoi_qa_bugs.csv` UTF-8 + cột xử lý; `khoi_fix_request.md`; 33 test pass.
 - 30/11 – Viết `docs/guide/09_huong_dan_demo.md` (kết quả mong đợi đo bằng AppTest), DEPLOY dùng `LLM_PROVIDER=groq`, cập nhật 06_llm_demo (Gemini, 54 hồ sơ).
+- 01/12 – Nhánh `Nam-onMac`: sửa 9 câu thảo luận Ch.4 theo `khoi_fix_request.md` §4 (đã đối chiếu Bảng 1, Bảng 6, `configs/backward.yaml`); tạo `docs/handoff/khoi_rerating_worksheet.csv` (số không có trong facts ở 15 dòng, chỉ để Khôi tham khảo, KHÔNG phải điểm chấm); AppTest F(b)+thời gian vào checklist. Còn chờ Khôi: chấm lại LLM 15–29 (tự đọc), lỗi QA #7, F(a).
