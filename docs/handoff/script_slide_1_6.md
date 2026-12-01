@@ -54,13 +54,15 @@ Nhóm còn kiểm tra xem dữ liệu có ủng hộ các mũi tên không. Ch�
 
 Nhưng tỷ lệ trả nợ trên thu nhập với vỡ nợ chỉ có 0,02, rất yếu, và không tăng đều. Nhóm giữ nguyên và nói thẳng. Nhóm đoán nguyên nhân là ngân hàng chỉ cho người rất an toàn vay nặng. Đây mới là giả thuyết, nhóm chưa kiểm chứng.
 
-## Slide 6 – Con số có nguồn và con số giả định · Nam · ~50 giây
+## Slide 6 – Con số có nguồn và con số giả định · Nam · ~55 giây
 
-Slide này tách rõ con số nào có nguồn, con số nào là giả định của nhóm.
+Ở slide trước, 6 nút màu cam cần có con số. Slide này nói con số lấy ở đâu, và con số nào là nhóm tự giả định.
 
-Bảng bên trên là các số có nguồn, tính tự động. Lạm phát thấp, vừa, cao theo chuỗi 25 năm của World Bank. Tỷ lệ thất nghiệp nền 1,75%. Xác suất chi y tế lớn theo tuổi: 8,8% dưới 60 tuổi, 13,4% từ 60 tuổi, theo WHO. Mức đệm tài chính của 5 nhóm thu nhập theo Tổng cục Thống kê 2024.
+Trước hết là các số có nguồn, trong bảng. Về lạm phát, nhóm nhìn 25 năm của Việt Nam: hơn một nửa số năm lạm phát thấp. Thất nghiệp bình thường là 1,75%. Về chữa bệnh, theo Tổ chức Y tế Thế giới, khoảng 9% người dưới 60 tuổi và 13% người từ 60 tuổi trở lên gặp khoản chi y tế quá lớn. Về thu nhập, người thu nhập cao chi tiêu ít hơn thu nhập nhiều hơn, nên chịu cú sốc tốt hơn. Nhóm lấy tỷ lệ này từ khảo sát của Tổng cục Thống kê năm 2024.
 
-Khung bên dưới là các giả định, chưa có dữ liệu kiểm chứng: hệ số theo thâm niên, đệm tài sản, và hệ số 0,3 nối hụt dòng tiền với vỡ nợ. Khi không bật biến cố nào, hệ số này làm AUC giảm rất ít, từ 0,717 xuống 0,715. Nhưng khi thử kịch bản mất việc, số điểm bị trừ phụ thuộc vào hệ số này. Vì vậy nhóm đã chạy thử nhiều giá trị, và chỉ dùng kết quả để xem hướng và thứ tự, không coi là số tuyệt đối.
+Tiếp theo là các giả định, ở khung bên dưới, chưa có dữ liệu để kiểm chứng. Ví dụ: người làm dưới một năm dễ mất việc gấp 2 lần, người làm từ 7 năm trở lên chỉ bằng 0,6 lần. Quan trọng nhất là hệ số 0,3, cho biết hụt tiền ảnh hưởng đến vỡ nợ mạnh đến đâu.
+
+Hệ số này ảnh hưởng thế nào? Nếu không có biến cố nào, nó gần như không đổi kết quả: AUC chỉ giảm từ 0,717 xuống 0,715. Nhưng với kịch bản mất việc, chọn 0,1 thì điểm giảm khoảng 32, chọn 0,3 thì giảm khoảng 72. Vì vậy nhóm chỉ dùng phần này để xem điều gì làm điểm giảm nhiều hay ít hơn, không coi số điểm là chính xác.
 
 Em xin mời bạn Mạnh trình bày cách học và cách tính.
 
