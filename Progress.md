@@ -53,7 +53,7 @@
 ## Tiếp theo (02/12 – ngày nộp)
 1. ✅ Deploy: https://congnghetrithuccs230711ch-qqbq3en2jbwbtqmn8q54nj.streamlit.app/ (tự cập nhật theo `main`); link đã vào Ch.5.4 + hướng dẫn demo. Repo đổi tên `HiimDManh/cong_nghe_tri_thuc_CS2307.11.CH` (public).
 2. Slide `docs/Project6_MangBayes_19Slides_Nhom_V4.pptx` (ignored): Mạnh rà 02/12 – số khớp Bảng 1–9; cần sửa slide 17 (Bảng 11 cũ) và nhãn '3/13 ô' ở slide 16.
-3. Báo cáo ACL rút gọn (từ `acl_body.md`, ~3,5k từ, 3 hình, 3 bảng; bản 23 trang cũ quá dài): `reports/acl/` (main.tex + acl.sty + figures + latexmkrc) → tải lên Overleaf, Compiler = XeLaTeX; **chưa biên dịch thử trên máy** (không có LaTeX) – kiểm lỗi trên Overleaf.
+3. Bài báo ACL (~8–9 trang, từ `acl_body.md`: RQ1–3, related work, phương pháp có công thức, 4 bảng, 4 hình, Limitations/Ethics, BibTeX `reports/acl/references.bib`): `reports/acl/` (main.tex + acl.sty + figures + latexmkrc) → tải lên Overleaf, Compiler = XeLaTeX; **chưa biên dịch thử trên máy** (không có LaTeX) – kiểm lỗi trên Overleaf.
 4. Tập dượt demo theo `docs/guide/09_huong_dan_demo.md`; nộp báo cáo `reports/report.md`.
 5. Hạn chế còn lại (ghi khi bị hỏi): Khôi vẫn lệch ở hồ sơ chung 46/48/49 (α Khôi–Nam 0,13) – không chấm thay; Gemini chưa kiểm (không có key).
 
@@ -76,3 +76,4 @@
 - 02/12 – Điền link deploy (Ch.5.4, hướng dẫn demo), ghép lại report; rà slide V4 đối chiếu Bảng 1–11.
 - 02/12 – Bản báo cáo template ACL: `src/evaluation/report_acl.py` (pandoc, bảng → table*/p{}, hình, tóm tắt từ key_numbers), `cli report_acl`; tick TASKS.
 - 02/12 – ACL: viết bản rút gọn `reports/chapters/acl_body.md` (giữ 9 tiêu chí, suy luận ngược, LLM, hạn chế; bỏ bảng phụ, ảnh demo); sửa tràn sơ đồ verbatim.
+- 02/12 – ACL viết lại dạng bài báo (bản 5 trang quá sơ sài); thêm khóa `cost_*` vào key_numbers (tables.py); trích dẫn natbib.

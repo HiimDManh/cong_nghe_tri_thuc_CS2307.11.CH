@@ -247,6 +247,11 @@ def cost() -> str | None:
     d = _r("cost")
     if d is None:
         return None
+    for _, r in d.iterrows():
+        KEY[f"cost_fit_s.{r.model}"] = f"{r.fit_s:.1f}"
+        KEY[f"cost_pred_s.{r.model}"] = f"{r.pred_s_per_10k:.3f}"
+        KEY[f"cost_params.{r.model}"] = f"{r.n_params:,.0f}"
+        KEY[f"cost_kb.{r.model}"] = f"{r.size_kb:,.0f}"
     d = d[["model", "family", "fit_s", "pred_s_per_10k", "n_params", "size_kb"]].copy()
     d.columns = ["Mô hình", "Họ", "Thời gian học (s)", "Suy luận / 10k hồ sơ (s)", "Số tham số", "Kích thước (KB)"]
     return _write("cost", "Bảng 8 – Chi phí tính toán (thí nghiệm 9)",

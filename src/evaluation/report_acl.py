@@ -86,11 +86,12 @@ def _md_body(md: str) -> str:
 
 def _tables(tex: str) -> str:
     """longtable (không chạy được ở 2 cột) -> table* co theo bề rộng trang; tiêu đề 'Bảng …' đứng ngay trước -> caption."""
-    pat = re.compile(r"(?:\\textbf\{(Bảng[^\n]*?)\}\s*\n\s*\n)?\\begin\{longtable\}\[\]\{@\{\}(.*?)@\{\}\}(.*?)\\end\{longtable\}",
-                     re.S)
+    # đoạn "**Bảng N: …** chú thích" ngay trước bảng -> caption; bỏ wrapper {\def\LTcaptype{none} … } của pandoc
+    pat = re.compile(r"(?:(\\textbf\{Bảng[^\n]*)\n\s*\n)?(\{\\def\\LTcaptype\{none\}[^\n]*\n)?"
+                     r"\\begin\{longtable\}\[\]\{@\{\}(.*?)@\{\}\}(.*?)\\end\{longtable\}(?(2)\s*\n\})", re.S)
 
     def sub(m: re.Match) -> str:
-        cap, cols, body = m.group(1), m.group(2), m.group(3)
+        cap, cols, body = m.group(1), m.group(3), m.group(4)
         body = re.sub(r"\\toprule\\noalign\{\}", r"\\toprule", body)
         body = re.sub(r"\\(midrule|bottomrule)\\noalign\{\}", r"\\\1", body)
         body = re.sub(r"\\end(first)?head\s*|\\end(last)?foot\s*", "", body)
@@ -139,16 +140,21 @@ def build() -> None:
     abstract = render(path("reports", "chapters", "acl_abstract.md").read_text(encoding="utf-8"), key, missing)
     # Bản rút gọn ~8 trang (acl_body.md); bản đầy đủ vẫn là reports/report.md
     md = _md_body(render(path("reports", "chapters", "acl_body.md").read_text(encoding="utf-8"), key, missing))
-    md_ref = md[md.index("## Tài liệu tham khảo"):]
-    md_main = md[:md.index("## Tài liệu tham khảo")]
-    args = ["--columns=10000", "--shift-heading-level-by=-1", "--wrap=preserve"]
+    # [@key] -> \citep{key} (natbib, acl_natbib.bst, reports/acl/references.bib)
+    args = ["--columns=10000", "--shift-heading-level-by=-1", "--wrap=preserve", "--natbib"]
     conv = lambda s: pypandoc.convert_text(s, "latex", format="markdown-auto_identifiers", extra_args=args).replace("\r\n", "\n")  # noqa: E731
-    body = _figures(_tables(conv(md_main)))
-    refs = conv(md_ref).replace("\\section{Tài liệu tham khảo}", "\\section*{Tài liệu tham khảo}")
+    body = _figures(_tables(conv(md)))
+    # ACL: Limitations / Ethics là mục không đánh số
+    body = re.sub(r"\\section\{(Limitations|Ethics Statement)\}", r"\\section*{\1}", body)
     abs_tex = conv(abstract)
     for a, b in CHAR_MAP.items():
         abs_tex = abs_tex.replace(a, b)
-    tex = PREAMBLE + "\\begin{abstract}\n" + abs_tex + "\\end{abstract}\n\n" + body + "\n" + refs + "\n\\end{document}\n"
+    bib = "\\bibliography{references}\n\\bibliographystyle{acl_natbib}\n"
+    tex = PREAMBLE + "\\begin{abstract}\n" + abs_tex + "\\end{abstract}\n\n" + body + "\n" + bib + "\n\\end{document}\n"
+    keys = set(re.findall(r"@\w+\{([^,]+),", (ACL / "references.bib").read_text(encoding="utf-8")))
+    cited = {k.strip() for c in re.findall(r"\\cite[pt]?\{([^}]*)\}", tex) for k in c.split(",")}
+    if cited - keys:
+        print(f"[report_acl] CẢNH BÁO: trích dẫn không có trong references.bib: {sorted(cited - keys)}")
 
     ACL.mkdir(parents=True, exist_ok=True)
     (ACL / "main.tex").write_text(tex, encoding="utf-8")
