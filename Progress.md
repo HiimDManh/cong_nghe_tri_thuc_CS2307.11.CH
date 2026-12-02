@@ -77,3 +77,4 @@
 - 02/12 – Bản báo cáo template ACL: `src/evaluation/report_acl.py` (pandoc, bảng → table*/p{}, hình, tóm tắt từ key_numbers), `cli report_acl`; tick TASKS.
 - 02/12 – ACL: viết bản rút gọn `reports/chapters/acl_body.md` (giữ 9 tiêu chí, suy luận ngược, LLM, hạn chế; bỏ bảng phụ, ảnh demo); sửa tràn sơ đồ verbatim.
 - 02/12 – ACL viết lại dạng bài báo (bản 5 trang quá sơ sài); thêm khóa `cost_*` vào key_numbers (tables.py); trích dẫn natbib.
+- 02/12 – ACL: tách công thức noisy-OR, do() thành nhiều dòng để không tràn cột.

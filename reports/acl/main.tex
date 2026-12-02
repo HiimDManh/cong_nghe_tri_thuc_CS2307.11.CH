@@ -115,15 +115,17 @@ Khác với BDeu đồng nhất (cho \(P(D{=}1) = 0{,}5\) ở tổ hợp cha ch�
 
 CPT của lớp tri thức được sinh tự động từ nguồn. \(P(\text{Lạm phát})\) và \(P(\text{Suy thoái})\) là tần suất các năm 2000--2024 theo ngưỡng lạm phát 4\%/8\% và ngưỡng tăng trưởng GDP 5\% (giả định). Xác suất mất việc là tích của các hệ số:
 
-\[P(\text{MV}) = u_0 \cdot c_{\text{chu kỳ}} \cdot c_{\text{ngành}} \cdot c_{\text{thâm niên}} \cdot h,\]
+\[P(\text{MV}) = u_0 \, c_{\text{ck}} \, c_{\text{ng}} \, c_{\text{tn}} \, h,\]
 
-trong đó \(u_0\) là tỷ lệ thất nghiệp nền (World Bank), \(c_{\text{ngành}}\) là proxy độ biến động lao động theo ngành tính từ Home Credit, còn \(c_{\text{thâm niên}}\) và kỳ hạn \(h\) là giả định. Biến cố sức khỏe lấy theo tuổi từ WHO. Hụt dòng tiền là một noisy-OR có leak \citep{pearl1988} của mất việc, biến cố sức khỏe và chi phí sinh hoạt, nhân với hệ số đệm theo ngũ phân vị thu nhập (từ tỷ lệ chi tiêu/thu nhập của GSO) và theo tài sản.
+trong đó \(u_0\) là tỷ lệ thất nghiệp nền (World Bank), \(c_{\text{ck}}\) là hệ số theo chu kỳ kinh tế, \(c_{\text{ng}}\) là proxy độ biến động lao động theo ngành tính từ Home Credit, còn hệ số thâm niên \(c_{\text{tn}}\) và kỳ hạn \(h\) là giả định. Biến cố sức khỏe lấy theo tuổi từ WHO. Hụt dòng tiền là một noisy-OR có leak \citep{pearl1988} của mất việc, biến cố sức khỏe và chi phí sinh hoạt, nhân với hệ số đệm theo ngũ phân vị thu nhập (từ tỷ lệ chi tiêu/thu nhập của GSO) và theo tài sản.
 
 \subsection{Nối hai lớp: calibrated noisy-OR}
 
 Gọi \(P_{data}(D{=}1 \mid pa)\) là CPT học từ dữ liệu (dữ liệu không có biến cố) và \(\pi = P(\text{Hụt dòng tiền})\) tiên nghiệm của quần thể. Chúng tôi đặt
 
-\[P(D{=}1 \mid pa, S) = \begin{cases} p_0 & S = 0 \\ 1 - (1-p_0)(1-\lambda) & S = 1 \end{cases}, \quad p_0 = \frac{P_{data} - \lambda\pi}{1 - \lambda\pi}.\]
+\[P(D{=}1 \mid pa, S) = \begin{cases} p_0 & S = 0 \\ 1 - (1-p_0)(1-\lambda) & S = 1 \end{cases}\]
+với
+\[p_0 = \frac{P_{data}(D{=}1 \mid pa) - \lambda\pi}{1 - \lambda\pi}.\]
 
 Lấy biên theo \(S\) cho \(P(D{=}1 \mid pa) = P_{data}\) một cách chính xác, nên lớp tri thức không làm sai phần học từ dữ liệu khi người dùng không khai báo biến cố, trừ các ô có \(P_{data} < \lambda\pi\) nơi \(p_0\) phải bị cắt ở \(10^{-4}\). Tham số \(\lambda = 0{,}3\) là giả định; độ nhạy được phân tích ở mục 6.7. Đây là câu trả lời cho RQ1.
 
@@ -143,7 +145,7 @@ với hai điểm neo \(p = 50\% \mapsto 400\) và \(p = 0{,}5\% \mapsto 800\) (
 
 Chúng tôi dùng ba công cụ bổ trợ. (i) \textbf{Hậu nghiệm ngược}: so sánh \(P(a \mid \mathbf{x}, \text{mục tiêu})\) với \(P(a \mid \mathbf{x})\) qua hệ số nâng (lift), cho biết mức nào của đòn bẩy \(a\) là điều kiện thường gặp ở người đạt mục tiêu (không vỡ nợ, sở hữu nhà, sở hữu xe). (ii) \textbf{MAP} trên tập đòn bẩy. (iii) \textbf{Phản thực do() có chi phí} \citep{pearl2009}: với tập đòn bẩy \(\mathcal{A}\) gồm thu nhập, DSTI, LTI, chi phí sinh hoạt, số lần tra cứu và hai đòn bẩy dài hạn (lịch sử tín dụng, thâm niên), chúng tôi giải
 
-\[\min_{\mathbf{a}} \sum_{i} c_i(a_i) \quad \text{s.t.} \quad s\big(P(D{=}1 \mid do(\mathbf{a}), \mathbf{x}_{obs})\big) \ge s^*,\]
+\[\begin{aligned} \min_{\mathbf{a}} \;& \textstyle\sum_{i} c_i(a_i) \\ \text{s.t.} \;& s\big(P(D{=}1 \mid do(\mathbf{a}), \mathbf{x}_{obs})\big) \ge s^*, \end{aligned}\]
 
 bằng cách duyệt toàn bộ lưới tổ hợp (vài nghìn tổ hợp, suy luận theo lô) và trả về các kế hoạch không bị trội theo (chi phí, rủi ro). Phép can thiệp cắt các cạnh đi vào nút đòn bẩy, nên không suy diễn ngược chiều nhân quả. Chi phí \(c_i\) là giả định. Khác với \emph{actionable recourse} trên bộ phân lớp tuyến tính \citep{ustun2019}, mọi tác động lan truyền qua cấu trúc nhân quả của BN.
 
