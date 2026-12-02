@@ -3,10 +3,10 @@
 > File trạng thái cho mỗi phiên mới. Claude tự cập nhật trước mỗi commit (quy tắc trong CLAUDE.md). Chi tiết việc: `docs/TASKS.md`.
 > Bàn giao nhóm: `docs/HANDOFF.md`. Tài liệu hiểu dự án: `docs/guide/`. Kết quả: `reports/results_summary.md`.
 
-## Hiện tại (cập nhật 30/11/2026, trưa)
+## Hiện tại (cập nhật 02/12/2026 – ngày nộp)
 - **Giai đoạn:** G3 ✅, G4 ✅, G5: LLM/demo/báo cáo ✅ gần đủ; còn chấm lại của Khôi, deploy, slide.
 - **Chạy được:** `python -m src.cli data|eda|knowledge|dag|train|tune|eval|llm|rating|report|app`; `pytest` **33 test pass** (30/11, ~20 s).
-- **Repo (30/11):** đã merge fast-forward `origin/Nam` (gộp sẵn Khôi + Phúc: hồ sơ mẫu, Ch.5, ảnh demo, chấm LLM, câu phản biện, nháp slide, thảo luận Ch.4) vào `main`.
+- **Repo (02/12):** đã merge ff `origin/Nam-onMac` (Nam 01/12: sửa 9 câu Ch.4, chấm lại LLM 15–29, QA F(b)+thời gian); 33 test pass. Trước đó (30/11) merge ff `origin/Nam` (gộp sẵn Khôi + Phúc: hồ sơ mẫu, Ch.5, ảnh demo, chấm LLM, câu phản biện, nháp slide, thảo luận Ch.4) vào `main`.
 - **Chấm tay LLM:** `python -m src.cli rating` (`src/llm/ratings.py`) → `experiments/llm_rating/` → Bảng 11/11b/11c, Ch.4.11. Đúng dữ kiện (01/12, sau khi Nam chấm lại 15–29, 0 dòng bị cờ): template 4,80 · qwen3.8-27b 4,71 · gpt-oss-120b 2,59. α "đúng dữ kiện": Nam–Phúc 0,95; cặp có Khôi 0,13–0,16.
 - **Demo sửa theo QA Khôi:** bộ đếm "Số ô để Không rõ x/16" (theo ô nhập; số nút BN ở help); "Tình trạng việc làm" ra ngoài form → Không đi làm khóa ngay Ngành/Thâm niên/Mất việc; chú thích ô "?" chỉ áp dụng khi bấm Tính điểm. Kiểm bằng AppTest.
 - **Gemini:** model `gemini-3.5-flash-lite` (theo Phúc; Mạnh chưa kiểm – `.env` chưa có key), bỏ phần `thought` ở `client.py`.
@@ -45,9 +45,8 @@
 - LLM (50 hồ sơ, `reports/results/llm.md`): template 100%, đối chứng âm 0%; **qwen3.8-27b 94%**, **gpt-oss-120b 72%** (12/50 lời khuyên tự tính số, dù prompt cấm). Latency bị nhiễu do chờ 429.
 
 ## Vấn đề tồn đọng
-- **Chấm LLM Khôi 15–29** điền đồng loạt (4/4/4 · 4/5/5 · 4/4/4 cho cả 15 hồ sơ, 0 ghi chú, 6 lần cho ≥4 dù có số bịa) → luật cờ loại 45 dòng khỏi bảng chính. Đã được Nam chấm lại 01/12 (file gốc, `nguoi_cham=Nam`, có ghi chú câu sai); lần chấm cũ của Khôi nằm trong git history. Khi chấm lại: chạy `cli rating` + `eval tables` + `report`, sửa đoạn "Chất lượng chấm" ở Ch.4.11.
-- QA #7 "Hiển thị lỗi" chưa có mô tả; mục F checklist (LLM thật, mất mạng/key sai) chưa test.
-- Thảo luận Ch.4 (Khôi) có câu sai cơ chế (4.2 rời rạc hóa, 4.5 Mono "loại cặp trạng thái", 4.7 "quan hệ điều khiển được") – chờ Khôi sửa, nếu không kịp Mạnh tự sửa.
+- **Chấm LLM Khôi 15–29** điền đồng loạt (4/4/4 · 4/5/5 · 4/4/4 cho cả 15 hồ sơ, 0 ghi chú, 6 lần cho ≥4 dù có số bịa) → luật cờ loại 45 dòng khỏi bảng chính. ✅ Nam chấm lại 01/12 (lần cũ trong git history), bảng 11 đã cập nhật. Template 4,80 (không phải 5) vì Nam trừ điểm câu "điểm có thể giảm còn N (0 điểm)" ở 10 hồ sơ – lỗi văn mẫu khi thay đổi = 0, chưa sửa (sửa sẽ đổi file chấm).
+- QA #7 chưa có mô tả; F(a) (đọc lời khuyên LLM thật) cần người đọc. F(b) mất mạng/key sai ✅ (AppTest 01/12).
 - Thu nhập theo ngành VN (GSO Biểu 3.4) chưa ánh xạ A–U → 10 nhóm – COULD, ghi ở Ch.2.4.
 - Demo chưa deploy (cần tài khoản – Phúc); Ch.5.4 đã sửa thành "chuẩn bị triển khai", còn chờ link.
 
@@ -72,3 +71,4 @@
 - 30/11 – Viết `docs/guide/09_huong_dan_demo.md` (kết quả mong đợi đo bằng AppTest), DEPLOY dùng `LLM_PROVIDER=groq`, cập nhật 06_llm_demo (Gemini, 54 hồ sơ).
 - 01/12 – Nhánh `Nam-onMac`: sửa 9 câu thảo luận Ch.4 theo `khoi_fix_request.md` §4 (đã đối chiếu Bảng 1, Bảng 6, `configs/backward.yaml`); tạo `docs/handoff/khoi_rerating_worksheet.csv` (số không có trong facts ở 15 dòng, chỉ để Khôi tham khảo, KHÔNG phải điểm chấm); AppTest F(b)+thời gian vào checklist. Còn chờ Khôi: chấm lại LLM 15–29 (tự đọc), lỗi QA #7, F(a).
 - 01/12 – Nam chấm lại LLM 15–29 (45 dòng, có ghi chú) → `cli rating` + `eval tables` + `report`; sửa đoạn 'Chất lượng chấm' Ch.4.11. Số bảng 11 đổi so với bản 30/11.
+- 02/12 – Rà nhánh: chỉ `Nam-onMac` có mới (4 commit 01/12); kiểm số bảng 11 + ghi chú template; merge ff vào `main`, 33 test pass.
