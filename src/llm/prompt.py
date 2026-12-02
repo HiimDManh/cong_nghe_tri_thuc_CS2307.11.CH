@@ -42,7 +42,10 @@ def template_advice(f: dict) -> str:
     else:
         lines.append("Bạn đang ở mức rủi ro thấp nhất; hãy duy trì trả nợ đúng hạn.")
     for lab, w in f.get("what_if", {}).items():
-        lines.append(f"- Nếu gặp \"{lab}\", điểm có thể giảm còn {w['diem_moi']} ({w['thay_doi']} điểm): nên có quỹ dự phòng.")
+        if w["thay_doi"] < 0:
+            lines.append(f"- Nếu gặp \"{lab}\", điểm có thể giảm còn {w['diem_moi']} ({w['thay_doi']} điểm): nên có quỹ dự phòng.")
+        else:  # biến cố không làm giảm điểm hồ sơ này – không nói "giảm"
+            lines.append(f"- Nếu gặp \"{lab}\", điểm gần như không đổi ({w['diem_moi']}, {w['thay_doi']:+d} điểm).")
     lines += ["", "**Lưu ý**", "Đây là mô hình minh họa học từ dữ liệu công khai (Home Credit) và tri thức vĩ mô Việt Nam, "
               "không phải quyết định cho vay hay tư vấn tài chính chính thức."]
     return "\n".join(lines)

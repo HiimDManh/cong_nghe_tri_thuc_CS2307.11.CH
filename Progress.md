@@ -5,7 +5,8 @@
 
 ## Hiện tại (cập nhật 02/12/2026 – ngày nộp)
 - **Giai đoạn:** G3 ✅, G4 ✅, G5: LLM/demo/báo cáo ✅ gần đủ; còn chấm lại của Khôi, deploy, slide.
-- **Chạy được:** `python -m src.cli data|eda|knowledge|dag|train|tune|eval|llm|rating|report|app`; `pytest` **33 test pass** (30/11, ~20 s).
+- **Chạy được:** `python -m src.cli data|eda|knowledge|dag|train|tune|eval|llm|rating|report|app`; `pytest` **34 test pass** (02/12).
+- **Việc của Khôi làm thay (02/12):** QA #1–6 kiểm lại bằng AppTest ok; F(a) Groq qwen thật 3/3 trung thành; #7 đóng (không tái hiện được); slide 9–15 + 4 câu phản biện thực nghiệm: `docs/handoff/khoi_slides_9_15.md` (Phúc ghép).
 - **Repo (02/12):** đã merge ff `origin/Nam-onMac` (Nam 01/12: sửa 9 câu Ch.4, chấm lại LLM 15–29, QA F(b)+thời gian); 33 test pass. Trước đó (30/11) merge ff `origin/Nam` (gộp sẵn Khôi + Phúc: hồ sơ mẫu, Ch.5, ảnh demo, chấm LLM, câu phản biện, nháp slide, thảo luận Ch.4) vào `main`.
 - **Chấm tay LLM:** `python -m src.cli rating` (`src/llm/ratings.py`) → `experiments/llm_rating/` → Bảng 11/11b/11c, Ch.4.11. Đúng dữ kiện (01/12, sau khi Nam chấm lại 15–29, 0 dòng bị cờ): template 4,80 · qwen3.8-27b 4,71 · gpt-oss-120b 2,59. α "đúng dữ kiện": Nam–Phúc 0,95; cặp có Khôi 0,13–0,16.
 - **Demo sửa theo QA Khôi:** bộ đếm "Số ô để Không rõ x/16" (theo ô nhập; số nút BN ở help); "Tình trạng việc làm" ra ngoài form → Không đi làm khóa ngay Ngành/Thâm niên/Mất việc; chú thích ô "?" chỉ áp dụng khi bấm Tính điểm. Kiểm bằng AppTest.
@@ -45,17 +46,15 @@
 - LLM (50 hồ sơ, `reports/results/llm.md`): template 100%, đối chứng âm 0%; **qwen3.8-27b 94%**, **gpt-oss-120b 72%** (12/50 lời khuyên tự tính số, dù prompt cấm). Latency bị nhiễu do chờ 429.
 
 ## Vấn đề tồn đọng
-- **Chấm LLM Khôi 15–29** điền đồng loạt (4/4/4 · 4/5/5 · 4/4/4 cho cả 15 hồ sơ, 0 ghi chú, 6 lần cho ≥4 dù có số bịa) → luật cờ loại 45 dòng khỏi bảng chính. ✅ Nam chấm lại 01/12 (lần cũ trong git history), bảng 11 đã cập nhật. Template 4,80 (không phải 5) vì Nam trừ điểm câu "điểm có thể giảm còn N (0 điểm)" ở 10 hồ sơ – lỗi văn mẫu khi thay đổi = 0, chưa sửa (sửa sẽ đổi file chấm).
-- QA #7 chưa có mô tả; F(a) (đọc lời khuyên LLM thật) cần người đọc. F(b) mất mạng/key sai ✅ (AppTest 01/12).
+- **Chấm LLM Khôi 15–29** điền đồng loạt (4/4/4 · 4/5/5 · 4/4/4 cho cả 15 hồ sơ, 0 ghi chú, 6 lần cho ≥4 dù có số bịa) → luật cờ loại 45 dòng khỏi bảng chính. ✅ Nam chấm lại 01/12 (lần cũ trong git history), bảng 11 đã cập nhật. Template 4,80 (không phải 5) vì Nam trừ điểm câu "điểm có thể giảm còn N (0 điểm)" ở 10 hồ sơ – lỗi văn mẫu khi thay đổi = 0. 02/12 đã sửa văn mẫu cho demo (`prompt.py`, có test); file chấm/Bảng 10–11 giữ bản cũ (không chạy lại `cli llm`).
 - Thu nhập theo ngành VN (GSO Biểu 3.4) chưa ánh xạ A–U → 10 nhóm – COULD, ghi ở Ch.2.4.
 - Demo chưa deploy (cần tài khoản – Phúc); Ch.5.4 đã sửa thành "chuẩn bị triển khai", còn chờ link.
 
-## Tiếp theo
-1. (30/11) Push `main` (cần cho deploy); gửi `docs/handoff/khoi_fix_request.md` cho Khôi; nhận lại → chạy lại `cli rating`.
-2. (30/11–01/12) Deploy Streamlit Cloud cùng Phúc (`docs/DEPLOY.md`, Secrets `GROQ_API_KEY`) → điền link Ch.5.4.
-3. (01/12 sáng) Duyệt văn phong Ch.2 (Nam), Ch.4 thảo luận (Khôi), Ch.5 (Phúc); `cli report`; pytest; **trưa 01/12 đóng băng code**.
-4. (01/12) Tập dượt demo theo `docs/guide/09_huong_dan_demo.md`; điền link deploy vào mục 1.1.
-5. (01/12) Slide: Khôi 9–15, Mạnh 7–8; Phúc ghép `.pptx`; tập dượt tối 01/12. Nộp + báo cáo 02/12.
+## Tiếp theo (02/12 – ngày nộp)
+1. **Deploy** Streamlit Cloud (cần tài khoản Phúc, Secrets `GROQ_API_KEY`, `docs/DEPLOY.md`) → điền link Ch.5.4 + mục 1.1 hướng dẫn demo; nếu không kịp: demo chạy máy Mạnh.
+2. Phúc ghép slide 1–18 (9–15 từ `khoi_slides_9_15.md`); xuất PDF/PPTX ngoài git.
+3. Tập dượt demo theo `docs/guide/09_huong_dan_demo.md`; nộp báo cáo `reports/report.md`.
+4. Hạn chế còn lại (ghi khi bị hỏi): Khôi vẫn lệch ở hồ sơ chung 46/48/49 (α Khôi–Nam 0,13) – không chấm thay; Gemini chưa kiểm (không có key).
 
 ## Nhật ký
 - 22/11 – G1 khởi tạo (`9d038ab`, `fc70414`, `d69f56a`); G2 tri thức & dữ liệu, DAG (`3c08196`).
@@ -72,3 +71,4 @@
 - 01/12 – Nhánh `Nam-onMac`: sửa 9 câu thảo luận Ch.4 theo `khoi_fix_request.md` §4 (đã đối chiếu Bảng 1, Bảng 6, `configs/backward.yaml`); tạo `docs/handoff/khoi_rerating_worksheet.csv` (số không có trong facts ở 15 dòng, chỉ để Khôi tham khảo, KHÔNG phải điểm chấm); AppTest F(b)+thời gian vào checklist. Còn chờ Khôi: chấm lại LLM 15–29 (tự đọc), lỗi QA #7, F(a).
 - 01/12 – Nam chấm lại LLM 15–29 (45 dòng, có ghi chú) → `cli rating` + `eval tables` + `report`; sửa đoạn 'Chất lượng chấm' Ch.4.11. Số bảng 11 đổi so với bản 30/11.
 - 02/12 – Rà nhánh: chỉ `Nam-onMac` có mới (4 commit 01/12); kiểm số bảng 11 + ghi chú template; merge ff vào `main`, 33 test pass.
+- 02/12 – Làm thay Khôi: AppTest QA #1–6, F(a) Groq thật, đóng #7, slide 9–15 + câu phản biện; sửa văn mẫu what-if = 0 điểm (+test, 34 pass); push `main`.

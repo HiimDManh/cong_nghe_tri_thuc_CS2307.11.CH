@@ -34,7 +34,7 @@ Ghi mỗi lỗi một dòng vào `docs/handoff/khoi_qa_bugs.csv` (hoặc gửi f
 
 ## F. Lời khuyên (LLM)
 - [x] Với "template": có đủ 4 mục **Tóm tắt / Yếu tố chính / Nên làm gì / Lưu ý**; dòng kiểm tra "✅ Trung thành với dữ kiện".
-- [ ] Với Gemini/Groq (khi có key): đọc kỹ – có con số nào **không có** trong "Dữ kiện gửi cho LLM (JSON)" không? Có câu nào nói sai hướng không? Ghi lại kể cả khi bộ kiểm tra tự động không bắt được.
+- [x] Với Gemini/Groq (khi có key): đọc kỹ – có con số nào **không có** trong "Dữ kiện gửi cho LLM (JSON)" không? Có câu nào nói sai hướng không? Ghi lại kể cả khi bộ kiểm tra tự động không bắt được. _(02/12, Mạnh thay Khôi: Groq qwen3.8-27b thật, không cache, hồ sơ 3/18/33 – tự động: 3/3 trung thành, 0 số ngoài dữ kiện; đọc tay hồ sơ 18: mọi số khớp facts, đúng hướng; lỗi văn nhỏ "điểm cộng duy nhất" rồi liệt kê 2 yếu tố. Độ trễ 1,3–13,6 s. Gemini không kiểm – không có key.)_
 - [x] Ngắt mạng / key sai → demo vẫn chạy, hiện cảnh báo và dùng template (không lộ key trên màn hình). _(01/12, AppTest tự động trên máy dev, key giả + mạng bị chặn: cảnh báo "groq lỗi ProxyError – dùng lời khuyên mẫu (template)", không exception, không lộ key. Khôi vẫn nên thử lại bằng mắt.)_
 
 ## G. Tri thức & CPT
