@@ -1,5 +1,5 @@
 % !TEX program = xelatex
-% SINH TỰ ĐỘNG bởi `python -m src.cli report_acl` từ reports/report.md – KHÔNG sửa tay.
+% SINH TỰ ĐỘNG bởi `python -m src.cli report_acl` từ reports/chapters/acl_*.md – KHÔNG sửa tay.
 % Overleaf: Menu -> Compiler = XeLaTeX. Template: https://github.com/acl-org/acl-style-files
 \documentclass[11pt]{article}
 \usepackage[final]{acl}
@@ -55,127 +55,19 @@ Chúng tôi xây dựng một Mạng Bayes nhân quả hai lớp mô hình hóa 
 
 \section{Giới thiệu}
 
-\subsection{Bài toán}
+Rủi ro vỡ nợ của một cá nhân không chỉ phụ thuộc vào các chỉ số tài chính tại thời điểm vay mà còn vào \textbf{bối cảnh nghề nghiệp} (ngành nghề quyết định mức và độ ổn định thu nhập) và các \textbf{biến cố} có thể xảy ra (mất việc, chi phí y tế, lạm phát). Đề tài mô hình hóa chuỗi nhân quả \emph{Ngành → Thu nhập → Biến cố → Khả năng vỡ nợ} bằng Mạng Bayes (BN) để: (i) suy luận xuôi ra xác suất vỡ nợ và điểm 300--850; (ii) suy luận ngược từ một mục tiêu ra điều kiện cần về thu nhập, chi tiêu và nợ; (iii) dùng LLM diễn giải kết quả thành lời khuyên tiếng Việt; (iv) so sánh BN với các mô hình học máy hộp đen trên 9 tiêu chí.
 
-Đánh giá khả năng tài chính cá nhân (rủi ro vỡ nợ) không chỉ phụ thuộc vào các con số hiện tại của người vay mà
-còn vào \textbf{bối cảnh nghề nghiệp} -- ngành nghề quyết định mức và độ ổn định thu nhập -- và vào \textbf{biến cố} có thể
-xảy ra (mất việc, chi phí y tế, lạm phát). Đề tài mô hình hóa chuỗi nhân quả
+\textbf{Khác biệt so với đề tài trước.} Đề tài trước chấm điểm giả lập theo luật FICO (5 nhóm yếu tố, trọng số cố định). Nhóm tái hiện bộ luật này làm mốc so sánh. So với luật, BN (1) đưa ra xác suất thay vì điểm tất định, (2) học tham số từ dữ liệu, (3) mô hình hóa ngành nghề và biến cố, (4) lấy biên chính xác khi thiếu thông tin thay vì gán điểm trung tính, và (5) hỗ trợ suy luận ngược bằng can thiệp do().
 
-\texttt{Ngành\ →\ Thu\ nhập\ →\ Biến\ cố\ →\ Khả\ năng\ vỡ\ nợ}
+\textbf{Đóng góp.} (1) BN-Expert hai lớp: lớp dữ liệu học CPT, lớp tri thức sinh CPT từ nguồn có trích dẫn, nối bằng \emph{calibrated noisy-OR}; (2) BN-Expert-Mono chiếu CPT lên ràng buộc đơn điệu chuyên gia; (3) bộ suy luận chính xác theo lô và suy luận ngược phản thực có chi phí; (4) LLM chỉ diễn giải, có kiểm tra độ trung thành tự động; (5) báo cáo thực nghiệm trung thực, kể cả các tiêu chí BN thua.
 
-bằng \textbf{Mạng Bayes (BN)} để: (i) suy luận xuôi -- dự báo xác suất vỡ nợ và quy đổi sang điểm 300--850;
-(ii) suy luận ngược -- từ một mục tiêu (điểm tín dụng, sở hữu tài sản) suy ra điều kiện cần về thu nhập/chi tiêu;
-(iii) dùng LLM diễn giải kết quả thành lời khuyên tiếng Việt; (iv) kiểm chứng thực nghiệm độ đúng và độ tin cậy
-của BN so với các mô hình học máy ``hộp đen''.
+\section{Tri thức và mô hình}
 
-\subsection{Dữ liệu}
+\subsection{Dữ liệu và nguồn tri thức}
 
-\begin{itemize}
-\tightlist
-\item
-  \textbf{Home Credit Default Risk} (\texttt{application\_train.csv}, 307.511 hồ sơ, tỷ lệ vỡ nợ 8,07\%) -- dữ liệu chính, có
-  ngành (58 loại tổ chức), nghề, thu nhập, khoản vay, thâm niên, điểm tín dụng ngoài.
-\item
-  \textbf{German Credit} (1.000 hồ sơ) -- bộ phụ cho thí nghiệm dữ liệu ít.
-\item
-  \textbf{Tri thức vĩ mô Việt Nam}: World Bank (lạm phát, thất nghiệp, tăng trưởng GDP), WHO (chi y tế thảm họa theo
-  tuổi), GSO -- Khảo sát mức sống dân cư 2024 (thu nhập, chi tiêu theo ngũ phân vị).
-\end{itemize}
+Dữ liệu chính là \textbf{Home Credit Default Risk} (307.511 hồ sơ, tỷ lệ vỡ nợ 8,07\%), có ngành, nghề, thu nhập, khoản vay, thâm niên và điểm tín dụng ngoài. Lớp tri thức dùng số liệu Việt Nam: World Bank (lạm phát, thất nghiệp, GDP 2000--2024), WHO (chi y tế thảm họa theo tuổi, SDG 3.8.2), GSO (Khảo sát mức sống dân cư 2024, thu nhập và chi tiêu theo ngũ phân vị). Ngành được gộp thành 10 nhóm theo ISIC Rev.4, nghề thành 5 nhóm theo ISCO-08; ngưỡng DSTI/LTI lấy từ văn bản gốc của FCA (Anh), HCSF (Pháp) và Eesti Pank (Estonia). Không dùng giới tính và tình trạng hôn nhân.
 
-\subsection{Khác biệt so với đề tài trước (FICO rule-based)}
-
-Đề tài trước xây hệ thống chấm điểm giả lập theo luật FICO cơ bản (5 nhóm yếu tố với trọng số cố định). Nhóm
-không còn mã nguồn cũ nên đã \textbf{tái hiện tối giản} hệ luật này (\texttt{configs/fico.yaml}, \texttt{src/baselines/fico.py})
-làm mốc so sánh trực tiếp.
-
-{\def\LTcaptype{none} % do not increment counter
-\begin{table*}[!htbp]
-\centering\small
-\begin{tabular}{@{}p{0.220\textwidth}p{0.300\textwidth}p{0.440\textwidth}@{}}
-\toprule
-Khía cạnh & FICO rule-based (đề tài cũ) & Mạng Bayes (đề tài này) \\
-\midrule
-Biểu diễn tri thức & Luật + trọng số cố định 35/30/15/10/10 & Đồ thị nhân quả 20 nút, 35 cạnh có lý do; CPT học từ dữ liệu + tri thức vĩ mô \\
-Đầu ra & Điểm tất định & Xác suất vỡ nợ (có độ bất định) → điểm 300--850 \\
-Ngành nghề & Không dùng & Ngành → Nghề → Thu nhập, Ổn định việc làm, Rủi ro mất việc \\
-Biến cố & Không mô hình hóa & Nút tri thức: mất việc, sức khỏe, lạm phát, chu kỳ kinh tế, chi phí sinh hoạt → hụt dòng tiền \\
-Thiếu thông tin & Gán điểm trung tính & Lấy biên chính xác theo xác suất (không cần điền giá trị) \\
-Suy luận ngược & Không & Hậu nghiệm ngược, MAP, phản thực do() có chi phí \\
-Học từ dữ liệu & Không (chỉ hiệu chỉnh Platt để so sánh) & Có (CPT m-estimate; ràng buộc đơn điệu chuyên gia) \\
-Giải thích & Điểm thành phần & Đóng góp từng yếu tố (suy luận chính xác) + đồ thị nhân quả + LLM \\
-Kiểm chứng & Không có & 9 thí nghiệm so với 8 mô hình ML và 4 biến thể Bayes \\
-\bottomrule
-\end{tabular}
-\end{table*}
-}
-
-Kết quả so sánh định lượng với FICO nằm ở Chương 4 (BN-Expert-Mono hơn FICO 0.022 AUC).
-
-\subsection{Đóng góp}
-
-\begin{enumerate}
-\def\labelenumi{\arabic{enumi}.}
-\tightlist
-\item
-  BN-Expert hai lớp: lớp dữ liệu (CPT học) + lớp tri thức (CPT sinh tự động từ nguồn có trích dẫn), nối bằng
-  \textbf{calibrated noisy-OR} để lớp tri thức phục vụ what-if mà gần như không làm sai phần đã học từ dữ liệu (xem độ nhạy λ, mục 4.10).
-\item
-  Biến thể \textbf{BN-Expert-Mono} chiếu CPT lên ràng buộc đơn điệu chuyên gia (isotonic/POCS) -- không bao giờ cho
-  lời khuyên ngược tri thức ở các biến được ràng buộc.
-\item
-  Bộ suy luận chính xác theo lô (khớp pgmpy tới 1e-8), đủ nhanh cho hàng triệu truy vấn trong thực nghiệm.
-\item
-  Suy luận ngược bằng phản thực do() có chi phí trên 7 đòn bẩy người dùng điều khiển được.
-\item
-  Báo cáo thực nghiệm trung thực trên 9 tiêu chí (phân biệt, hiệu chỉnh, kiểm định, thiếu thông tin, dữ liệu ít,
-  dịch chuyển theo ngành, nhất quán tri thức, ổn định giải thích, chi phí).
-\end{enumerate}
-
-\section{Thu thập và biểu diễn tri thức}
-
-\subsection{Nguồn tri thức}
-
-Mạng Bayes của nhóm dùng hai loại tri thức. Loại thứ nhất học được từ dữ liệu Home Credit. Loại thứ hai là tri thức vĩ mô và các biến cố (lạm phát, suy thoái, mất việc, ốm đau) mà bộ dữ liệu không có, nên phải lấy từ bên ngoài và đặt vào lớp chuyên gia. Mọi nguồn của lớp này đều công khai, và mỗi file trong \texttt{knowledge\_base/} ghi kèm URL và năm truy xuất.
-
-{\def\LTcaptype{none} % do not increment counter
-\begin{table*}[!htbp]
-\centering\small
-\begin{tabular}{@{}p{0.223\textwidth}p{0.262\textwidth}p{0.288\textwidth}p{0.188\textwidth}@{}}
-\toprule
-Tri thức & Nguồn & File & Dùng cho \\
-\midrule
-Ngành → 10 nhóm & ISIC Rev.4 (UN), cách gộp của GSO & \texttt{knowledge\_base/sector\_mapping.csv} & nút Ngành \\
-Nghề → 5 nhóm & ISCO-08 (ILO) & \texttt{knowledge\_base/occupation\_mapping.csv} & nút Nhóm nghề \\
-Lạm phát, thất nghiệp, GDP VN 2000--2024 & World Bank WDI API & \texttt{knowledge\_base/macro\_vn\_worldbank.csv} & CPT Lạm phát, Chu kỳ KT, Mất việc \\
-Chi y tế thảm họa theo tuổi & WHO GHO (SDG 3.8.2) & \texttt{knowledge\_base/health\_catastrophic\_vn\_who.csv} & CPT Biến cố sức khỏe \\
-Thu nhập và chi tiêu theo ngũ phân vị 2024 & GSO, KSMS 2024 (Biểu 4, 11) & \texttt{knowledge\_base/vn\_income\_spending\_quintiles\_2024.csv} & đệm tài chính; quy đổi VND trong demo \\
-Ngưỡng DSTI/LTI & FCA (UK), HCSF (Pháp), Eesti Pank (Estonia) & \texttt{knowledge\_base/debt\_threshold\_sources.csv} & ngưỡng rời rạc hóa \\
-Thu nhập từ việc làm theo ngành, 2024 (COULD) & GSO, Báo cáo điều tra lao động việc làm 2024, Biểu 3.4 & chưa đưa vào \texttt{knowledge\_base/} & chưa dùng trong mô hình \\
-Trọng số FICO & myFICO & \texttt{configs/fico.yaml} & baseline FICO \\
-\bottomrule
-\end{tabular}
-\end{table*}
-}
-
-Ban đầu một số ngưỡng nợ mới chỉ được đọc qua kết quả tìm kiếm hoặc nguồn thứ cấp, nên chúng tôi mở lại văn bản gốc để đối chiếu. Kết quả nằm trong \texttt{docs/handoff/nam\_source\_verification.csv}.
-
-\begin{itemize}
-\tightlist
-\item
-  UK: mức LTI 4,5 lần, tối đa 15\% số khoản vay mới, khớp với FCA FG17/2 (sửa đổi tháng 02/2017), trang 1, đoạn 1.2, và định nghĩa LTI ở trang 5. FCA đưa ra mức 4,5 lần từ FG14/8, có hiệu lực ngày 01/10/2014. Giới hạn 15\% tính theo số hợp đồng vay chứ không theo giá trị vay.
-\item
-  Pháp: DSTI 35\% khớp với Quyết định D-HCSF-2021-7 ngày 29/09/2021, hiệu lực từ 01/01/2022, Điều 1(i). Thu nhập tính là thu nhập ròng trước thuế (Điều 4), và quyết định cho phép 20\% số khoản vay mới mỗi quý vượt ngưỡng. ECB (2023) chỉ nhắc lại con số này, vì vậy báo cáo dẫn thẳng quyết định của HCSF.
-\item
-  Estonia: DSTI 50\%, ngoại lệ 15\% mỗi quý, khớp với Decree No.~17 của Eesti Pank, §4(2) và §6, bản hiện hành có hiệu lực từ 16/06/2025. Đây là văn bản gốc nên không cần dùng nguồn thứ cấp của Bank of Finland nữa.
-\item
-  Việt Nam: Nghị quyết số 244/2025/QH15 (13/11/2025), Điều 2 khoản 4, đặt CPI bình quân năm 2026 ở mức khoảng 4,5\%. Repo đang dùng ngưỡng 4\% trong \texttt{configs/bn\_expert\_cpt.yaml}, chi tiết ở mục 2.4.
-\end{itemize}
-
-\subsection{Biểu diễn tri thức trong mô hình}
-
-Tri thức đi vào mô hình theo bốn cách, và mỗi cách có nguồn riêng.
-
-Trước hết là cấu trúc. Các cạnh của DAG nói lên quan hệ nhân quả, chẳng hạn Ngành → Nhóm nghề hay Biến cố → Khả năng vỡ nợ. Trong \texttt{configs/bn\_expert.yaml}, mỗi cạnh đều có lý do và bằng chứng đi kèm, hoặc được ghi thẳng là giả định. DAG có 14 nút dữ liệu và 6 nút chuyên gia (hình dưới).
+\subsection{Cấu trúc BN-Expert}
 
 \begin{figure}[!htbp]
 \centering
@@ -183,600 +75,67 @@ Trước hết là cấu trúc. Các cạnh của DAG nói lên quan hệ nhân 
 \caption{DAG BN-Expert: 14 nút dữ liệu (xanh) và 6 nút tri thức (cam)}
 \end{figure}
 
-Thứ hai là các con số. Bảng xác suất có điều kiện (CPT) của nút chuyên gia được sinh tự động từ dữ liệu nguồn. Chẳng hạn, xác suất lạm phát thấp, vừa, cao tính từ tần suất các năm 2000--2024 với ngưỡng 4\% và 8\%. Tỷ lệ thất nghiệp nền, xác suất biến cố sức khỏe theo tuổi và hệ số đệm tài chính theo ngũ phân vị cũng lấy từ nguồn ở mục 2.1. Hệ số ngành của biến cố mất việc là một proxy tính từ chính Home Credit (tỷ lệ người có thâm niên dưới một năm theo ngành), chứ không phải số liệu của Việt Nam. Bảng dưới liệt kê toàn bộ tham số, phần đầu có nguồn, phần cuối là giả định.
+DAG có 20 nút và 35 cạnh, mỗi cạnh ghi lý do và bằng chứng. \textbf{Lớp dữ liệu} (14 nút) gồm 13 biến đầu vào đã rời rạc hóa và nút Vỡ nợ; nút Vỡ nợ có 5 cha dữ liệu (lịch sử tín dụng, thâm niên, nhóm nghề, DSTI, vùng). \textbf{Lớp tri thức} (6 nút: Lạm phát, Chu kỳ kinh tế, Mất việc, Biến cố sức khỏe, Chi phí sinh hoạt, Hụt dòng tiền) không có trong dữ liệu; CPT được sinh tự động: P(mất việc) = thất nghiệp nền × hệ số chu kỳ × hệ số ngành × hệ số thâm niên, Hụt dòng tiền là noisy-OR có leak nhân với hệ số đệm theo thu nhập (GSO) và tài sản. Các hệ số không có nguồn được ghi rõ là \emph{giả định}. Thu nhập và điểm tín dụng ngoài chia theo ngũ phân vị học lại trên train của từng fold; các biến khác dùng ngưỡng nghiệp vụ.
 
-\subsubsection{\texorpdfstring{Tham số lớp tri thức của BN-Expert (sinh tự động bởi \texttt{python\ -m\ src.cli\ train})}{Tham số lớp tri thức của BN-Expert (sinh tự động bởi python -m src.cli train)}}
+Kiểm tra bằng dữ liệu (Cramér's V) ủng hộ các cạnh Ngành → Nghề, Ngành → Thâm niên và Lịch sử tín dụng → Vỡ nợ, nhưng DSTI → Vỡ nợ rất yếu và không đơn điệu, có thể do thiên lệch chọn mẫu (chỉ quan sát khoản vay đã được duyệt). Nhóm giữ nguyên và báo cáo các mâu thuẫn này.
 
-{\def\LTcaptype{none} % do not increment counter
-\begin{table*}[!htbp]
-\centering\small
-\begin{tabular}{@{}p{0.317\textwidth}p{0.322\textwidth}p{0.322\textwidth}@{}}
-\toprule
-Tham số & Giá trị & Nguồn \\
-\midrule
-P(inflation) {[}low, moderate, high{]} & {[}0.547, 0.208, 0.245{]} & World Bank FP.CPI.TOTL.ZG, VN 2000--2024, ngưỡng 4\%/8\% \\
-P(econ\_cycle) {[}normal, downturn{]} & {[}0.865, 0.135{]} & World Bank NY.GDP.MKTP.KD.ZG, VN 2000--2024, ngưỡng 5\% (giả định) \\
-unemployment base (normal years) & 0.0175 & World Bank SL.UEM.TOTL.ZS, TB các năm `normal' \\
-unemployment multiplier downturn/normal & 1.165 & World Bank, TB downturn / normal \\
-sector churn multiplier (proxy) & \{``business\_unspecified'': 1.156, ``education\_health'': 0.597, ``finance\_professional'': 1.444, ``industry\_construction'': 1.135, ``other\_services\_agri'': 0.943, ``public\_admin\_security'': 0.628, ``self\_employed'': 0.831, ``trade\_hospitality'': 1.525, ``transport\_postal'': 0.884\} & Proxy từ Home Credit: tỷ lệ thâm niên \textless{} 1 năm theo ngành \\
-health shock P(\textless60), P(\textgreater=60) -- WHO 2018 & {[}0.0883, 0.13369999999999999{]} & WHO GHO SDG 3.8.2 (chi y tế \textgreater{} 10\%), VN 2018, theo tuổi \\
-income buffer by quintile -- GSO 2024 & \{``Q1'': 1.0, ``Q2'': 0.769, ``Q3'': 0.642, ``Q4'': 0.569, ``Q5'': 0.418\} & GSO KSMS 2024 Biểu 4 \& 11: (chi tiêu/thu nhập) nhóm Qk / Q1 \\
-\bottomrule
-\end{tabular}
-\end{table*}
-}
+\subsection{Học tham số và nối hai lớp}
 
-Tham số GIẢ ĐỊNH (configs/bn\_expert\_cpt.yaml):
+CPT lớp dữ liệu dùng \textbf{m-estimate} với prior là phân phối biên, θ\_ijk = (N\_ijk + m·P(k)) / (N\_ij + m), m = 10, để ô chưa gặp lùi về tỷ lệ nền thay vì 0,5 như BDeu. Lớp tri thức nối vào nút đích bằng \textbf{calibrated noisy-OR}: P(D=1 \textbar{} pa, shock) = 1 − (1 − p0)(1 − λ), với p0 = (P\_data − λπ)/(1 − λπ) và π là xác suất hụt dòng tiền tiên nghiệm. Khi không có bằng chứng biến cố, mô hình gần như giữ nguyên P\_data. λ = 0,3 là giả định và được phân tích độ nhạy (mục 4.7).
 
-\begin{itemize}
-\tightlist
-\item
-  tenure multiplier: \{`\textless1': 2.0, `1-3': 1.3, `3-7': 1.0, `\textgreater=7': 0.6, `not\_working': 0.0\}
-\item
-  horizon multiplier: 2.0
-\item
-  living\_cost: base {[}0.35, 0.5, 0.15{]}, shift 0.45
-\item
-  cashflow\_shock: leak 0.01, inhibitors \{`job\_loss': \{`yes': 0.6\}, `health\_shock': \{`yes': 0.35\}, `living\_cost': \{`high': 0.15, `normal': 0.03\}\}, asset buffer \{`none': 1.0, `car': 0.9, `realty': 0.8, `both': 0.7\}
-\item
-  default\_link λ = 0.3
-\end{itemize}
+\textbf{BN-Expert-Mono} (mô hình chính) chiếu P\_data(D=1 \textbar{} pa) lên tập đơn điệu theo hai ràng buộc chuyên gia: DSTI tăng thì rủi ro không giảm, lịch sử tín dụng tốt hơn thì rủi ro không tăng. Mỗi bước là isotonic regression có trọng số N\_ij, lặp luân phiên (POCS), rồi đóng cummax/cummin để thỏa chính xác mọi ràng buộc. Nhờ vậy mô hình không bao giờ khuyên ``tăng nợ để giảm rủi ro''.
 
-Thứ ba là ràng buộc. Mô hình BN-Expert-Mono bắt hai quan hệ phải đơn điệu: DSTI tăng thì rủi ro vỡ nợ không được giảm, và điểm lịch sử tín dụng tăng thì rủi ro không được tăng. Hai ràng buộc này đến từ kinh nghiệm tín dụng, không phải từ dữ liệu.
+\subsection{Suy luận}
 
-Cuối cùng là ngưỡng. Các biến liên tục được rời rạc hóa theo \texttt{configs/discretize.yaml}. Thu nhập và điểm lịch sử tín dụng chia theo ngũ phân vị, ước lượng chỉ trên tập train. DSTI và LTI dùng ngưỡng nghiệp vụ ở mục 2.1.
+\textbf{Xuôi.} Truy vấn được gom theo mẫu biến quan sát; bỏ nút cằn, lấy lát CPT theo từng dòng và khử biến ẩn bằng \texttt{numpy.einsum}. Đây là suy luận chính xác, khớp \texttt{pgmpy} tới 1e-8. Điểm = A + B·ln((1−p)/p), neo p = 50\% → 400 và p = 0,5\% → 800.
 
-Về ranh giới giữa nguồn và giả định: có nguồn gồm CPT lạm phát, thất nghiệp nền, CPT biến cố sức khỏe, hệ số đệm tài chính theo ngũ phân vị và ngưỡng DSTI/LTI. Phần giả định gồm ngưỡng suy thoái 5\% GDP, hệ số thâm niên, hệ số thời hạn, các tham số của chi phí sinh hoạt và hụt dòng tiền (kể cả hệ số theo tài sản), và λ = 0,3 ở nối noisy-OR giữa nút Hụt dòng tiền với Vỡ nợ.
+\textbf{Ngược.} (i) Hậu nghiệm ngược P(đòn bẩy \textbar{} hồ sơ, đạt mục tiêu) so với tiên nghiệm (lift); (ii) MAP; (iii) \textbf{phản thực do() có chi phí} trên 7 đòn bẩy điều khiển được (thu nhập, DSTI, LTI, chi phí sinh hoạt, tra cứu tín dụng, và hai đòn bẩy dài hạn: lịch sử tín dụng, thâm niên). Thuật toán duyệt lưới tổ hợp và trả về các kế hoạch không bị trội về chi phí và rủi ro. Phát hiện chính: chỉ tăng thu nhập hay giảm chi tiêu thường không đủ, lịch sử trả nợ chi phối kết quả.
 
-\subsection{Kiểm tra tri thức bằng dữ liệu}
+\section{Thiết lập thực nghiệm}
 
-Để biết dữ liệu có ủng hộ tri thức hay không, chúng tôi tính Cramér's V cho từng cạnh giữa các nút dữ liệu (\texttt{reports/eda/bn\_expert\_edge\_support.md}). V càng lớn thì liên hệ càng mạnh.
+15 mô hình dùng \textbf{cùng 13 nhóm biến}: FICO (luật cũ); 6 mô hình Bayes (BN-Expert, BN-Expert-Mono, Naive Bayes, TAN, BN-Learned học cấu trúc bằng Hill-Climb + BIC, BN-Hybrid); 8 mô hình ML (LR, RF, MLP, XGBoost, LightGBM trên đặc trưng liên tục; LR-disc, XGBoost-disc trên đúng trạng thái BN để tách phần mất do rời rạc hóa; XGBoost-Mono có cùng ràng buộc đơn điệu). Đánh giá bằng stratified 5-fold × 3 seed; mọi bước học (ngưỡng rời rạc, m-estimate, Optuna 25 trial cho XGBoost) chỉ dùng train của fold. Kiểm định bằng DeLong (hiệu chỉnh Holm) và t-test Nadeau--Bengio cho fold chồng lấn.
 
-Dữ liệu ủng hộ rõ các cạnh Ngành → Nhóm nghề, Ngành → Ổn định việc làm, Tuổi → Ổn định việc làm và Điểm lịch sử tín dụng → Vỡ nợ. Trong các biến dữ liệu, điểm lịch sử tín dụng liên hệ mạnh nhất với vỡ nợ, trong khi liên hệ giữa Thâm niên và Điểm lịch sử tín dụng yếu hơn nhiều.
-
-Một số tri thức lại không khớp. Liên hệ giữa gánh nặng trả nợ (DSTI) và vỡ nợ rất yếu và không đơn điệu. Có thể là do thiên lệch chọn mẫu: Home Credit chỉ chứa các khoản vay đã được cấp, nên người có DSTI cao có thể đã bị từ chối trước khi vào dữ liệu. Chúng tôi chưa kiểm chứng giả thuyết này. Liên hệ giữa Ngành và Thu nhập cũng yếu (V ≈ 0,12), trong khi tri thức cho rằng ngành quyết định thu nhập. Cả hai trường hợp được nêu nguyên trạng trong báo cáo kết quả, mô hình không được chỉnh để khớp hơn.
-
-Các cạnh của lớp chuyên gia không kiểm tra được bằng dữ liệu, vì Home Credit không có biến lạm phát, suy thoái hay biến cố sức khỏe. Chúng chỉ được đánh giá qua nguồn và qua phân tích độ nhạy.
-
-\subsection{Hạn chế của tri thức}
-
-\begin{itemize}
-\tightlist
-\item
-  Quốc gia và tiền tệ không rõ. Home Credit không công bố hai thông tin này, nên thu nhập được chia theo ngũ phân vị thay vì ngưỡng VND. Tri thức vĩ mô lấy của Việt Nam vì demo hướng tới người dùng Việt Nam. Do đó các nút vĩ mô chỉ dùng cho phân tích what-if và không tham gia so sánh định lượng với học máy.
-\item
-  Ngành bị ẩn danh. Dữ liệu chỉ ghi ``Industry: type N'' và ``Business Entity Type N'', nên ánh xạ chỉ đến được mức nhóm ISIC, và ``Business Entity'' được xếp vào nhóm không rõ ngành.
-\item
-  Đơn vị thu nhập lệch nhau. KSMS 2024 cho thu nhập bình quân đầu người trong hộ, còn Home Credit ghi thu nhập của người vay. Demo xấp xỉ bằng thu nhập hộ chia số nhân khẩu. Ranh giới ngũ phân vị của Việt Nam không được công bố, nên demo lấy trung điểm giữa trung bình hai nhóm kề nhau, và đây là một giả định.
-\item
-  Thu nhập theo ngành chưa vào mô hình. Biểu 3.4 của GSO cho thu nhập từ việc làm theo mã ngành A--U, đơn vị nghìn đồng một tháng, và chỉ áp dụng cho lao động làm công ăn lương. Việc gộp 21 mã này vào 10 nhóm của repo chưa làm, vì mục này thuộc phần COULD.
-\item
-  Ngưỡng lạm phát là quy ước, không phải mục tiêu chính sách. Văn bản chính thức của năm 2026 đặt CPI bình quân khoảng 4,5\%, còn mô hình dùng ngưỡng 4\% để chia chuỗi 2000--2024 thành ba mức. Nhóm giữ 4\% và không gọi đó là ``mục tiêu''. Lý do: ngưỡng áp cho cả 25 năm chứ không cho riêng một năm, và trong chuỗi chỉ có năm 2014 (4,09\%) nằm giữa 4\% và 4,5\%. Nếu đổi sang 4,5\% thì chỉ năm này chuyển từ mức vừa sang mức thấp (\texttt{knowledge\_base/macro\_vn\_worldbank.csv}).
-\item
-  Nhiều hệ số là giả định. Danh sách đầy đủ nằm ở cuối mục 2.2. Ảnh hưởng của λ được phân tích độ nhạy trong Chương 4.
-\end{itemize}
-
-\section{Mô hình Mạng Bayes và thuật giải suy luận}
-
-\subsection{Biến và rời rạc hóa}
-
-Mười ba biến đầu vào được tạo từ Home Credit (\texttt{src/data/home\_credit.py}) và rời rạc hóa theo
-\texttt{configs/discretize.yaml}:
-- \textbf{Ngưỡng nghiệp vụ cố định}: tuổi (30/40/50/60), thâm niên (1/3/7 năm; \emph{không đi làm} là một trạng thái riêng),
-DSTI = trả góp/thu nhập (10/20/30/40\%), LTI = dư nợ/thu nhập năm (1,5/3/4,5/7 lần), số con, số lần tra cứu.
-- \textbf{Ngũ phân vị}: thu nhập và điểm tín dụng ngoài (đơn vị không được công bố). Ngưỡng \textbf{được học lại trên tập
-train của từng fold} để không rò rỉ thông tin.
-- \textbf{Nhóm theo chuẩn}: ngành (10 nhóm ISIC Rev.4), nghề (5 nhóm ISCO-08), học vấn (3 mức), vùng (1--3).
-- Không dùng thuộc tính nhạy cảm (giới tính, hôn nhân).
-
-\subsection{Cấu trúc BN-Expert (hai lớp)}
-
-\begin{figure}[!htbp]
-\centering
-\includegraphics[width=\linewidth]{figures/bn_expert_dag.png}
-\caption{DAG BN-Expert (nhóm duyệt 22/11/2026)}
-\end{figure}
-
-\begin{itemize}
-\tightlist
-\item
-  \textbf{Lớp dữ liệu} (14 nút): mỗi cạnh có lý do và bằng chứng (\texttt{configs/bn\_expert.yaml}). Nút \texttt{default} có 5 cha
-  dữ liệu: lịch sử tín dụng, thâm niên, nhóm nghề, DSTI, vùng.
-\item
-  \textbf{Lớp tri thức} (6 nút): Lạm phát, Chu kỳ kinh tế, Mất việc, Biến cố sức khỏe, Chi phí sinh hoạt, Hụt dòng
-  tiền. Các nút này không có trong dữ liệu; CPT được \textbf{sinh tự động} từ \texttt{knowledge\_base/} (\texttt{src/bn/expert\_cpt.py}):
-
-  \begin{itemize}
-  \tightlist
-  \item
-    P(lạm phát) và P(suy giảm) là tần suất năm của Việt Nam 2000--2024.
-  \item
-    P(mất việc) = tỷ lệ thất nghiệp nền × hệ số chu kỳ × hệ số ngành × hệ số thâm niên × kỳ hạn.
-  \item
-    P(biến cố sức khỏe \textbar{} tuổi) lấy theo WHO.
-  \item
-    Hụt dòng tiền là noisy-OR có leak, nhân với hệ số đệm theo thu nhập (GSO) và theo tài sản.
-  \end{itemize}
-
-  Các hệ số không có nguồn được ghi rõ là \textbf{giả định} (Chương 2).
-\end{itemize}
-
-\subsection{Học tham số}
-
-CPT của nút dữ liệu được ước lượng bằng \textbf{m-estimate} với prior là phân phối biên:
-θ\_ijk = (N\_ijk + m·P(k)) / (N\_ij + m), m = 10.
-- m được chọn trên một tập validation tách ra \textbf{từ train}.
-- Lý do bỏ BDeu: BDeu chuẩn gán P(vỡ nợ) = 0,5 cho tổ hợp cha chưa gặp, trong khi tỷ lệ nền chỉ là 8\%. m-estimate
-lùi về tỷ lệ nền.
-
-\subsection{Nối lớp tri thức vào nút đích: calibrated noisy-OR}
-
-Gọi P\_data(D \textbar{} pa) là CPT học từ dữ liệu và π = P(hụt dòng tiền) tiên nghiệm của quần thể. Khi đó:
-
-\begin{itemize}
-\tightlist
-\item
-  P(D=1 \textbar{} pa, shock=no) = p0
-\item
-  P(D=1 \textbar{} pa, shock=yes) = 1 − (1 − p0)(1 − λ)
-\item
-  p0 = (P\_data − λπ) / (1 − λπ)
-\end{itemize}
-
-Cách nối này cho \textbf{đúng} P\_data khi không có bằng chứng về biến cố, trừ các ô có P\_data \textless{} λπ, nơi p0 phải bị cắt
-ở 1e-4. Vì vậy lớp tri thức gần như không làm thay đổi độ chính xác đã học (AUC 0.7168 khi λ = 0 so
-với 0.7146 khi λ = 0,3), và chủ yếu hoạt động trong các phân tích what-if. λ = 0,3 là \textbf{giả định};
-độ nhạy theo λ được phân tích ở mục 4.10.
-
-\subsection{BN-Expert-Mono: ràng buộc đơn điệu chuyên gia}
-
-Theo tri thức chuyên gia, DSTI tăng thì rủi ro không được giảm, và lịch sử tín dụng tốt hơn thì rủi ro không được
-tăng. Dữ liệu lại cho thấy DSTI có liên hệ yếu và không đơn điệu với vỡ nợ (nhiều khả năng do thiên lệch chọn mẫu:
-ngân hàng chỉ duyệt DSTI cao cho người an toàn).
-- \textbf{Cách làm:} chiếu P\_data(D=1 \textbar{} pa) lên giao của các ràng buộc đơn điệu. Mỗi bước là một isotonic regression có
-trọng số theo số mẫu N\_ij, lặp luân phiên (POCS). Sau đó một bước đóng cummax/cummin bảo đảm thỏa \emph{chính xác}
-mọi ràng buộc (có kiểm tra bằng test).
-- \textbf{Vì sao chọn làm mô hình chính:} đây là mô hình chính của demo, vì nó không bao giờ khuyên ``tăng nợ để giảm
-rủi ro''.
-
-\subsection{Suy luận xuôi chính xác theo lô}
-
-\begin{itemize}
-\tightlist
-\item
-  \textbf{Thuật giải:} các truy vấn P(D \textbar{} bằng chứng) được gom theo \emph{mẫu biến quan sát}. Với mỗi mẫu, bộ suy luận
-  bỏ các nút cằn (barren) không liên quan. Lát CPT của biến quan sát được lấy theo từng dòng (gather), còn biến ẩn
-  được cộng bằng \texttt{numpy.einsum} với thứ tự khử tham lam. Thuật giải này là suy luận chính xác (tương đương
-  variable elimination), không phải xấp xỉ.
-\item
-  \textbf{Kiểm chứng:} kết quả khớp \texttt{pgmpy.VariableElimination} tới 1e-8 (\texttt{tests/test\_bn.py}). Tốc độ đạt khoảng
-  61.000 hồ sơ trong 0,2 giây, đủ cho các thí nghiệm thiếu thông tin và ICE.
-\item
-  \textbf{Bằng chứng bất khả:} khi bằng chứng không thể xảy ra (ví dụ ``mất việc'' với người không đi làm), P(e) = 0 nên
-  kết quả trả về NaN tường minh. Demo chặn trường hợp này.
-\end{itemize}
-
-\subsection{Quy đổi điểm 300--850}
-
-Điểm = A + B·ln((1 − p)/p), cắt về đoạn {[}300, 850{]}. Hai điểm neo là p = 50\% → 400 điểm và p = 0,5\% → 800 điểm,
-tức B = 400/ln 199 ≈ 75,6 (≈ 52 điểm mỗi lần odds tốt gấp đôi). Các mức rủi ro: ≥ 740 Rất tốt; ≥ 670 Tốt;
-≥ 580 Trung bình; ≥ 500 Kém; còn lại Rất kém.
-
-\subsection{Suy luận ngược}
-
-\begin{enumerate}
-\def\labelenumi{\arabic{enumi}.}
-\tightlist
-\item
-  \textbf{Hậu nghiệm ngược.} So sánh P(đòn bẩy \textbar{} hồ sơ) với P(đòn bẩy \textbar{} hồ sơ, mục tiêu đạt), trong đó mục tiêu
-  là không vỡ nợ hoặc sở hữu nhà/xe. Hệ số nâng (lift) cho biết mức nào là \emph{điều kiện cần} thường gặp ở những
-  người đạt mục tiêu.
-\item
-  \textbf{MAP.} argmax của tổ hợp đòn bẩy, tính bằng pgmpy.
-\item
-  \textbf{Phản thực do() có chi phí.}
-
-  \begin{itemize}
-  \tightlist
-  \item
-    Đòn bẩy gồm 7 yếu tố người dùng điều khiển được: thu nhập ↑, DSTI ↓, LTI ↓, chi phí sinh hoạt ↓, tra cứu
-    tín dụng ↓, và 2 đòn bẩy dài hạn là lịch sử tín dụng ↑ và thâm niên ↑.
-  \item
-    Mỗi thay đổi là một can thiệp do(): cắt các cạnh đi vào nút (graph surgery), để không suy diễn ngược sai
-    chiều nhân quả.
-  \item
-    Thuật toán duyệt toàn bộ lưới tổ hợp (vài nghìn tổ hợp, suy luận theo lô) và trả về các kế hoạch không bị
-    trội (chi phí thấp nhất, P(vỡ nợ) thấp nhất) đạt điểm mục tiêu.
-  \item
-    Chi phí mỗi bậc là \textbf{giả định} (\texttt{configs/backward.yaml}).
-  \item
-    Phát hiện trung thực: chỉ thay đổi thu nhập và chi tiêu thường không đủ để tăng nhiều điểm. Lịch sử tín dụng
-    chi phối, nên các đòn bẩy dài hạn được bổ sung.
-  \end{itemize}
-\end{enumerate}
-
-\subsection{Các mô hình so sánh}
-
-{\def\LTcaptype{none} % do not increment counter
-\begin{table*}[!htbp]
-\centering\small
-\begin{tabular}{@{}p{0.121\textwidth}p{0.420\textwidth}p{0.420\textwidth}@{}}
-\toprule
-Họ & Mô hình & Ghi chú \\
-\midrule
-Luật & FICO & Tái hiện đề tài cũ; chỉ hiệu chỉnh Platt (điểm → xác suất) \\
-Bayes & BN-Expert, BN-Expert-Mono & Mô hình đề xuất \\
-Bayes & Naive Bayes, TAN, BN-Learned (Hill-Climb + BIC), BN-Hybrid (Hill-Climb + cạnh bắt buộc + thứ tự tầng) & Cùng nút và cùng ước lượng tham số; chỉ khác cấu trúc \\
-ML hộp đen & LR, XGBoost, LightGBM, RF, MLP trên đặc trưng liên tục; LR-disc, XGBoost-disc trên đúng trạng thái BN; XGBoost-Mono có cùng ràng buộc đơn điệu với BN-Expert-Mono & Cùng 13 nhóm biến (công bằng thông tin); XGBoost tinh chỉnh bằng Optuna (25 trial, chỉ trên train) \\
-\bottomrule
-\end{tabular}
-\end{table*}
-}
-
-\section{Thực nghiệm: Mạng Bayes so với Black-box ML}
-
-\subsection{Thiết lập}
-
-\begin{itemize}
-\tightlist
-\item
-  Dữ liệu: Home Credit 307.511 hồ sơ, cùng 13 nhóm biến cho mọi mô hình. Danh sách 15 mô hình ở mục 3.9.
-\item
-  Đánh giá: stratified 5-fold × 3 seed (15 lần). Mọi bước học, kể cả ngưỡng rời rạc hóa và tinh chỉnh, chỉ dùng
-  train của fold.
-\item
-  Chi tiết thiết kế từng thí nghiệm: \texttt{docs/guide/05\_thuc\_nghiem.md}.
-\item
-  Toàn bộ thực nghiệm chạy khoảng 100 phút trên CPU 16 luồng (\texttt{python\ -m\ src.cli\ eval}).
-\end{itemize}
-
-\subsection{Phân biệt và hiệu chỉnh (thí nghiệm 1, 2)}
-
-\textbf{Bảng 1 -- Phân biệt \& hiệu chỉnh (thí nghiệm 1, 2)}
+\section{Kết quả: Mạng Bayes so với ML hộp đen}
 
 {\def\LTcaptype{none} % do not increment counter
 \begin{table*}[!htbp]
 \centering\small
 \begin{adjustbox}{max width=\textwidth}
-\begin{tabular}{@{}lllllrrlllr@{}}
+\begin{tabular}{@{}lllllll@{}}
 \toprule
-Mô hình & Họ & Đầu vào & ROC-AUC & PR-AUC & Gini & KS & Brier & Log-loss & ECE & Số lần \\
+Mô hình & AUC & ECE & Δ AUC che 50\% & AUC @1\% dữ liệu & Vi phạm tri thức & Ổn định giải thích \\
 \midrule
-XGBoost & ml & cont & 0.7404 ± 0.0039 & 0.2172 ± 0.0051 & 0.481 & 0.357 & 0.06899 ± 0.00022 & 0.2513 ± 0.0010 & 0.0031 ± 0.0008 & 15 \\
-LightGBM & ml & cont & 0.7392 ± 0.0039 & 0.2161 ± 0.0054 & 0.478 & 0.355 & 0.06906 ± 0.00023 & 0.2517 ± 0.0010 & 0.0031 ± 0.0009 & 15 \\
-XGBoost-Mono & ml & cont & 0.7387 ± 0.0042 & 0.2151 ± 0.0049 & 0.477 & 0.354 & 0.06909 ± 0.00023 & 0.2518 ± 0.0011 & 0.0035 ± 0.0011 & 15 \\
-RF & ml & cont & 0.7333 ± 0.0041 & 0.2094 ± 0.0040 & 0.467 & 0.348 & 0.06948 ± 0.00016 & 0.2537 ± 0.0008 & 0.0074 ± 0.0011 & 15 \\
-MLP & ml & cont & 0.7333 ± 0.0039 & 0.2098 ± 0.0046 & 0.467 & 0.346 & 0.06938 ± 0.00021 & 0.2534 ± 0.0010 & 0.0050 ± 0.0022 & 15 \\
-LR & ml & cont & 0.7314 ± 0.0043 & 0.2050 ± 0.0039 & 0.463 & 0.345 & 0.06954 ± 0.00021 & 0.2539 ± 0.0010 & 0.0038 ± 0.0009 & 15 \\
-XGBoost-disc & ml & disc & 0.7308 ± 0.0041 & 0.1925 ± 0.0043 & 0.462 & 0.346 & 0.06990 ± 0.00020 & 0.2547 ± 0.0010 & 0.0035 ± 0.0009 & 15 \\
-LR-disc & ml & disc & 0.7272 ± 0.0042 & 0.1882 ± 0.0037 & 0.454 & 0.342 & 0.07005 ± 0.00019 & 0.2556 ± 0.0010 & 0.0033 ± 0.0006 & 15 \\
-TAN & bn & disc & 0.7265 ± 0.0038 & 0.1896 ± 0.0039 & 0.453 & 0.338 & 0.07040 ± 0.00024 & 0.2568 ± 0.0011 & 0.0111 ± 0.0013 & 15 \\
-BN-Expert-Mono & bn & disc & 0.7146 ± 0.0043 & 0.1767 ± 0.0039 & 0.429 & 0.326 & 0.07054 ± 0.00020 & 0.2586 ± 0.0010 & 0.0047 ± 0.0008 & 15 \\
-BN-Hybrid & bn & disc & 0.7119 ± 0.0047 & 0.1747 ± 0.0039 & 0.424 & 0.322 & 0.07065 ± 0.00020 & 0.2591 ± 0.0011 & 0.0043 ± 0.0008 & 15 \\
-BN-Expert & bn & disc & 0.7107 ± 0.0046 & 0.1743 ± 0.0038 & 0.421 & 0.32 & 0.07069 ± 0.00020 & 0.2595 ± 0.0011 & 0.0050 ± 0.0010 & 15 \\
-Naive Bayes & bn & disc & 0.7085 ± 0.0042 & 0.1749 ± 0.0037 & 0.417 & 0.312 & 0.07494 ± 0.00046 & 0.2727 ± 0.0019 & 0.0370 ± 0.0016 & 15 \\
-BN-Learned & bn & disc & 0.7078 ± 0.0070 & 0.1589 ± 0.0049 & 0.416 & 0.325 & 0.07078 ± 0.00020 & 0.2592 ± 0.0012 & 0.0033 ± 0.0006 & 15 \\
-FICO & rule & disc & 0.6923 ± 0.0041 & 0.1508 ± 0.0032 & 0.385 & 0.299 & 0.07171 ± 0.00015 & 0.2637 ± 0.0008 & 0.0069 ± 0.0008 & 15 \\
+XGBoost & 0.740 & 0.0031 & -0.119 & 0.703 & 53.9\% & 0.888 \\
+LightGBM & 0.739 & 0.0031 & -0.111 & 0.711 & 55.6\% & 0.864 \\
+LR & 0.731 & 0.0038 & -0.088 & 0.715 & 32.2\% & 0.978 \\
+TAN & 0.726 & 0.0111 & -0.050 & 0.657 & 62.2\% & 0.960 \\
+Naive Bayes & 0.708 & 0.0370 & -0.039 & 0.701 & 51.1\% & 0.987 \\
+\textbf{BN-Expert-Mono} & 0.715 & 0.0047 & -0.049 & 0.661 & 11.3\% & 0.943 \\
+BN-Expert & 0.711 & 0.0050 & -0.045 & 0.614 & 33.1\% & 0.941 \\
+FICO & 0.692 & 0.0069 & -0.064 & 0.692 & 0.0\% & 0.903 \\
 \bottomrule
 \end{tabular}
 \end{adjustbox}
 \end{table*}
 }
 
-\emph{Stratified 5-fold × 3 seed (mean ± std trên các fold), Home Credit 307.511 hồ sơ, tỷ lệ vỡ nợ 8,07\%. ECE: 15 bin cùng số mẫu.}
+\emph{Bảng 1: Tóm tắt các thí nghiệm chính (Home Credit, 5-fold × 3 seed). Δ AUC che 50\%: thay đổi khi che ngẫu nhiên 50\% nhóm biến lúc suy luận. Vi phạm tri thức: \% hồ sơ có đường ICE đi ngược hướng tri thức (TB 6 biến). Ổn định giải thích: Spearman cục bộ giữa các fold. Bảng đầy đủ cho 15 mô hình ở báo cáo chi tiết trong repo.}
 
-\begin{figure}[!htbp]
-\centering
-\includegraphics[width=\linewidth]{figures/exp_roc.png}
-\caption{ROC của 4 mô hình đại diện (dự báo OOF, seed 42)}
-\end{figure}
+\subsection{Phân biệt, hiệu chỉnh, kiểm định}
 
-\begin{figure}[!htbp]
-\centering
-\includegraphics[width=\linewidth]{figures/exp_reliability.png}
-\caption{Biểu đồ hiệu chỉnh}
-\end{figure}
+ML hộp đen phân biệt tốt nhất: XGBoost đạt AUC 0.740, cao hơn BN-Expert-Mono 0.026 và thắng ở mọi cặp fold (DeLong p = 6.9e-202). XGBoost-disc trên cùng đầu vào rời rạc vẫn đạt 0.731, nên phần lớn khoảng cách đến từ \textbf{cấu trúc thưa} của BN (Vỡ nợ chỉ có 5 cha dữ liệu, CPT bảng không học tương tác ngoài DAG), rời rạc hóa là phần nhỏ hơn. BN-Expert-Mono hơn FICO 0.022 AUC và hơn BN-Expert học thuần, nên ràng buộc tri thức không làm giảm độ chính xác. Hiệu chỉnh tốt (ECE 0.0047), trong khi TAN và Naive Bayes kém. Với n lớn, mọi khác biệt đều có ý nghĩa thống kê, nên nhóm đọc kèm độ lớn hiệu ứng.
 
-\textbf{Kết quả.}
-- \textbf{ML hộp đen phân biệt tốt nhất.} XGBoost đạt AUC 0.740. BN-Expert-Mono đạt
-0.715, thấp hơn 0.026. Nhóm không chỉnh thí nghiệm để thu hẹp khoảng
-cách này.
-- \textbf{BN-Expert-Mono hơn FICO rule-based 0.022 AUC.} FICO đạt 0.692. Học xác suất từ
-dữ liệu có lợi rõ so với luật cố định.
-- \textbf{Ràng buộc tri thức không làm giảm độ chính xác.} BN-Expert-Mono (0.715) tốt hơn BN-Expert
-học thuần (0.711).
-- \textbf{Trong họ Bayes:}
-- TAN phân biệt tốt nhất (0.726) nhưng hiệu chỉnh kém hơn: ECE 0.0111 so với
-0.0047 của BN-Expert-Mono.
-- Naive Bayes hiệu chỉnh kém nhất: ECE 0.0370.
-- BN-Learned (máy tự học cấu trúc) đạt 0.708. Như đã ghi ở G3, nó còn đảo chiều nhiều cạnh nhân
-quả.
-- \textbf{Mất mát do rời rạc hóa và do cấu trúc.}
-- XGBoost trên đúng trạng thái BN (XGBoost-disc) đạt 0.731, LR-disc đạt 0.727.
-- Như vậy một phần khoảng cách đến từ rời rạc hóa. Phần còn lại đến từ cấu trúc thưa của BN-Expert: nút Vỡ nợ chỉ
-có 5 cha dữ liệu, các biến khác chỉ ảnh hưởng gián tiếp.
-- \textbf{Hiệu chỉnh.} Mọi mô hình trừ Naive Bayes và TAN có ECE dưới 1\%. BN-Expert-Mono có Log-loss
-0.2586, so với 0.2513 của XGBoost.
-
-XGBoost và LightGBM vượt trội vì dữ liệu chủ yếu là dạng bảng, có nhiều quan hệ phi tuyến và tương tác mà cây quyết
-định mô hình hóa trực tiếp. Tuy nhiên, khoảng cách AUC vừa phải không có nghĩa mô hình boosting/ML hộp đen luôn thay thế được BN: khi xếp hạng
-rủi ro, chênh lệch nhỏ vẫn có ý nghĩa ở quy mô lớn; khi dự đoán xác suất, cần xét thêm hiệu chỉnh và độ tin cậy. BN có
-AUC thấp hơn chủ yếu do cấu trúc thưa: nút Vỡ nợ chỉ có 6 cha (lịch sử tín dụng, thâm niên, nhóm nghề, DSTI, vùng, hụt
-dòng tiền), các biến khác chỉ tác động gián tiếp và CPT dạng bảng không học được tương tác nằm ngoài DAG. Rời rạc hóa
-chỉ là phần nhỏ, vì XGBoost-disc dùng cùng đầu vào rời rạc vẫn cao hơn BN-Expert-Mono (Bảng 1). Bù lại, BN cung cấp cấu trúc nhân quả để giải thích và phân tích what-if.
-
-TAN đạt AUC cao hơn BN-Expert vì học quan hệ phụ thuộc giữa các biến quan sát thay vì bị ràng buộc bởi cấu trúc chuyên
-gia. Tuy vậy, các quan hệ này chủ yếu là tương quan nên TAN không trả lời được câu hỏi can thiệp như ``điều gì xảy ra
-nếu người dùng đổi chi tiêu''. Do đó, TAN phù hợp cho phân loại, còn BN-Expert phù hợp cho tư vấn và suy luận ngược.
-
-\subsection{Ý nghĩa thống kê (thí nghiệm 3)}
-
-\textbf{Bảng 2 -- Kiểm định ý nghĩa thống kê (thí nghiệm 3)}
-
-{\def\LTcaptype{none} % do not increment counter
-\begin{table*}[!htbp]
-\centering\small
-\begin{adjustbox}{max width=\textwidth}
-\begin{tabular}{@{}llrrrlll@{}}
-\toprule
-Tham chiếu & So với & Δ AUC (ref − mô hình) & DeLong p (Holm, max 3 seed) & t-test hiệu chỉnh p (AUC) & Thắng AUC / số cặp fold & Δ Log-loss {[}CI 95\%{]} & Δ ECE {[}CI 95\%{]} \\
-\midrule
-BN-Expert-Mono & FICO & 0.0222 & 2e-121 & 3.5e-11 & 15/15 & -0.00521 {[}-0.00565, -0.00480{]} & -0.0033 {[}-0.0046, -0.0018{]} \\
-BN-Expert-Mono & BN-Expert & 0.0034 & 7.7e-27 & 1.4e-06 & 15/15 & -0.00081 {[}-0.00095, -0.00067{]} & -0.0005 {[}-0.0011, +0.0002{]} \\
-BN-Expert-Mono & Naive Bayes & 0.006 & 1.2e-09 & 0.00061 & 15/15 & -0.01415 {[}-0.01490, -0.01338{]} & -0.0338 {[}-0.0347, -0.0324{]} \\
-BN-Expert-Mono & TAN & -0.0119 & 7.6e-47 & 7e-09 & 0/15 & +0.00168 {[}+0.00124, +0.00211{]} & -0.0075 {[}-0.0085, -0.0064{]} \\
-BN-Expert-Mono & BN-Learned & 0.0069 & 4e-08 & 0.024 & 14/15 & -0.00086 {[}-0.00122, -0.00053{]} & +0.0017 {[}+0.0003, +0.0025{]} \\
-BN-Expert-Mono & BN-Hybrid & 0.0022 & 3.6e-07 & 0.00052 & 15/15 & -0.00042 {[}-0.00062, -0.00025{]} & +0.0005 {[}-0.0003, +0.0011{]} \\
-BN-Expert-Mono & LR & -0.0169 & 6.2e-109 & 1.7e-10 & 0/15 & +0.00464 {[}+0.00425, +0.00502{]} & +0.0006 {[}-0.0006, +0.0018{]} \\
-BN-Expert-Mono & LR-disc & -0.0127 & 1.4e-80 & 1.4e-09 & 0/15 & +0.00299 {[}+0.00270, +0.00326{]} & +0.0019 {[}+0.0004, +0.0025{]} \\
-BN-Expert-Mono & XGBoost & -0.0258 & 6.9e-202 & 3.3e-12 & 0/15 & +0.00716 {[}+0.00676, +0.00759{]} & +0.0020 {[}+0.0005, +0.0027{]} \\
-BN-Expert-Mono & XGBoost-disc & -0.016 & 2.3e-109 & 8.1e-12 & 0/15 & +0.00380 {[}+0.00348, +0.00412{]} & +0.0011 {[}-0.0001, +0.0022{]} \\
-BN-Expert-Mono & XGBoost-Mono & -0.0241 & 6.8e-198 & 3e-12 & 0/15 & +0.00670 {[}+0.00632, +0.00711{]} & +0.0014 {[}+0.0001, +0.0023{]} \\
-BN-Expert-Mono & LightGBM & -0.0246 & 2.4e-170 & 3.8e-12 & 0/15 & +0.00685 {[}+0.00645, +0.00728{]} & +0.0020 {[}+0.0006, +0.0027{]} \\
-BN-Expert-Mono & RF & -0.0187 & 4.9e-140 & 2.2e-11 & 0/15 & +0.00479 {[}+0.00446, +0.00512{]} & -0.0033 {[}-0.0045, -0.0019{]} \\
-BN-Expert-Mono & MLP & -0.0178 & 3.2e-99 & 3.4e-09 & 0/15 & +0.00511 {[}+0.00469, +0.00555{]} & +0.0018 {[}+0.0005, +0.0026{]} \\
-XGBoost & FICO & 0.048 & 0 & 2.1e-17 & 15/15 & -0.01237 {[}-0.01297, -0.01184{]} & -0.0053 {[}-0.0059, -0.0036{]} \\
-XGBoost & BN-Expert & 0.0292 & 1.7e-232 & 1.7e-11 & 15/15 & -0.00797 {[}-0.00841, -0.00754{]} & -0.0025 {[}-0.0030, -0.0011{]} \\
-XGBoost & BN-Expert-Mono & 0.0258 & 4.4e-202 & 3.3e-12 & 15/15 & -0.00716 {[}-0.00759, -0.00676{]} & -0.0020 {[}-0.0027, -0.0005{]} \\
-XGBoost & Naive Bayes & 0.0318 & 3.1e-236 & 1.1e-12 & 15/15 & -0.02131 {[}-0.02207, -0.02055{]} & -0.0359 {[}-0.0363, -0.0341{]} \\
-XGBoost & TAN & 0.0139 & 4.1e-96 & 3.2e-11 & 15/15 & -0.00548 {[}-0.00588, -0.00509{]} & -0.0095 {[}-0.0100, -0.0080{]} \\
-XGBoost & BN-Learned & 0.0327 & 2.1e-249 & 1.1e-09 & 15/15 & -0.00802 {[}-0.00851, -0.00755{]} & -0.0003 {[}-0.0011, +0.0008{]} \\
-XGBoost & BN-Hybrid & 0.028 & 1.6e-222 & 1.9e-11 & 15/15 & -0.00758 {[}-0.00805, -0.00717{]} & -0.0015 {[}-0.0021, -0.0002{]} \\
-XGBoost & LR & 0.0088 & 7.1e-57 & 1.3e-10 & 15/15 & -0.00252 {[}-0.00279, -0.00227{]} & -0.0014 {[}-0.0020, -0.0000{]} \\
-XGBoost & LR-disc & 0.013 & 1e-103 & 1.4e-13 & 15/15 & -0.00417 {[}-0.00452, -0.00387{]} & -0.0001 {[}-0.0009, +0.0006{]} \\
-XGBoost & XGBoost-disc & 0.0098 & 5.3e-78 & 3.4e-10 & 15/15 & -0.00336 {[}-0.00365, -0.00308{]} & -0.0009 {[}-0.0014, +0.0002{]} \\
-XGBoost & XGBoost-Mono & 0.0017 & 7e-14 & 0.00012 & 15/15 & -0.00046 {[}-0.00056, -0.00036{]} & -0.0006 {[}-0.0010, +0.0003{]} \\
-XGBoost & LightGBM & 0.0012 & 0.00047 & 0.003 & 15/15 & -0.00031 {[}-0.00041, -0.00020{]} & -0.0001 {[}-0.0006, +0.0007{]} \\
-XGBoost & RF & 0.0071 & 1.1e-47 & 6.7e-10 & 15/15 & -0.00237 {[}-0.00263, -0.00214{]} & -0.0053 {[}-0.0060, -0.0035{]} \\
-XGBoost & MLP & 0.008 & 5.9e-38 & 7.1e-07 & 15/15 & -0.00205 {[}-0.00232, -0.00178{]} & -0.0002 {[}-0.0009, +0.0008{]} \\
-\bottomrule
-\end{tabular}
-\end{adjustbox}
-\end{table*}
-}
-
-\emph{DeLong trên dự báo OOF gộp của từng seed, hiệu chỉnh Holm trong mỗi tham chiếu; t-test Nadeau--Bengio trên 15 cặp fold; CI 95\% của Δ Log-loss/ECE: paired bootstrap 1.000 lần (seed 42). Δ \textless{} 0 ở Log-loss/ECE nghĩa là tham chiếu tốt hơn.}
-
-\textbf{Kết quả.}
-- Mọi khác biệt AUC giữa BN-Expert-Mono và các mô hình khác đều có ý nghĩa thống kê, theo cả DeLong (sau hiệu chỉnh
-Holm) và t-test Nadeau--Bengio. Lý do: n = 307.511 rất lớn và các chênh lệch nhất quán giữa các fold (cột ``Thắng'').
-- BN-Expert-Mono thắng BN-Expert ở 15/15 cặp fold.
-- XGBoost thắng mọi mô hình khác ở 15/15 cặp fold.
-- Với n lớn, khác biệt rất nhỏ vẫn có thể ``có ý nghĩa thống kê''. Vì vậy phải đọc kèm độ lớn hiệu ứng (cột Δ).
-
-Khi n lớn, sai số chuẩn nhỏ, nên chênh lệch rất nhỏ cũng cho p-value rất nhỏ; ý nghĩa thống kê không đồng nghĩa với
-ý nghĩa thực tế. Vì vậy, kết luận cần dựa trên cả Δ AUC, khoảng tin cậy và hiệu năng hiệu chỉnh, không chỉ p-value. Với
-dữ liệu đủ lớn, một chênh lệch rất nhỏ vẫn có thể ``có ý nghĩa'' mà chưa chắc mang lại lợi ích tài chính đáng kể.
-
-Hiệu chỉnh Holm cần thiết vì thí nghiệm so sánh nhiều mô hình cùng lúc; nếu kiểm định từng cặp ở mức thông thường, xác
-suất phát hiện sai sẽ tăng. T-test Nadeau--Bengio hiệu chỉnh sai số do các fold giao nhau, tránh coi các lần đánh giá phụ
-thuộc là độc lập. DeLong và Nadeau--Bengio bổ trợ nhau (phân biệt và tái sử dụng fold), nên chỉ kết luận khi cả hai
-phương pháp cùng ủng hộ.
-
-\subsection{Thiếu thông tin lúc suy luận (thí nghiệm 4)}
-
-\textbf{Bảng 3 -- Thiếu thông tin lúc suy luận (thí nghiệm 4)}
-
-\begin{enumerate}
-\def\labelenumi{(\alph{enumi})}
-\tightlist
-\item
-  Che ngẫu nhiên (MCAR) một tỷ lệ nhóm biến đầu vào ở tập test -- ROC-AUC trung bình 5 fold
-\end{enumerate}
-
-{\def\LTcaptype{none} % do not increment counter
-\begin{table*}[!htbp]
-\centering\small
-\begin{adjustbox}{max width=\textwidth}
-\begin{tabular}{@{}lrrrrrrr@{}}
-\toprule
-Mô hình & 0\% & 10\% & 20\% & 30\% & 40\% & 50\% & Δ (50\% − 0\%) \\
-\midrule
-Naive Bayes & 0.7085 & 0.7025 & 0.6963 & 0.6886 & 0.6802 & 0.6691 & -0.0395 \\
-BN-Expert & 0.7111 & 0.7056 & 0.6981 & 0.6894 & 0.6793 & 0.6663 & -0.0448 \\
-BN-Expert-Mono & 0.7146 & 0.7077 & 0.6995 & 0.69 & 0.6791 & 0.6656 & -0.049 \\
-TAN & 0.7264 & 0.7181 & 0.7099 & 0.7002 & 0.6899 & 0.6765 & -0.05 \\
-FICO & 0.6923 & 0.682 & 0.6709 & 0.6589 & 0.646 & 0.6284 & -0.0639 \\
-XGBoost-disc & 0.7306 & 0.7185 & 0.7063 & 0.6934 & 0.6796 & 0.6633 & -0.0673 \\
-RF & 0.7333 & 0.7206 & 0.7077 & 0.6948 & 0.6791 & 0.6612 & -0.0721 \\
-LR-disc & 0.7273 & 0.7138 & 0.7004 & 0.6863 & 0.6703 & 0.6509 & -0.0764 \\
-MLP & 0.7324 & 0.7164 & 0.7014 & 0.6848 & 0.6669 & 0.6474 & -0.0851 \\
-LR & 0.7315 & 0.7144 & 0.6984 & 0.6818 & 0.6633 & 0.6437 & -0.0877 \\
-LightGBM & 0.7391 & 0.7163 & 0.6936 & 0.6724 & 0.6501 & 0.6283 & -0.1108 \\
-XGBoost & 0.7403 & 0.7135 & 0.6892 & 0.6656 & 0.6439 & 0.6216 & -0.1187 \\
-\bottomrule
-\end{tabular}
-\end{adjustbox}
-\end{table*}
-}
-
-\begin{enumerate}
-\def\labelenumi{(\alph{enumi})}
-\setcounter{enumi}{1}
-\tightlist
-\item
-  Kịch bản thiếu có cấu trúc: \texttt{no\_ext\_score} = không có điểm tín dụng ngoài; \texttt{no\_credit\_history} = thêm không có số lần tra cứu; \texttt{thin\_file} = khách hàng mới: chỉ biết nhân khẩu, ngành/nghề, thu nhập, thâm niên (không có lịch sử tín dụng, khoản vay, tài sản). LL = Log-loss.
-\end{enumerate}
-
-{\def\LTcaptype{none} % do not increment counter
-\begin{table*}[!htbp]
-\centering\small
-\begin{adjustbox}{max width=\textwidth}
-\begin{tabular}{@{}lrrrrrrr@{}}
-\toprule
-Mô hình & Đầy đủ AUC & no\_ext\_score AUC & no\_ext\_score LL & no\_credit\_history AUC & no\_credit\_history LL & thin\_file AUC & thin\_file LL \\
-\midrule
-TAN & 0.7264 & 0.6511 & 0.2698 & 0.6488 & 0.27 & 0.6411 & 0.2713 \\
-RF & 0.7333 & 0.6457 & 0.2749 & 0.644 & 0.2748 & 0.6361 & 0.2742 \\
-Naive Bayes & 0.7085 & 0.6385 & 0.2787 & 0.636 & 0.2787 & 0.6324 & 0.2793 \\
-XGBoost-disc & 0.7306 & 0.641 & 0.2753 & 0.6395 & 0.2764 & 0.6313 & 0.2775 \\
-LR-disc & 0.7273 & 0.6363 & 0.2727 & 0.6336 & 0.2729 & 0.6271 & 0.2858 \\
-LR & 0.7315 & 0.6336 & 0.2763 & 0.6331 & 0.2766 & 0.6238 & 0.2764 \\
-BN-Expert & 0.7111 & 0.6229 & 0.2735 & 0.62 & 0.2738 & 0.6211 & 0.2737 \\
-BN-Expert-Mono & 0.7146 & 0.622 & 0.2736 & 0.6191 & 0.2739 & 0.6199 & 0.2739 \\
-MLP & 0.7324 & 0.6276 & 0.2762 & 0.6288 & 0.2761 & 0.6184 & 0.2761 \\
-LightGBM & 0.7391 & 0.6436 & 0.2715 & 0.641 & 0.2717 & 0.5962 & 0.2866 \\
-XGBoost & 0.7403 & 0.6504 & 0.2704 & 0.6481 & 0.2708 & 0.5935 & 0.292 \\
-FICO & 0.6923 & 0.5529 & 0.2814 & 0.5473 & 0.2815 & 0.5786 & 0.279 \\
-\bottomrule
-\end{tabular}
-\end{adjustbox}
-\end{table*}
-}
-
-\emph{Mô hình được học trên dữ liệu ĐẦY ĐỦ; chỉ che lúc suy luận. BN/FICO bỏ qua biến thiếu (BN lấy biên chính xác, FICO dùng điểm `missing'); ML liên tục: XGBoost/LightGBM dùng nhánh mặc định cho NaN, LR/RF/MLP điền trung vị train; ML rời rạc: one-hot toàn 0.}
+\subsection{Thiếu thông tin lúc suy luận}
 
 \begin{figure}[!htbp]
 \centering
 \includegraphics[width=\linewidth]{figures/exp_missing.png}
-\caption{AUC và Log-loss khi che ngẫu nhiên một tỷ lệ nhóm biến}
+\caption{AUC khi che ngẫu nhiên một tỷ lệ nhóm biến lúc suy luận}
 \end{figure}
 
-\textbf{Thiếu ngẫu nhiên.}
-- Họ Bayes suy giảm \textbf{chậm nhất}. Khi che 50\% nhóm biến, AUC của BN-Expert-Mono giảm
--0.049, trong khi XGBoost giảm -0.119 và LightGBM giảm
--0.111.
-- Ở mức che 10\%, XGBoost vẫn hơn (0.714 so với 0.708).
-Từ 20\% trở lên, BN-Expert-Mono vượt XGBoost: ở 20\% là 0.699 so với
-0.689; ở 30\% là 0.690 so với 0.666.
-Log-loss của BN cũng tăng chậm hơn nhiều.
-- Lý do: BN lấy biên chính xác theo xác suất. XGBoost đi theo ``nhánh mặc định'' cho NaN, nhánh mà nó gần như chưa
-được học, vì dữ liệu train không thiếu.
+Khi che ngẫu nhiên (MCAR), họ Bayes suy giảm chậm nhất vì lấy biên chính xác theo phân phối biến thiếu, còn XGBoost đi theo nhánh NaN gần như chưa được học. Từ mức che 20\%, BN-Expert-Mono vượt XGBoost (0.699 so với 0.689). Nhưng khi thiếu có cấu trúc, đúng biến mạnh nhất (điểm tín dụng ngoài), XGBoost tốt hơn (0.650 so với 0.622): cấu trúc thưa truyền ít thông tin từ các biến còn lại. Với khách hàng mới chỉ có nhân khẩu và nghề nghiệp, BN-Expert-Mono (0.620) hơn XGBoost (0.593) nhưng thua TAN (0.641).
 
-\textbf{Thiếu có cấu trúc} --- kết quả trái chiều, báo cáo trung thực:
-- Khi thiếu điểm tín dụng ngoài (\texttt{no\_ext\_score}), XGBoost (0.650) \textbf{tốt hơn}
-BN-Expert-Mono (0.622).
-- Với khách hàng mới chỉ có nhân khẩu và nghề nghiệp (\texttt{thin\_file}), BN-Expert-Mono
-(0.620) hơn XGBoost (0.593), nhưng thua TAN, RF
-và LR.
-- Nguyên nhân: cấu trúc chuyên gia thưa. Khi mất biến mạnh nhất, thông tin từ học vấn, tuổi, ngành chỉ đến nút Vỡ
-nợ qua vài đường gián tiếp. Đây là cái giá của một cấu trúc dễ giải thích.
-
-Kết quả che ngẫu nhiên cho thấy mạng Bayes xử lý biến thiếu tốt hơn: BN không cần điền giá trị thiếu, suy luận chính xác lấy tổng (marginalize) theo phân phối của biến thiếu, nên ổn định hơn các mô hình dùng nhánh
-NaN đặc biệt. Với demo, việc người dùng để trống các ô không nên bị hiểu là giá trị xấu; mô hình có thể vẫn trả về dự báo
-trung bình nhưng độ bất định cần được trình bày rõ. Điều này đặc biệt quan trọng với người trẻ, người mới làm việc hoặc
-hồ sơ mới chỉ có ít thông tin.
-
-Trái lại, thiếu có cấu trúc là kịch bản khó hơn che ngẫu nhiên. Khi mất điểm tín dụng ngoài hoặc lịch sử tín dụng, các
-mô hình học trực tiếp có thể nắm mối liên hệ với biến còn lại và duy trì phân biệt tốt. Mạng chuyên gia lại phụ thuộc vào
-đường truyền trong DAG; mất một biến quan trọng làm cấu trúc thưa của BN truyền rất ít thông tin xuống nút Vỡ nợ. Vì
-vậy, khi thiếu biến quan trọng như điểm tín dụng ngoài, demo nên yêu cầu người dùng bổ sung thông tin thay vì chỉ dựa vào
-BN: BN không luôn tốt hơn khi các biến còn lại không đủ để mô tả hồ sơ.
-
-\subsection{Dữ liệu ít (thí nghiệm 5)}
-
-\textbf{Bảng 4 -- Dữ liệu ít (thí nghiệm 5)}
-
-\begin{enumerate}
-\def\labelenumi{(\alph{enumi})}
-\tightlist
-\item
-  Home Credit -- ROC-AUC theo cỡ tập học (5 fold, seed 42; test luôn là fold đầy đủ)
-\end{enumerate}
-
-{\def\LTcaptype{none} % do not increment counter
-\begin{table*}[!htbp]
-\centering\small
-\begin{adjustbox}{max width=\textwidth}
-\begin{tabular}{@{}lrrrrr@{}}
-\toprule
-model & 1\% (n≈2,460) & 5\% (n≈12,300) & 10\% (n≈24,601) & 25\% (n≈61,502) & 100\% (n≈246,008) \\
-\midrule
-LR & 0.7151 & 0.7283 & 0.7299 & 0.7308 & 0.7315 \\
-LightGBM & 0.7115 & 0.7182 & 0.7264 & 0.7342 & 0.7391 \\
-XGBoost & 0.7026 & 0.7264 & 0.7316 & 0.7362 & 0.7403 \\
-Naive Bayes & 0.7012 & 0.705 & 0.7049 & 0.7085 & 0.7085 \\
-LR-disc & 0.7 & 0.7203 & 0.7237 & 0.7259 & 0.7273 \\
-FICO & 0.6923 & 0.6925 & 0.6924 & 0.6922 & 0.6923 \\
-BN-Expert-Mono & 0.6606 & 0.6905 & 0.698 & 0.7062 & 0.7146 \\
-TAN & 0.6573 & 0.7046 & 0.716 & 0.7231 & 0.7264 \\
-BN-Expert & 0.6145 & 0.661 & 0.6771 & 0.6949 & 0.7111 \\
-XGBoost-disc & 0.5032 & 0.7206 & 0.7237 & 0.7268 & 0.7306 \\
-\bottomrule
-\end{tabular}
-\end{adjustbox}
-\end{table*}
-}
-
-\begin{enumerate}
-\def\labelenumi{(\alph{enumi})}
-\setcounter{enumi}{1}
-\tightlist
-\item
-  Home Credit -- ECE theo cỡ tập học
-\end{enumerate}
-
-{\def\LTcaptype{none} % do not increment counter
-\begin{table*}[!htbp]
-\centering\small
-\begin{adjustbox}{max width=\textwidth}
-\begin{tabular}{@{}lrrrrr@{}}
-\toprule
-model & 1\% (n≈2,460) & 5\% (n≈12,300) & 10\% (n≈24,601) & 25\% (n≈61,502) & 100\% (n≈246,008) \\
-\midrule
-LightGBM & 0.007 & 0.0082 & 0.0046 & 0.0044 & 0.0028 \\
-BN-Expert-Mono & 0.0072 & 0.0066 & 0.0049 & 0.0048 & 0.0046 \\
-FICO & 0.008 & 0.0079 & 0.0072 & 0.0072 & 0.0071 \\
-XGBoost-disc & 0.0082 & 0.0067 & 0.005 & 0.0039 & 0.0034 \\
-XGBoost & 0.0085 & 0.0061 & 0.0045 & 0.0036 & 0.0029 \\
-BN-Expert & 0.0094 & 0.0086 & 0.0085 & 0.0064 & 0.0051 \\
-LR & 0.0112 & 0.0051 & 0.0038 & 0.0038 & 0.0038 \\
-LR-disc & 0.0166 & 0.005 & 0.0039 & 0.0036 & 0.0031 \\
-TAN & 0.0392 & 0.0185 & 0.0141 & 0.0121 & 0.0111 \\
-Naive Bayes & 0.0395 & 0.0375 & 0.0397 & 0.0372 & 0.0368 \\
-\bottomrule
-\end{tabular}
-\end{adjustbox}
-\end{table*}
-}
-
-\begin{enumerate}
-\def\labelenumi{(\alph{enumi})}
-\setcounter{enumi}{2}
-\tightlist
-\item
-  German Credit (1.000 hồ sơ, 10 lần × 5-fold) -- BN chuyên gia nhỏ (\texttt{configs/german\_bn.yaml})
-\end{enumerate}
-
-{\def\LTcaptype{none} % do not increment counter
-\begin{table*}[!htbp]
-\centering\small
-\begin{adjustbox}{max width=\textwidth}
-\begin{tabular}{@{}llrlrlr@{}}
-\toprule
-Mô hình & AUC n=200 & LL n=200 & AUC n=400 & LL n=400 & AUC n=800 & LL n=800 \\
-\midrule
-BN-Expert & 0.663 ± 0.041 & 0.584 & 0.705 ± 0.038 & 0.568 & 0.731 ± 0.038 & 0.551 \\
-Naive Bayes & 0.754 ± 0.038 & 0.563 & 0.768 ± 0.031 & 0.547 & 0.778 ± 0.030 & 0.529 \\
-TAN & 0.697 ± 0.042 & 0.62 & 0.735 ± 0.029 & 0.57 & 0.759 ± 0.034 & 0.539 \\
-LR & 0.755 ± 0.039 & 0.557 & 0.763 ± 0.032 & 0.538 & 0.786 ± 0.033 & 0.504 \\
-XGBoost & 0.743 ± 0.039 & 0.597 & 0.762 ± 0.035 & 0.547 & 0.791 ± 0.032 & 0.5 \\
-RF & 0.764 ± 0.039 & 0.53 & 0.778 ± 0.033 & 0.516 & 0.796 ± 0.031 & 0.502 \\
-\bottomrule
-\end{tabular}
-\end{adjustbox}
-\end{table*}
-}
+\subsection{Dữ liệu ít}
 
 \begin{figure}[!htbp]
 \centering
@@ -784,898 +143,118 @@ RF & 0.764 ± 0.039 & 0.53 & 0.778 ± 0.033 & 0.516 & 0.796 ± 0.031 & 0.502 \\
 \caption{AUC và ECE theo cỡ tập học (Home Credit)}
 \end{figure}
 
-\textbf{Kết quả.}
-- \textbf{BN-Expert cần nhiều dữ liệu.} CPT của nút Vỡ nợ có hàng nghìn ô. Với 1\% dữ liệu (\textasciitilde2.460 hồ sơ), BN-Expert chỉ
-đạt 0.614, trong khi LR đạt 0.715 và Naive Bayes đạt
-0.701. Trên German Credit (bảng c), BN chuyên gia nhỏ cũng kém nhất.
-- \textbf{Ràng buộc đơn điệu giúp rõ khi ít dữ liệu.} Ở 1\%, BN-Expert-Mono đạt 0.661 so
-với 0.614 của BN-Expert. Tri thức chuyên gia bù một phần cho dữ liệu thiếu.
-BN-Expert-Mono cũng giữ ECE thấp ở mọi cỡ mẫu (0.0072 ở 1\%).
-- \textbf{Mô hình ít tham số học nhanh nhất.} Naive Bayes và LR gần như bão hòa từ 5--10\% dữ liệu.
-- \textbf{Một bất thường và nguyên nhân.} XGBoost-disc ở 1\% có AUC ≈ 0,5 (0.503). Chúng tôi
-chẩn đoán riêng (\texttt{python\ -m\ src.cli\ eval\ xgb\_disc\_diag}, bảng 5b) hai giả thuyết:
-- \emph{Early stopping dừng sớm} (tập validation nội bộ chỉ có 20 ca vỡ nợ): \textbf{bị bác bỏ}.
-Mô hình vẫn chạy đến vòng 184 (trung vị). Tắt early stopping (500 cây) vẫn chỉ đạt
-0.505.
-- \emph{\texttt{min\_child\_weight} đã tinh chỉnh quá lớn so với dữ liệu nhỏ}: \textbf{được xác nhận}. Optuna chọn
-\texttt{min\_child\_weight} = 37.2 trên toàn bộ train fold 0 (\textasciitilde246 nghìn hồ sơ). Tham số này là ngưỡng
-\emph{tổng hessian} của mỗi lá, nên không co giãn theo cỡ mẫu. Ở tỷ lệ vỡ nợ ≈ 8\%, mỗi hồ sơ đóng góp hessian
-≈ 0,074, nên mỗi lá cần khoảng 500 hồ sơ. Với 2,214 hồ sơ train nội bộ, chỉ
-19/64 cột one-hot còn tách được. Cả 5 trạng thái
-của điểm lịch sử tín dụng (mỗi ngũ phân vị \textasciitilde440 hồ sơ) đều không tách được, mà đây là biến mạnh nhất. Cây chỉ tách
-trên các biến yếu nên dự đoán gần như hằng số. Đặt \texttt{min\_child\_weight} = 1 thì AUC lên 0.702
-(tham số chưa tinh chỉnh, \texttt{min\_child\_weight} = 10: 0.707). XGBoost liên tục không bị
-ảnh hưởng (0.703) vì ngưỡng liên tục luôn chọn được điểm cắt đủ cân bằng.
-- \emph{Hệ quả.} Đây là lỗi chuyển tham số từ dữ liệu lớn sang dữ liệu nhỏ, không phải giới hạn của XGBoost. Bảng
-learning curve chính thức giữ nguyên để minh bạch, nhưng khi so ở 1\% nên dùng mốc đã sửa
-(0.702). Mốc này vẫn cao hơn BN-Expert (0.614) và
-BN-Expert-Mono (0.661), nên kết luận ``BN-Expert cần nhiều dữ liệu'' không đổi.
+Trái với kỳ vọng, BN-Expert cần nhiều dữ liệu: với 1\% dữ liệu chỉ đạt 0.614, thấp hơn LR (0.715) và Naive Bayes (0.701), vì CPT nút Vỡ nợ có hàng nghìn ô. Ràng buộc đơn điệu giúp rõ (0.661): chiếu isotonic gộp các ô kề nhau vi phạm thứ tự nên ô ít dữ liệu mượn thông tin từ ô bên cạnh. XGBoost-disc ở 1\% chỉ đạt 0.503; chẩn đoán cho thấy nguyên nhân là \texttt{min\_child\_weight} = 37.2 tinh chỉnh trên dữ liệu đầy đủ chặn gần hết phép tách, không phải early stopping. Đặt \texttt{min\_child\_weight} = 1 cho 0.702, vẫn cao hơn BN. Kết luận ``BN-Expert cần nhiều dữ liệu'' không đổi.
 
-\textbf{Bảng 5b -- Chẩn đoán XGBoost-disc khi ít dữ liệu (5 fold, seed 42)}
+\subsection{Dịch chuyển theo ngành}
+
+Khi kiểm tra trên một nhóm ngành chưa có trong tập học (leave-one-sector-out), hầu hết mô hình gần như không đổi (BN-Expert-Mono +0.0004, XGBoost +0.0008 AUC trên 9 nhóm đang đi làm). Ngoại lệ là nhóm ``không đi làm'': BN-Expert-Mono giảm -0.1745 vì trạng thái thâm niên \texttt{not\_working} chưa từng xuất hiện, CPT dạng bảng lùi về tỷ lệ nền và mất thông tin từ các cha khác. Đây là hạn chế ngoại suy thật của CPT bảng.
+
+\subsection{Nhất quán tri thức và ổn định giải thích}
+
+Với các mô hình học từ dữ liệu, BN-Expert-Mono có tỷ lệ vi phạm hướng tri thức thấp nhất (11.3\% so với XGBoost 53.9\%, LR 32.2\%). Cần đọc đúng: 0\% ở DSTI và lịch sử tín dụng là do thiết kế; LTI và tra cứu không có tác động trong BN (d-separation); vi phạm còn lại tập trung ở thâm niên, biến chưa được ràng buộc. Chính dữ liệu chứa quan hệ ngược tri thức (LR vi phạm gần như toàn bộ hồ sơ với thu nhập), nên cấu trúc và ràng buộc tri thức là điều kiện cần để tư vấn nhất quán. Giải thích cục bộ của BN-Expert-Mono ổn định hơn boosting (0.943 so với 0.888) nhưng kém Naive Bayes và LR; thứ hạng độ quan trọng toàn cục giữa BN và XGBoost (SHAP) tương quan yếu, vì hai mô hình giải thích theo cấu trúc nhân quả và theo tương quan.
+
+\subsection{Chi phí}
+
+BN học trong vài giây trên CPU, suy luận tương đương ML, và mô hình demo lưu dạng JSON nhỏ hơn XGBoost và RF một đến hai bậc độ lớn, chạy được trên máy chủ miễn phí.
+
+\subsection{Độ nhạy λ}
+
+Calibrated noisy-OR không hoàn toàn trung lập: AUC giảm từ 0.7168 (λ = 0) xuống 0.7146 (λ = 0,3) và 0.7105 (λ = 0,5) do phải cắt p0 ở các ô có P\_data \textless{} λπ. Ở λ = 0,3, what-if mất việc làm giảm trung bình -72 điểm, biến cố sức khỏe -48 điểm. Vì độ lớn này phụ thuộc trực tiếp vào λ (giả định), demo chỉ nên diễn giải theo hướng và thứ tự.
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{table*}[!htbp]
+\centering\small
+\begin{tabular}{@{}p{0.323\textwidth}p{0.637\textwidth}@{}}
+\toprule
+Tiêu chí & Tốt hơn \\
+\midrule
+Phân biệt (AUC) & ML hộp đen \\
+Hiệu chỉnh & ML ≈ BN-Expert-Mono \\
+Thiếu thông tin ngẫu nhiên & \textbf{Họ Bayes} \\
+Thiếu biến mạnh nhất & ML, TAN \\
+Dữ liệu ít & LR, Naive Bayes \\
+Ngành mới & Ngang nhau (BN thua ở trạng thái chưa gặp) \\
+Nhất quán tri thức & \textbf{BN-Expert-Mono} \\
+Ổn định giải thích & NB, LR \textgreater{} \textbf{BN} \textgreater{} boosting \\
+Chi phí & \textbf{BN}, LR \\
+Suy luận ngược, what-if & \textbf{Chỉ BN} \\
+\bottomrule
+\end{tabular}
+\end{table*}
+}
+
+\emph{Bảng 2: Tổng hợp 9 tiêu chí.}
+
+\section{LLM diễn giải và hệ thống demo}
+
+Toàn bộ con số (điểm, xác suất, đóng góp từng yếu tố, kế hoạch do(), what-if) được BN tính và đóng gói thành JSON; LLM chỉ viết lại thành 4 mục tiếng Việt, bị cấm tự tính. Bộ kiểm tra tự động đánh giá ba tiêu chí: mọi con số có trong dữ kiện, đủ dữ kiện bắt buộc, và đúng hướng tác động. Đối chứng âm (lời khuyên bị cố ý sửa số và đảo hướng) đạt 0\%, chứng tỏ bộ kiểm tra bắt được lỗi.
 
 {\def\LTcaptype{none} % do not increment counter
 \begin{table*}[!htbp]
 \centering\small
 \begin{adjustbox}{max width=\textwidth}
-\begin{tabular}{@{}rllrrrrr@{}}
+\begin{tabular}{@{}llll@{}}
 \toprule
-fraction & input & variant & auc & best\_iter & split\_nodes & feasible\_cols & n\_features \\
+Nguồn & Trung thành (tự động) & Đúng dữ kiện (tay) & Dễ hiểu (tay) \\
 \midrule
-0.01 & disc & as\_is (tuned, ES) & 0.5032 & 184 & 267 & 19 & 64 \\
-0.01 & disc & H1: tuned, no ES & 0.5046 & 499 & 463 & 19 & 64 \\
-0.01 & disc & H2: tuned, mcw=1, ES & 0.7017 & 106 & 3774 & 64 & 64 \\
-0.01 & disc & untuned (mcw=10), ES & 0.7065 & 74 & 1178 & 57 & 64 \\
-0.01 & cont & as\_is (tuned, ES) & 0.7026 & 163 & 264 & nan & 30 \\
-0.01 & cont & H1: tuned, no ES & 0.6992 & 499 & 500 & nan & 30 \\
-0.01 & cont & H2: tuned, mcw=1, ES & 0.7086 & 113 & 3776 & nan & 30 \\
-0.01 & cont & untuned (mcw=10), ES & 0.7125 & 39 & 1068 & nan & 30 \\
-0.05 & disc & as\_is (tuned, ES) & 0.7206 & 175 & 1911 & 59 & 65 \\
-0.05 & disc & H1: tuned, no ES & 0.7186 & 499 & 3408 & 59 & 65 \\
-0.05 & disc & H2: tuned, mcw=1, ES & 0.7164 & 110 & 5541 & 64 & 65 \\
-0.05 & disc & untuned (mcw=10), ES & 0.7143 & 40 & 2278 & 64 & 65 \\
-0.05 & cont & as\_is (tuned, ES) & 0.7264 & 190 & 2286 & nan & 30 \\
-0.05 & cont & H1: tuned, no ES & 0.7233 & 499 & 3864 & nan & 30 \\
-0.05 & cont & H2: tuned, mcw=1, ES & 0.7231 & 143 & 6001 & nan & 30 \\
-0.05 & cont & untuned (mcw=10), ES & 0.7234 & 48 & 2368 & nan & 30 \\
+template & 100\% & 4.80 & 3.97 \\
+qwen3.8-27b & 94\% & 4.71 & 4.83 \\
+gpt-oss-120b & 72\% & 2.59 & 3.65 \\
 \bottomrule
 \end{tabular}
 \end{adjustbox}
 \end{table*}
 }
 
-\emph{ES = early stopping (100 vòng, val nội bộ 10\% train); no ES = 500 cây cố định; mcw = min\_child\_weight (ngưỡng TỔNG hessian mỗi lá). best\_iter, split\_nodes: trung vị qua 5 fold; feasible\_cols: số cột one-hot mà cả hai nhánh đạt tổng hessian ≥ mcw tại tỷ lệ nền. Chỉ để chẩn đoán -- bảng learning curve chính thức giữ nguyên.}
+\emph{Bảng 3: Lời khuyên LLM trên 50 hồ sơ (Groq, gói miễn phí). Chấm tay: rubric 1--5, 180 dòng.}
 
-BN-Expert phải học nhiều ô CPT nhưng dữ liệu không phân bố đều cho mọi tổ hợp cha. Khi dữ liệu ít, ước lượng cục bộ dễ
-dao động hoặc lùi về prior, trong khi LR và Naive Bayes có ít tham số hơn nên ổn định hơn. Ràng buộc đơn điệu giúp
-BN-Expert-Mono khôi phục một phần hiệu năng vì chiếu CPT lên tập đơn điệu (isotonic/POCS): các ô kề nhau vi phạm thứ tự
-được gộp lại, nên ô ít dữ liệu mượn thông tin từ ô bên cạnh thay vì phụ thuộc hoàn toàn vào dữ liệu của chính nó.
+Mô hình lớn hơn không trung thành hơn: gpt-oss-120b có 12/50 lời khuyên chứa số tự tính dù prompt cấm, qwen3.8-27b không có trường hợp nào. Chấm tay khớp thứ tự với kiểm tra tự động; template đúng nhưng khô cứng, nên demo dùng qwen3.8-27b có bộ kiểm tra đứng sau và tự quay về template khi lỗi. Độ đồng thuận giữa người chấm không đều (Krippendorff α ``đúng dữ kiện'' từ 0.13 đến 0.95 tùy cặp), nên chấm tay chỉ dùng để xác nhận thứ tự.
 
-Hướng khắc phục dài hạn là tham số hóa CPT cho nút nhiều cha bằng noisy-OR, logistic hoặc mô hình tuyến tính log-odds.
-Cách này chia sẻ thông tin giữa các tổ hợp cha, giảm số tham số cần học và giữ cấu trúc nhân quả, nhưng cần kiểm soát
-để không làm mất ràng buộc đơn điệu hay tạo tương tác trái tri thức.
+Demo Streamlit có 6 màn hình: kết quả (điểm, so sánh FICO/XGBoost, đóng góp từng yếu tố), đồ thị nhân quả với hậu nghiệm từng nút, suy luận ngược, what-if biến cố, lời khuyên LLM kèm JSON dữ kiện, và tra cứu CPT cùng nguồn tri thức. Mọi ô nhập có tùy chọn ``Không rõ''; người dùng nhập tiền VND, được quy đổi sang trạng thái BN (giả định quy đổi theo ngũ phân vị GSO).
 
-\subsection{Dịch chuyển theo ngành (thí nghiệm 6)}
+\section{Kết luận và hạn chế}
 
-\textbf{Bảng 5 -- Dịch chuyển theo ngành: leave-one-sector-out (thí nghiệm 6)}
+BN-Expert-Mono không thắng ML hộp đen về phân biệt, hiệu chỉnh gần tương đương, và hơn ở thiếu thông tin ngẫu nhiên, nhất quán tri thức, chi phí, và là mô hình duy nhất hỗ trợ suy luận ngược, what-if và giải thích theo cấu trúc nhân quả. So với luật FICO cũ, BN chính xác hơn và giữ được tính nhất quán tri thức. Hai cách tiếp cận bổ trợ nhau: ML để xếp hạng, BN để tư vấn.
 
-{\def\LTcaptype{none} % do not increment counter
-\begin{table*}[!htbp]
-\centering\small
-\begin{adjustbox}{max width=\textwidth}
-\begin{tabular}{@{}lrrrrrrrrrr@{}}
-\toprule
-Mô hình & AUC in-dist & AUC LOSO & Δ AUC TB & Δ AUC tệ nhất & Δ Log-loss TB & ECE LOSO & & p̄ − y̅ & LOSO & \\
-\midrule
-XGBoost & 0.735 & 0.7353 & 0.0003 & -0.0041 & 0.0003 & 0.0081 & 0.0052 & 0.0005 & 0.0008 & 0.0044 \\
-LightGBM & 0.7338 & 0.7338 & 0 & -0.0132 & 0.0003 & 0.0081 & 0.0054 & 0.0012 & 0.0015 & 0.0046 \\
-FICO & 0.6875 & 0.6875 & -0.0001 & -0.0007 & 0.0002 & 0.0155 & 0.0122 & 0.011 & -0.0002 & 0.0122 \\
-XGBoost-Mono & 0.7335 & 0.7334 & -0.0001 & -0.0036 & 0.0004 & 0.0082 & 0.005 & 0.0007 & 0.0003 & 0.0044 \\
-LR & 0.7257 & 0.7254 & -0.0003 & -0.0014 & 0.0029 & 0.0172 & 0.0163 & 0.0006 & -0.0001 & 0.0126 \\
-Naive Bayes & 0.7095 & 0.7088 & -0.0007 & -0.0037 & 0.5299 & 0.4109 & 0.4109 & 0.0287 & -0.0004 & 0.3771 \\
-TAN & 0.7201 & 0.7121 & -0.008 & -0.0108 & 0.5246 & 0.3956 & 0.3956 & 0.0054 & -0.0081 & 0.347 \\
-BN-Expert-Mono & 0.7059 & 0.6888 & -0.0171 & -0.1745 & 0.0018 & 0.0113 & 0.0085 & 0.0048 & 0.0004 & 0.0059 \\
-BN-Expert & 0.7017 & 0.6837 & -0.018 & -0.1747 & 0.002 & 0.0118 & 0.0084 & 0.0048 & -0.0006 & 0.0058 \\
-\bottomrule
-\end{tabular}
-\end{adjustbox}
-\end{table*}
-}
+\textbf{Hạn chế.} (1) Home Credit không phải dữ liệu Việt Nam và không công bố tiền tệ; quy đổi VND là giả định, tri thức vĩ mô Việt Nam chỉ dùng cho what-if. (2) Các tham số lớp tri thức (λ, hệ số noisy-OR, chi phí đòn bẩy) chưa có dữ liệu kiểm chứng. (3) CPT dạng bảng cần nhiều dữ liệu, không ngoại suy sang trạng thái chưa gặp, và cấu trúc thưa thua khi thiếu biến mạnh nhất. (4) Ràng buộc đơn điệu mới áp cho hai biến. (5) Bộ kiểm tra hướng của LLM là heuristic; chưa đo các chỉ số công bằng.
 
-Δ AUC theo từng ngành (LOSO − in-distribution):
-
-{\def\LTcaptype{none} % do not increment counter
-\begin{table*}[!htbp]
-\centering\small
-\begin{adjustbox}{max width=\textwidth}
-\begin{tabular}{@{}lrrrrrrrrr@{}}
-\toprule
-sector & BN-Expert & BN-Expert-Mono & FICO & LR & LightGBM & Naive Bayes & TAN & XGBoost & XGBoost-Mono \\
-\midrule
-business\_unspecified & -0.0035 & -0.0002 & -0.0007 & -0.0005 & -0.0007 & -0.0014 & -0.0088 & -0.0003 & -0.0003 \\
-education\_health & -0.0047 & 0.0017 & 0.0003 & -0.0005 & 0.0014 & 0.0001 & -0.0085 & 0.001 & 0.0004 \\
-finance\_professional & -0.0022 & -0.0016 & -0.0004 & -0.0002 & 0.0044 & -0.0007 & -0.0035 & 0.0024 & 0.0004 \\
-industry\_construction & -0.0004 & 0.0003 & -0.0001 & 0.0001 & 0.0017 & 0.0001 & -0.0078 & 0.0023 & 0.0008 \\
-not\_working & -0.1747 & -0.1745 & 0.0012 & -0.0014 & -0.0132 & -0.0037 & -0.007 & -0.0041 & -0.0036 \\
-other\_services\_agri & 0.0012 & 0.0004 & -0.0002 & -0.0001 & 0.0011 & 0.0001 & -0.0106 & 0.0011 & 0.001 \\
-public\_admin\_security & 0.0046 & 0.0017 & -0.0003 & -0.0001 & 0.002 & -0.001 & -0.0108 & 0.0006 & -0.0001 \\
-self\_employed & -0.0009 & -0 & -0.0002 & -0.0009 & -0.0005 & -0.0006 & -0.0103 & -0.0007 & -0.0008 \\
-trade\_hospitality & 0.0018 & 0.0015 & -0.0003 & 0.0006 & 0.0004 & 0 & -0.0032 & -0.001 & 0.0004 \\
-transport\_postal & -0.001 & -0.0004 & -0 & 0.0002 & 0.0032 & 0.0001 & -0.0091 & 0.0015 & 0.0007 \\
-\bottomrule
-\end{tabular}
-\end{adjustbox}
-\end{table*}
-}
-
-\emph{LOSO: học trên 9 nhóm ngành, kiểm tra trên nhóm còn lại; in-dist: dự báo OOF (5-fold seed 42) của cùng mô hình trên đúng các hồ sơ đó. \textbar p̄ − y̅\textbar{} = sai lệch hiệu chỉnh tổng thể.}
-
-\begin{figure}[!htbp]
-\centering
-\includegraphics[width=\linewidth]{figures/exp_sector_shift.png}
-\caption{Δ AUC khi ngành không có trong dữ liệu học}
-\end{figure}
-
-\textbf{Kết quả.}
-- \textbf{Ngành mới (9 nhóm):} hầu hết mô hình gần như không suy giảm. BN-Expert-Mono thay đổi
-+0.0004 AUC, XGBoost thay đổi +0.0008. Lý do là ngành có
-tác động trực tiếp yếu tới vỡ nợ.
-- \textbf{Nhóm ``không đi làm'' là thất bại rõ của BN-Expert.}
-- ΔAUC = -0.1745.
-- Khi nhóm này bị loại khỏi train, trạng thái thâm niên \texttt{not\_working} (một cha của nút Vỡ nợ) chưa từng xuất hiện.
-CPT dạng bảng khi đó lùi về tỷ lệ nền và mất toàn bộ thông tin từ các cha khác.
-- Các mô hình cộng tính (LR, cây) vẫn dùng được các biến còn lại.
-- \textbf{Naive Bayes và TAN mất hiệu chỉnh khi gặp trạng thái mới.} Sai lệch \textbar p̄ − ȳ\textbar{} là 0.4109
-với Naive Bayes, so với 0.0085 của BN-Expert-Mono. Trạng thái chưa gặp ở nút con làm
-méo tỷ số hợp lý.
-
-CPT dạng bảng chỉ hoạt động tốt khi tổ hợp trạng thái cha đã xuất hiện trong dữ liệu. Với trạng thái mới, không có hàng CPT
-nào được quan sát để cập nhật, nên mô hình buộc phải dùng prior nền hoặc phân bố biên. Đây là hạn chế ngoại suy của cấu
-trúc bảng: khi gặp trạng thái lạ, mô hình có thể coi các biến cha khác gần như không cung cấp thông tin.
-
-Để cải thiện, có thể dùng CPT tham số hóa hoặc prior có cấu trúc để liên kết các nhóm ngành gần nhau, đồng thời giữ prior
-riêng cho nhóm chưa quan sát. Với người dùng thuộc ngành, nghề ít xuất hiện, demo nên hiển thị rõ mức bất định thay vì
-trình bày kết quả như chắc chắn. Việc kết hợp dữ liệu địa phương và tri thức Việt Nam cũng quan trọng, nhưng cần tránh
-suy ra quan hệ nhân quả từ dữ liệu quan sát thiếu đại diện.
-
-\subsection{Nhất quán với tri thức chuyên gia (thí nghiệm 7)}
-
-\textbf{Bảng 6 -- Nhất quán với tri thức chuyên gia (thí nghiệm 7)}
-
-\% hồ sơ có ít nhất một bước ICE đi ngược hướng tri thức (bước \textgreater{} 0,1 điểm \%), 5.000 hồ sơ test × 5 fold
-
-{\def\LTcaptype{none} % do not increment counter
-\begin{table*}[!htbp]
-\centering\small
-\begin{tabular}{@{}p{0.085\textwidth}p{0.097\textwidth}p{0.112\textwidth}p{0.093\textwidth}p{0.085\textwidth}p{0.046\textwidth}p{0.081\textwidth}p{0.043\textwidth}p{0.097\textwidth}p{0.221\textwidth}@{}}
-\toprule
-Mô hình & annuity\_to\_income & bureau\_inquiries\_year & credit\_to\_income & ext\_score\_mean & income & years\_employed & TB & PDP đúng hướng (/6) & Biến không tác động (phẳng) \\
-\midrule
-FICO & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 6 & income, years\_employed \\
-BN-Expert-Mono & 0 & 0 & 0 & 0 & 0 & 67.53 & 11.26 & 3 & bureau\_inquiries\_year, credit\_to\_income \\
-LR & 0 & 0 & 93.94 & 0 & 99.36 & 0 & 32.22 & 4 & -- \\
-BN-Expert & 92.53 & 0 & 0 & 31.97 & 0 & 74.12 & 33.1 & 3 & bureau\_inquiries\_year, credit\_to\_income \\
-LR-disc & 0 & 6.53 & 99.96 & 0 & 99.92 & 0 & 34.4 & 2 & -- \\
-BN-Hybrid & 94.69 & 0 & 0 & 32.36 & 0 & 79.79 & 34.47 & 1 & bureau\_inquiries\_year, credit\_to\_income, income \\
-XGBoost-Mono & 0 & 29.73 & 91.6 & 0 & 85.06 & 23.02 & 38.23 & 2 & -- \\
-RF & 52.58 & 40.44 & 76.37 & 0.84 & 82.44 & 21.7 & 45.73 & 4 & -- \\
-MLP & 69.69 & 45.44 & 82.42 & 0 & 82.26 & 5.37 & 47.53 & 2 & -- \\
-Naive Bayes & 85.65 & 0 & 92 & 0 & 84.85 & 44.32 & 51.14 & 2 & -- \\
-XGBoost & 85.89 & 36.73 & 88.34 & 1.44 & 82.35 & 28.66 & 53.9 & 1 & -- \\
-LightGBM & 84.61 & 33.94 & 88.82 & 4.35 & 84.8 & 36.97 & 55.58 & 2 & -- \\
-XGBoost-disc & 86.33 & 51.15 & 89.39 & 0.5 & 95.11 & 37.65 & 60.02 & 1 & -- \\
-TAN & 92.49 & 42.99 & 99.98 & 1.22 & 89.87 & 46.41 & 62.16 & 2 & -- \\
-\bottomrule
-\end{tabular}
-\end{table*}
-}
-
-\emph{Hướng kỳ vọng (tăng biến): annuity\_to\_income: ↑ rủi ro, credit\_to\_income: ↑ rủi ro, ext\_score\_mean: ↓ rủi ro, years\_employed: ↓ rủi ro, bureau\_inquiries\_year: ↑ rủi ro, income: ↓ rủi ro. BN-Expert-Mono / XGBoost-Mono bị ràng buộc đơn điệu ở DSTI \& ext\_score theo thiết kế (0\% ở hai cột đó là do xây dựng, không phải phát hiện). 0\% ở biến phẳng (≥ 95\% hồ sơ không đổi dự báo khi đổi biến) là KHÔNG có tác động -- không phải tuân thủ tri thức; với BN đó là do d-separation khi đã biết các nút cha của Vỡ nợ.}
-
-\begin{figure}[!htbp]
-\centering
-\includegraphics[width=\linewidth]{figures/exp_consistency.png}
-\caption{Tỷ lệ hồ sơ có dự báo đi ngược hướng tri thức}
-\end{figure}
-
-\textbf{Kết quả.}
-- \textbf{BN-Expert-Mono có tỷ lệ vi phạm trung bình thấp nhất trong các mô hình học từ dữ liệu:}
-11.3\%, so với XGBoost 53.9\%, LightGBM 55.6\%,
-LR 32.2\%. FICO bằng 0 vì là luật viết tay.
-- Cần đọc đúng con số của BN-Expert-Mono:
-- 0\% ở DSTI và lịch sử tín dụng là \textbf{do thiết kế} (ràng buộc).
-- LTI và số lần tra cứu \textbf{không có tác động} (cột ``phẳng'') do d-separation, nên 0\% ở đó không chứng minh điều gì.
-- Chỉ có thu nhập là tuân thủ đúng nghĩa; thu nhập tác động qua nút đệm tài chính của lớp tri thức.
-- Thâm niên vẫn vi phạm ở 67.5\% hồ sơ. Thâm niên không nằm trong
-ràng buộc đơn điệu, nên đây là ứng viên tự nhiên cho ràng buộc tiếp theo.
-- \textbf{Chính dữ liệu chứa quan hệ ngược tri thức.}
-- LR, một mô hình đơn giản, vi phạm ở 99.4\% hồ sơ với thu nhập và
-93.9\% với LTI.
-- Lý do: khi giữ nguyên DSTI, thu nhập cao hơn lại đi kèm rủi ro cao hơn. Đây là dấu hiệu của thiên lệch chọn mẫu.
-- Ngay cả XGBoost-Mono (38.2\%) vẫn vi phạm ở các biến không ràng buộc.
-- Tri thức trong cấu trúc BN chặn được các quan hệ ngược này. Đó là điều kiện cần để tư vấn ``nên giảm nợ'' một cách
-nhất quán.
-
-Khi mô hình chỉ dùng để xếp hạng, một quan hệ ngược có thể chấp nhận được nếu nó đến từ tương tác giữa các biến
-hoặc thiên lệch chọn mẫu. Nhưng khi dùng để tư vấn, quan hệ ngược làm sai ý nghĩa hành động: người dùng có thể bị
-khuyên giảm thu nhập hoặc tăng nợ chỉ để cải thiện điểm. Điều này làm demo mất nhất quán với tri thức và có thể tạo
-tín hiệu tài chính nguy hại.
-
-Ràng buộc đơn điệu trong BN-Expert-Mono hạn chế các hành vi trái tri thức với những biến có hướng tác động đã xác
-định. Tuy vậy, nó không loại bỏ hoàn toàn mọi vi phạm, vì vi phạm còn lại tập trung ở thâm niên, biến không nằm trong tập ràng buộc (Bảng 6); biến phẳng thì không tính vi
-phạm. Ràng buộc chỉ áp dụng cho các quan hệ có hướng tác động được tri thức/quy định xác nhận (DSTI, lịch sử tín dụng),
-không phụ thuộc biến đó có điều khiển được hay không. Vì vậy, suy luận ngược chỉ đề xuất trên 7 đòn bẩy điều khiển được,
-có chi phí.
-
-\subsection{Ổn định giải thích (thí nghiệm 8)}
-
-\textbf{Bảng 7 -- Ổn định giải thích giữa các fold (thí nghiệm 8)}
-
-{\def\LTcaptype{none} % do not increment counter
-\begin{table*}[!htbp]
-\centering\small
-\begin{adjustbox}{max width=\textwidth}
-\begin{tabular}{@{}lrrrrr@{}}
-\toprule
-Mô hình & Spearman cục bộ & Jaccard top-3 & Đồng dấu top-3 & Spearman toàn cục & MAD đóng góp (log-odds) \\
-\midrule
-Naive Bayes & 0.9873 & 0.9639 & 1 & 0.9879 & 0.0081 \\
-LR & 0.9776 & 0.9264 & 1 & 0.9791 & 0.0052 \\
-TAN & 0.9602 & 0.9459 & 1 & 0.9978 & 0.0249 \\
-BN-Expert-Mono & 0.9429 & 0.7955 & 0.9748 & 0.9978 & 0.0292 \\
-BN-Expert & 0.9407 & 0.745 & 0.9563 & 0.9978 & 0.0412 \\
-XGBoost-Mono & 0.9109 & 0.8046 & 0.9999 & 0.9813 & 0.0194 \\
-FICO & 0.9032 & 0.9994 & 0.9999 & 0.8989 & 0.001 \\
-XGBoost & 0.8878 & 0.769 & 0.999 & 0.9857 & 0.0227 \\
-LightGBM & 0.8641 & 0.7236 & 0.9984 & 0.9802 & 0.0248 \\
-\bottomrule
-\end{tabular}
-\end{adjustbox}
-\end{table*}
-}
-
-Top-5 nhóm biến quan trọng nhất (TB \textbar đóng góp\textbar{} trên 2.000 hồ sơ, 5 fold):
-
-{\def\LTcaptype{none} % do not increment counter
-\begin{table*}[!htbp]
-\centering\small
-\begin{tabular}{@{}p{0.256\textwidth}p{0.704\textwidth}@{}}
-\toprule
-Mô hình & Top-5 \\
-\midrule
-BN-Expert & ext\_score\_mean, occupation\_group, years\_employed, annuity\_to\_income, region\_rating \\
-BN-Expert-Mono & ext\_score\_mean, occupation\_group, years\_employed, annuity\_to\_income, income \\
-FICO & ext\_score\_mean, age\_years, annuity\_to\_income, credit\_to\_income, bureau\_inquiries\_year \\
-LR & ext\_score\_mean, years\_employed, education, annuity\_to\_income, assets \\
-LightGBM & ext\_score\_mean, years\_employed, education, occupation\_group, age\_years \\
-Naive Bayes & ext\_score\_mean, years\_employed, occupation\_group, age\_years, sector \\
-TAN & sector, years\_employed, ext\_score\_mean, occupation\_group, credit\_to\_income \\
-XGBoost & ext\_score\_mean, years\_employed, education, age\_years, occupation\_group \\
-XGBoost-Mono & ext\_score\_mean, annuity\_to\_income, years\_employed, education, age\_years \\
-\bottomrule
-\end{tabular}
-\end{table*}
-}
-
-Tương quan hạng độ quan trọng toàn cục BN-Expert-Mono vs XGBoost (SHAP): ρ = 0.29.
-
-\emph{Cùng 2.000 hồ sơ cố định, giải thích bởi 5 mô hình học trên 5 fold khác nhau; trung bình trên 10 cặp fold. BN/FICO: đóng góp so với mức phổ biến của quần thể (suy luận chính xác); cây: TreeSHAP; LR: SHAP tuyến tính.}
-
-\begin{figure}[!htbp]
-\centering
-\includegraphics[width=\linewidth]{figures/exp_stability.png}
-\caption{Ổn định giải thích giữa 5 fold}
-\end{figure}
-
-\textbf{Kết quả.}
-- Giải thích cục bộ của BN-Expert-Mono ổn định hơn các mô hình boosting: Spearman 0.943
-so với XGBoost 0.888 và LightGBM 0.864.
-- Tuy nhiên BN-Expert-Mono vẫn kém các mô hình rất đơn giản như Naive Bayes và LR.
-- Mọi mô hình đều xếp lịch sử tín dụng là yếu tố quan trọng nhất.
-- Thứ hạng độ quan trọng toàn cục giữa BN-Expert-Mono và XGBoost chỉ tương quan ρ = 0.29.
-Hai mô hình ``giải thích'' cùng dữ liệu theo cách khác nhau: BN theo cấu trúc nhân quả, XGBoost theo tương quan.
-
-\subsection{Chi phí (thí nghiệm 9)}
-
-\textbf{Bảng 8 -- Chi phí tính toán (thí nghiệm 9)}
-
-{\def\LTcaptype{none} % do not increment counter
-\begin{table*}[!htbp]
-\centering\small
-\begin{adjustbox}{max width=\textwidth}
-\begin{tabular}{@{}llrrrr@{}}
-\toprule
-Mô hình & Họ & Thời gian học (s) & Suy luận / 10k hồ sơ (s) & Số tham số & Kích thước (KB) \\
-\midrule
-FICO & rule & 0.602 & 0.012 & 31 & 2.622 \\
-Naive Bayes & bn & 0.687 & 0.034 & 103 & 3.709 \\
-BN-Expert & bn & 1.035 & 0.042 & 6989 & 115.926 \\
-LR & ml & 1.166 & 0.017 & 31 & 5.381 \\
-LR-disc & ml & 1.622 & 0.031 & 67 & 5.122 \\
-BN-Hybrid & bn & 1.78 & 0.033 & 4933.07 & 82.992 \\
-BN-Learned & bn & 2.975 & 0.033 & 650.667 & 10.599 \\
-LightGBM & ml & 3.105 & 0.034 & 23939.1 & 916.91 \\
-BN-Expert-Mono & bn & 5.534 & 0.044 & 6989 & 115.936 \\
-TAN & bn & 8.559 & 0.043 & 519 & 9.127 \\
-MLP & ml & 9.949 & 0.021 & 4097 & 108.088 \\
-XGBoost-Mono & ml & 10.656 & 0.035 & 42629.7 & 1384.32 \\
-XGBoost-disc & ml & 10.908 & 0.047 & 46547.7 & 1476.67 \\
-XGBoost & ml & 12.954 & 0.039 & 49073.3 & 1602.25 \\
-RF & ml & 14.955 & 0.049 & 381185 & 29865.2 \\
-\bottomrule
-\end{tabular}
-\end{adjustbox}
-\end{table*}
-}
-
-\emph{Trung bình trên các fold, \textasciitilde246k hồ sơ học, CPU 16 luồng. Kích thước = pickle của mô hình đã học (gồm cả tiền xử lý). Số tham số: BN Σ(r−1)·q; cây: số nút; LR: hệ số.}
-
-BN học trong vài giây và có kích thước khoảng 116 KB. Mô hình demo lưu dạng JSON, chạy được trên máy chủ miễn phí. Mô
-hình boosting và RF lớn hơn 1--2 bậc độ lớn.
-
-\subsection{Độ nhạy tham số giả định λ}
-
-\textbf{Bảng 9 -- Độ nhạy tham số giả định λ của lớp tri thức (BN-Expert-Mono)}
-
-{\def\LTcaptype{none} % do not increment counter
-\begin{table*}[!htbp]
-\centering\small
-\begin{adjustbox}{max width=\textwidth}
-\begin{tabular}{@{}rrrrrrrrrr@{}}
-\toprule
-lambda & AUC & Log-loss & ECE & Δ điểm: mất việc & Δ điểm: sức khỏe & Δ điểm: hụt dòng tiền & Δ điểm: suy thoái & Δ điểm: lạm phát cao & Ô p0 bị cắt \\
-\midrule
-0 & 0.7168 & 0.258 & 0.0041 & 0 & 0 & 0 & 0 & 0 & 0 \\
-0.1 & 0.7163 & 0.2581 & 0.0041 & -31.9455 & -19.7757 & -78.381 & -0.2075 & -1.6323 & 0.2 \\
-0.2 & 0.7156 & 0.2583 & 0.0043 & -54.2844 & -35.1983 & -120.996 & -0.4173 & -3.2629 & 9.8 \\
-0.3 & 0.7146 & 0.2585 & 0.0046 & -71.6379 & -47.624 & -153.434 & -0.6168 & -4.7368 & 38 \\
-0.4 & 0.713 & 0.2588 & 0.0048 & -85.7473 & -57.8472 & -181.262 & -0.7994 & -6.0328 & 111 \\
-0.5 & 0.7105 & 0.2593 & 0.005 & -97.2889 & -66.1411 & -206.926 & -0.9547 & -7.0997 & 194.4 \\
-\bottomrule
-\end{tabular}
-\end{adjustbox}
-\end{table*}
-}
-
-\emph{AUC/Log-loss/ECE: dự báo khi KHÔNG có bằng chứng biến cố (đúng như dữ liệu). Δ điểm: thay đổi điểm 300--850 trung bình của 2.000 hồ sơ đang đi làm khi bật biến cố (what-if), 5 fold.}
-
-\begin{figure}[!htbp]
-\centering
-\includegraphics[width=\linewidth]{figures/exp_lambda.png}
-\caption{Ảnh hưởng của λ}
-\end{figure}
-
-\textbf{Kết quả.}
-- \textbf{Calibrated noisy-OR không hoàn toàn trung lập.} AUC giảm từ 0.7168 (λ = 0) xuống
-0.7146 (λ = 0,3) và 0.7105 (λ = 0,5).
-- Nguyên nhân: ở các ô có P\_data \textless{} λπ, p0 phải bị cắt (cột ``Ô p0 bị cắt'').
-- Với λ = 0,3 đang dùng, chi phí này nhỏ. Nó tăng nhanh khi λ lớn hơn.
-- \textbf{What-if ở λ = 0,3}, thay đổi điểm trung bình của người đang đi làm:
-- mất việc: -72 điểm;
-- biến cố sức khỏe: -48 điểm;
-- lạm phát cao và suy thoái: tác động rất nhỏ, vì chỉ đi qua chi phí sinh hoạt và rủi ro mất việc.
-
-Các mức này tăng theo λ (bảng trên). Vì vậy demo luôn ghi rõ ``λ là giả định''.
-
-\subsection{Độ trung thành của lời khuyên LLM}
-
-\textbf{Bảng 10 -- Độ trung thành của lời khuyên LLM (kiểm tra tự động)}
-
-{\def\LTcaptype{none} % do not increment counter
-\begin{table*}[!htbp]
-\centering\small
-\begin{adjustbox}{max width=\textwidth}
-\begin{tabular}{@{}lrrrrrrrr@{}}
-\toprule
-provider & number\_precision & fact\_coverage & direction\_ok & faithful & latency\_s & n & n\_so\_ngoai\_du\_kien & n\_sai\_huong \\
-\midrule
-groq:gpt-oss-120b & 0.989 & 0.993 & 0.98 & 0.72 & 2.044 & 50 & 12 & 1 \\
-groq:qwen3.8-27b & 1 & 0.993 & 0.96 & 0.94 & 14.646 & 50 & 0 & 2 \\
-template & 1 & 1 & 1 & 1 & 0 & 50 & 0 & 0 \\
-template\_corrupted & 0.959 & 0.823 & 0.04 & 0 & 0 & 50 & 48 & 48 \\
-\bottomrule
-\end{tabular}
-\end{adjustbox}
-\end{table*}
-}
-
-\emph{number\_precision: tỷ lệ con số trong lời khuyên có trong dữ kiện BN cung cấp; fact\_coverage: tỷ lệ dữ kiện bắt buộc được nhắc; direction\_ok: không nói sai hướng tác động; faithful: đạt cả ba. n\_so\_ngoai\_du\_kien / n\_sai\_huong: số lời khuyên có ≥ 1 con số không có trong dữ kiện / nói sai hướng. template\_corrupted: đối chứng âm (cố ý sửa sai). latency\_s (giây) gồm cả thời gian chờ khi bị giới hạn tốc độ (HTTP 429) của gói miễn phí → không dùng để so tốc độ model.}
-
-\begin{itemize}
-\tightlist
-\item
-  Lời khuyên template trung thành 100\% theo bộ kiểm tra.
-\item
-  Đối chứng âm (lời khuyên bị cố ý sửa số và đảo hướng) bị phát hiện 100\%, nên bộ kiểm tra có tác dụng.
-\item
-  LLM thật (Groq, gói miễn phí, chạy 24/11/2026, temperature 0.2, cùng prompt và 50 hồ sơ):
-
-  \begin{itemize}
-  \tightlist
-  \item
-    \texttt{qwen3.8-27b} trung thành 94\%: không có số nào ngoài dữ kiện; có
-    2 lời khuyên bị bộ kiểm tra đánh dấu sai hướng.
-  \item
-    \texttt{gpt-oss-120b} (mô hình lớn hơn) chỉ trung thành 72\%. Lý do chính:
-    12/50 lời khuyên có con số \textbf{tự tính} (ví dụ ``còn thiếu \ldots{} điểm để đạt
-    mục tiêu'', cộng gộp đóng góp của nhiều yếu tố), dù prompt đã cấm. Phép tính có thể đúng, nhưng vi phạm nguyên
-    tắc ``mọi con số do BN tính'' và không kiểm chứng được tự động. Có trường hợp mô hình gọi \texttt{chi\_phi} của kế hoạch là
-    ``\%'', trong khi đây là đơn vị nỗ lực tương đối.
-  \item
-    Hệ quả thiết kế: mô hình lớn hơn không đồng nghĩa trung thành hơn. Cần bộ kiểm tra tự động đứng sau LLM, và dự
-    phòng bằng template khi lời khuyên không đạt. Từ kết quả này, demo dùng \texttt{qwen3.8-27b} làm model Groq mặc định
-    (\texttt{configs/llm.yaml}), còn \texttt{gpt-oss-120b} chỉ giữ để so sánh.
-  \item
-    Hạn chế: bộ kiểm tra hướng là heuristic. Ngoài ra, sau khi đọc lỗi, nhóm sửa một lỗi bắt nhầm: số thứ tự
-    ``kế hoạch 2'' không còn bị tính là số bịa. Sửa này áp dụng cho mọi nguồn lời khuyên. Phần chấm tay dưới đây bổ
-    sung đánh giá chất lượng.
-  \end{itemize}
-\end{itemize}
-
-\textbf{Chấm tay.} Các thành viên chấm độc lập theo rubric 1--5 (\texttt{docs/handoff/llm\_rating\_rubric.md}). Mỗi hồ sơ được chấm với cả 3
-nguồn; 5 hồ sơ chung (45--49) do ba người cùng chấm. Hồ sơ 15--29 ban đầu do Khôi chấm nhưng điểm điền đồng loạt (bị cờ),
-nên được Nam chấm lại; tổng cộng 180 dòng. Kết quả tính bằng
-\texttt{python\ -m\ src.cli\ rating}.
-
-\textbf{Bảng 11 -- Chấm tay lời khuyên LLM (rubric 1--5)}
-
-{\def\LTcaptype{none} % do not increment counter
-\begin{table*}[!htbp]
-\centering\small
-\begin{adjustbox}{max width=\textwidth}
-\begin{tabular}{@{}lrrrrrrrr@{}}
-\toprule
-provider & n\_ho\_so & dung\_du\_kien\_1\_5 & de\_hieu\_1\_5 & huu\_ich\_1\_5 & n\_dong\_cham & n\_nguoi\_cham & dung\_khi\_auto\_dat & dung\_khi\_auto\_khong\_dat \\
-\midrule
-groq:gpt-oss-120b & 50 & 2.59 & 3.65 & 3.88 & 60 & 3 & 3.04 & 1.45 \\
-groq:qwen3.8-27b & 50 & 4.71 & 4.83 & 4.5 & 60 & 3 & 4.73 & 4.33 \\
-template & 50 & 4.8 & 3.97 & 4.11 & 60 & 3 & 4.8 & nan \\
-\bottomrule
-\end{tabular}
-\end{adjustbox}
-\end{table*}
-}
-
-\_Mỗi (hồ sơ, nguồn) lấy TB các người chấm trước rồi TB theo nguồn; dòng bị cờ điền đồng loạt không tính (xem bảng kiểm tra người chấm). dung\_khi\_auto\_dat / \emph{khong\_dat: điểm `đúng dữ kiện' TB khi bộ kiểm tra tự động (Bảng 10) đánh giá đạt / không đạt.}
-
-\textbf{Bảng 11b -- Độ đồng thuận trên hồ sơ chấm chung (Krippendorff α, thang khoảng)}
-
-{\def\LTcaptype{none} % do not increment counter
-\begin{table*}[!htbp]
-\centering\small
-\begin{adjustbox}{max width=\textwidth}
-\begin{tabular}{@{}llrrrrr@{}}
-\toprule
-cap & tieu\_chi & n\_muc & alpha & lech\_tb & trung\_khop & lech\_le\_1 \\
-\midrule
-tất cả & dung\_du\_kien\_1\_5 & 15 & 0.499 & nan & nan & nan \\
-Khoi--Nam & dung\_du\_kien\_1\_5 & 15 & 0.131 & 0.733 & 0.533 & 0.8 \\
-Khoi--Phúc & dung\_du\_kien\_1\_5 & 15 & 0.157 & 0.867 & 0.467 & 0.8 \\
-Nam--Phúc & dung\_du\_kien\_1\_5 & 15 & 0.952 & 0.133 & 0.867 & 1 \\
-tất cả & de\_hieu\_1\_5 & 15 & -0.048 & nan & nan & nan \\
-Khoi--Nam & de\_hieu\_1\_5 & 15 & -0.595 & 0.867 & 0.267 & 0.867 \\
-Khoi--Phúc & de\_hieu\_1\_5 & 15 & -0.45 & 0.8 & 0.333 & 0.867 \\
-Nam--Phúc & de\_hieu\_1\_5 & 15 & 0.762 & 0.2 & 0.8 & 1 \\
-tất cả & huu\_ich\_1\_5 & 15 & 0.194 & nan & nan & nan \\
-Khoi--Nam & huu\_ich\_1\_5 & 15 & -0.208 & 0.533 & 0.533 & 0.933 \\
-Khoi--Phúc & huu\_ich\_1\_5 & 15 & -0.033 & 0.733 & 0.333 & 0.933 \\
-Nam--Phúc & huu\_ich\_1\_5 & 15 & 0.619 & 0.333 & 0.667 & 1 \\
-\bottomrule
-\end{tabular}
-\end{adjustbox}
-\end{table*}
-}
-
-\emph{alpha: 1 = đồng thuận hoàn toàn, 0 = như ngẫu nhiên, \textless{} 0 = bất đồng có hệ thống. lech\_tb: độ lệch tuyệt đối TB; trung\_khop / lech\_le\_1: tỷ lệ mục cho cùng điểm / lệch ≤ 1 điểm.}
-
-\textbf{Bảng 11c -- Kiểm tra chất lượng người chấm}
-
-{\def\LTcaptype{none} % do not increment counter
-\begin{table*}[!htbp]
-\centering\small
-\begin{adjustbox}{max width=\textwidth}
-\begin{tabular}{@{}lrrrrrrr@{}}
-\toprule
-nguoi\_cham & n\_dong & n\_ho\_so & n\_dong\_bi\_co & n\_co\_ghi\_chu & n\_auto\_so\_ngoai\_du\_kien & n\_cham\_dung\_ge4\_khi\_auto\_bao\_so\_ngoai & dung\_tb\_khi\_auto\_bao\_so\_ngoai \\
-\midrule
-Khoi & 15 & 5 & 0 & 0 & 1 & 1 & 4 \\
-Nam & 105 & 35 & 0 & 55 & 7 & 0 & 1.29 \\
-Phúc & 60 & 20 & 0 & 28 & 6 & 0 & 1 \\
-\bottomrule
-\end{tabular}
-\end{adjustbox}
-\end{table*}
-}
-
-\emph{n\_dong\_bi\_co: dòng thuộc khối hồ sơ riêng (≥ 10 hồ sơ) mà mọi nguồn, mọi tiêu chí đều cùng một điểm (luật cố định trong \texttt{configs/llm.yaml}). n\_cham\_dung\_ge4\_khi\_auto\_bao\_so\_ngoai: số lần cho `đúng dữ kiện' ≥ 4 dù bộ tự động thấy con số không có trong dữ kiện (rubric quy định 1 điểm).}
-
-\begin{itemize}
-\tightlist
-\item
-  \textbf{Đúng dữ kiện:} template 4.80, \texttt{qwen3.8-27b} 4.71,
-  \texttt{gpt-oss-120b} 2.59. Thứ tự này trùng với kiểm tra tự động (Bảng 10).
-\item
-  Người chấm và bộ kiểm tra tự động khớp nhau. Ở \texttt{gpt-oss-120b}, lời khuyên bị bộ tự động đánh ``không đạt'' chỉ được
-  1.45 điểm đúng dữ kiện, còn lời khuyên ``đạt'' được
-  3.04. Tuy vậy, điểm của lời khuyên ``đạt'' vẫn thấp hơn hẳn \texttt{qwen3.8-27b}.
-  Người chấm ghi lại những lỗi mà bộ tự động không bắt được: gắn đơn vị ``\%'' cho \texttt{chi\_phi}, so sánh nhầm đối tượng, bỏ
-  sót việc ``không đạt được mục tiêu''.
-\item
-  \textbf{Dễ hiểu, hữu ích:} \texttt{qwen3.8-27b} cao nhất (4.83 /
-  4.50). Template đúng tuyệt đối nhưng khô cứng
-  (3.97 / 4.11). Đây là lý do vẫn dùng LLM, có bộ kiểm tra đứng
-  sau, thay vì chỉ dùng template.
-\item
-  \textbf{Đồng thuận:} trên hồ sơ chung, Krippendorff α cho ``đúng dữ kiện'' là 0.50 khi tính cả
-  ba người. Cặp Nam--Phúc đạt 0.95, nhưng hai cặp có Khôi chỉ đạt
-  0.13 và 0.16. Với ``dễ hiểu'' và ``hữu ích'', α thấp hơn
-  nhiều, nghĩa là hai tiêu chí này mang tính chủ quan.
-\item
-  \textbf{Chất lượng chấm:} lần chấm đầu của hồ sơ 15--29 (Khôi) bị luật trong \texttt{configs/llm.yaml} gắn cờ: mọi nguồn nhận
-  cùng một bộ điểm và có nhiều lần cho ≥ 4 điểm ``đúng dữ kiện'' dù lời khuyên chứa số không có trong dữ kiện. Khối này
-  được Nam chấm lại, mỗi dòng đối chiếu \texttt{facts\_json}, và dòng nào ``đúng dữ kiện'' ≤ 3 đều chép câu sai vào \texttt{ghi\_chu}. Sau
-  khi chấm lại, 0 dòng bị cờ và bảng chính dùng 180 dòng. Phần của Khôi
-  còn lại là 5 hồ sơ chung, nên các cặp có Khôi (α ở trên) chỉ dựa trên 15 mục. Mẫu chấm nhỏ (≤ 50 hồ sơ mỗi nguồn)
-  nên chỉ dùng để xác nhận thứ tự, không dùng để so sánh sát nút.
-\end{itemize}
-
-\subsection{Tổng hợp}
-
-{\def\LTcaptype{none} % do not increment counter
-\begin{table*}[!htbp]
-\centering\small
-\begin{tabular}{@{}p{0.298\textwidth}p{0.323\textwidth}p{0.339\textwidth}@{}}
-\toprule
-Tiêu chí & Tốt hơn & Ghi chú \\
-\midrule
-Phân biệt (AUC) & ML (XGBoost, LightGBM) & BN-Expert-Mono kém 0.026; hơn FICO 0.022 \\
-Hiệu chỉnh & ML ≈ BN-Expert-Mono & Naive Bayes và TAN kém \\
-Thiếu thông tin ngẫu nhiên & \textbf{Họ Bayes} & XGBoost suy giảm mạnh nhất \\
-Thiếu biến mạnh nhất & ML/TAN & Cấu trúc BN-Expert thưa \\
-Dữ liệu ít & LR, Naive Bayes & BN-Expert cần nhiều dữ liệu; ràng buộc đơn điệu giúp đáng kể \\
-Ngành mới & Hầu hết ngang nhau & BN-Expert thất bại với trạng thái cha chưa gặp (``không đi làm'') \\
-Nhất quán tri thức & \textbf{BN-Expert-Mono} (trong các mô hình học) & Có lưu ý về biến phẳng và thâm niên \\
-Ổn định giải thích & NB, LR \textgreater{} \textbf{BN} \textgreater{} boosting & \\
-Chi phí & \textbf{BN}, LR & \\
-Suy luận ngược, what-if biến cố, giải thích nhân quả & \textbf{Chỉ BN} & Không có ở ML hộp đen (định tính) \\
-\bottomrule
-\end{tabular}
-\end{table*}
-}
-
-ML nhấn mạnh khả năng phân biệt, phù hợp khi mục tiêu chủ yếu là xếp hạng hồ sơ và dữ liệu đủ lớn để học các tương
-tác phi tuyến. XGBoost và LightGBM nên là mô hình tham chiếu cho độ phân biệt, còn BN-Expert-Mono phù hợp hơn khi cần
-giải thích, xử lý thiếu dữ liệu ngẫu nhiên, suy luận ngược và what-if.
-
-Hai hướng này không loại trừ nhau. ML có thể lọc danh sách rủi ro có độ phân biệt cao, sau đó BN-Expert-Mono diễn giải
-nguyên nhân, mô phỏng biến cố và đề xuất điều kiện cần đạt mục tiêu. Mô hình hợp nhất cần quy tắc ưu tiên rõ ràng: ưu
-tiên AUC cho xếp hạng, ưu tiên hiệu chỉnh và nhất quán tri thức cho tư vấn, đồng thời cảnh báo các trường hợp thiếu
-dữ liệu hoặc ngoài phân phối.
-
-Lời khuyên cho người dùng nên dựa trên kết quả của BN thay vì để LLM tự tính xác suất hoặc điểm. Template hoặc kết quả
-đã kiểm chứng là đường dự phòng; LLM chỉ diễn giải dữ kiện, đề xuất hành động cụ thể và nêu giới hạn. Cách này giữ
-phần tính toán thống kê trong mô hình, đồng thời cho phép ngôn ngữ tự nhiên được kiểm soát và dễ hiểu hơn.
-
-\section{Hệ thống demo và LLM diễn giải}
-
-\subsection{Kiến trúc}
-
-\begin{figure*}[!htbp]
-\centering
-\begin{minipage}{\textwidth}
-\fontsize{7}{8.5}\selectfont
-\begin{verbatim}
-Người dùng (form tiếng Việt, VND)
-   │  src/app/convert.py: VND → trạng thái BN (ngũ phân vị GSO 2024, DSTI, LTI – giả định quy đổi)
-   ▼
-BN-Expert-Mono (models/bn_expert_mono.json) ── suy luận xuôi: P(vỡ nợ) → điểm 300–850
-   │                                         ├─ đóng góp từng yếu tố (so với mức phổ biến)
-   │                                         ├─ suy luận ngược: phản thực do(), hậu nghiệm ngược
-   │                                         └─ what-if biến cố (nút tri thức)
-   ▼
-src/llm/facts.py: dữ kiện JSON (mọi con số do BN tính)
-   ▼
-LLMClient (Gemini / Groq / Ollama / template; cache) → lời khuyên → faithfulness.py kiểm tra số & hướng
-\end{verbatim}
-\end{minipage}
-\end{figure*}
-
-Hệ thống demo được thiết kế theo kiến trúc tách biệt rõ ràng giữa \textbf{tầng suy luận xác suất chính xác} và \textbf{tầng diễn đạt ngôn ngữ tự nhiên}, gồm bốn bước nối tiếp:
-
-\begin{enumerate}
-\def\labelenumi{\arabic{enumi}.}
-\tightlist
-\item
-  \textbf{Tiếp nhận và quy đổi đầu vào (\texttt{src/app/convert.py}).} Người dùng nhập hồ sơ bằng tiếng Việt theo đơn vị tiền tệ thực tế (triệu VND) trên ba nhóm thông tin: \emph{Nghề nghiệp}, \emph{Thu nhập \& gia đình} và \emph{Khoản vay \& tín dụng}. Các biến liên tục được quy đổi sang trạng thái rời rạc của Mạng Bayes: thu nhập bình quân đầu người của hộ được xếp vào năm nhóm dựa trên trung điểm giữa mức trung bình hai ngũ phân vị kề nhau của GSO KSMS 2024 (\emph{giả định} quy đổi do GSO không công bố cận phân vị); tỷ số trả góp trên thu nhập cá nhân (DSTI) và tổng dư nợ trên thu nhập năm (LTI) dùng ngưỡng nghiệp vụ cố định (\texttt{configs/discretize.yaml}); mức tự đánh giá lịch sử trả nợ và khu vực cư trú được ánh xạ sang ngũ phân vị điểm tín dụng ngoài và xếp hạng vùng của Home Credit (\emph{giả định}). Nếu người dùng chọn trạng thái không đi làm, cả ngành và thâm niên đều tự động gán về \texttt{not\_working}.
-\item
-  \textbf{Suy luận Mạng Bayes và đối sánh mô hình (\texttt{src/bn/}, \texttt{models/}).} Mô hình mặc định là \texttt{BN-Expert-Mono} (có thể chuyển sang \texttt{BN-Expert} trên thanh bên để quan sát tác động của ràng buộc đơn điệu). Từ tập bằng chứng hợp lệ, bộ suy luận chính xác tính xác suất vỡ nợ hậu nghiệm, quy đổi sang thang điểm 300--850, xác định mức đóng góp của từng yếu tố so với phân phối biên của quần thể, giải bài toán phản thực \texttt{do()} cùng hậu nghiệm ngược, đồng thời cập nhật phân phối khi kích hoạt các biến cố ở lớp tri thức. Để người dùng đối chiếu trực quan trên cùng một hồ sơ, hệ thống chấm song song bộ luật FICO tái hiện đề tài cũ (\texttt{src/baselines/fico.py}, AUC thực nghiệm 0.692) và mô hình hộp đen XGBoost trên cùng đầu vào rời rạc (\texttt{models/xgb\_disc.json}, AUC 0.731, so với 0.715 của \texttt{BN-Expert-Mono}).
-\item
-  \textbf{Đóng gói dữ kiện tất định (\texttt{src/llm/facts.py}).} Mọi đầu ra định lượng---điểm số, phân hạng rủi ro, xác suất vỡ nợ cá nhân và trung bình quần thể, danh sách trường chưa biết, ba yếu tố kéo điểm xuống mạnh nhất, ba yếu tố nâng điểm, biến động điểm what-if và các phương án cải thiện khả thi---được tổng hợp thành một cấu trúc JSON duy nhất làm nguồn sự thật cho bước sinh lời khuyên.
-\item
-  \textbf{Diễn giải bằng LLM và hậu kiểm tự động (\texttt{src/llm/client.py}, \texttt{src/llm/faithfulness.py}).} \texttt{LLMClient} gửi dữ kiện JSON tới nhà cung cấp được chọn (Gemini, Groq, Ollama hoặc mẫu tất định \texttt{template}), lưu đệm kết quả theo mã băm của prompt tại \texttt{.cache/llm/} và kiểm tra độ trung thành trước khi hiển thị lên giao diện.
-\end{enumerate}
-
-\subsection{Các màn hình}
-
-Giao diện ứng dụng (\texttt{src/app/streamlit\_app.py}) gồm thanh cài đặt bên trái---cho phép chọn mô hình Mạng Bayes, nguồn sinh lời khuyên và nạp nhanh bộ hơn 50 hồ sơ mẫu giả lập trong \texttt{data/samples/profiles.csv} (bao phủ đủ các nhóm ngành, người hưu trí/thất nghiệp, hồ sơ không nợ, hồ sơ trả góp nặng trên 40\% thu nhập và hồ sơ khuyết thông tin)---cùng biểu mẫu nhập liệu ba cột ở phần đầu trang. Điểm khác biệt cốt lõi so với biểu mẫu chấm điểm cứng là \textbf{mọi trường đầu vào đều có tùy chọn \emph{``Không rõ''}}: khi người dùng để trống nhiều thông tin, hệ thống vẫn tính được điểm hợp lệ nhờ Mạng Bayes lấy biên chính xác trên các biến ẩn theo phân phối xác suất, thay vì phải điền giá trị trung vị hay gán điểm trung tính tùy ý. Ngay dưới biểu mẫu, hộp mở rộng \emph{``Trạng thái BN sau quy đổi''} công khai toàn bộ trạng thái rời rạc và các giả định quy đổi để đảm bảo tính minh bạch.
-
-Kết quả phân tích được tổ chức thành sáu màn hình chuyên biệt:
-
-\begin{itemize}
-\tightlist
-\item
-  \textbf{Tab 1 -- Kết quả.} Màn hình tổng hợp điểm tín dụng (300--850), mức phân loại rủi ro, xác suất vỡ nợ ước tính và số ô nhập đang để \emph{Không rõ} (phần chú thích cho biết số nút Mạng Bayes tương ứng không có bằng chứng, vì một ô có thể ảnh hưởng 0--2 nút). Bảng đối sánh đặt kết quả của Mạng Bayes cạnh điểm FICO rule-based và XGBoost, đi kèm biểu đồ thanh ngang biểu diễn số điểm cộng/trừ của từng yếu tố so với một hồ sơ có cùng các đặc trưng khác nhưng yếu tố đó ở mức phổ biến trong quần thể.
-\end{itemize}
-
-\begin{figure}[!htbp]
-\centering
-\includegraphics[width=\linewidth]{figures/demo_01_ket_qua.png}
-\caption{Màn hình Kết quả: điểm tín dụng, đối sánh FICO/XGBoost và biểu đồ đóng góp từng yếu tố}
-\end{figure}
-
-\begin{itemize}
-\tightlist
-\item
-  \textbf{Tab 2 -- Đồ thị nhân quả.} Toàn bộ cấu trúc DAG 20 nút được trực quan hóa bằng Graphviz, phân biệt màu giữa 13 nút đầu vào học từ dữ liệu (xanh), 6 nút tri thức chuyên gia (cam) và nút đích Vỡ nợ (hồng cam; nút này cũng học từ dữ liệu, nên tổng cộng có 14 nút dữ liệu và 6 nút chuyên gia như ở Chương 2). Các nút đã có bằng chứng từ biểu mẫu được tô viền đậm, còn nhãn bên trong mỗi nút cập nhật trực tiếp trạng thái hoặc xác suất hậu nghiệm ứng với hồ sơ hiện tại, giúp người dùng theo dõi đường truyền tác động từ ngành nghề tới rủi ro vỡ nợ.
-\end{itemize}
-
-\begin{figure}[!htbp]
-\centering
-\includegraphics[width=\linewidth]{figures/demo_02_do_thi.png}
-\caption{Màn hình Đồ thị nhân quả với trạng thái bằng chứng (viền đậm) và xác suất hậu nghiệm trên từng nút}
-\end{figure}
-
-\begin{itemize}
-\tightlist
-\item
-  \textbf{Tab 3 -- Suy luận ngược.} Người dùng chọn mức điểm mục tiêu trên thanh trượt (400--800) để hệ thống duyệt lưới can thiệp \texttt{do()} trên 7 đòn bẩy có thể điều khiển (\texttt{configs/backward.yaml}) và liệt kê các phương án không bị trội có chi phí nỗ lực thấp nhất, hoặc thông báo mức điểm tối đa có thể đạt được nếu mục tiêu vượt quá giới hạn can thiệp ngắn và dài hạn. Phần dưới trình bày bảng \emph{điều kiện cần} theo suy luận Bayes ngược (kèm hệ số nâng \emph{lift}) đối với ba mục tiêu: không vỡ nợ, sở hữu nhà, hoặc sở hữu cả nhà và xe.
-\end{itemize}
-
-\begin{figure}[!htbp]
-\centering
-\includegraphics[width=\linewidth]{figures/demo_03_suy_luan_nguoc.png}
-\caption{Màn hình Suy luận ngược: phương án can thiệp phản thực do() và phân phối hậu nghiệm điều kiện cần}
-\end{figure}
-
-\begin{itemize}
-\tightlist
-\item
-  \textbf{Tab 4 -- What-if biến cố.} Màn hình cho phép bật giả lập các cú sốc ngoài dữ liệu lịch sử (mất việc, biến cố sức khỏe chi y tế lớn, lạm phát, kinh tế suy giảm, chi phí sinh hoạt tăng) để quan sát ngay mức sụt giảm điểm và xác suất hụt dòng tiền trung gian (trong thực nghiệm với \(\lambda = 0{,}3\), biến cố mất việc làm giảm trung bình -72 điểm và biến cố sức khỏe làm giảm -48 điểm ở nhóm đang đi làm). Riêng với hồ sơ khai báo không đi làm, hộp kiểm \emph{``Mất việc''} tự động bị khóa để ngăn bằng chứng bất khả (\(P(e) = 0\)) và giải thích rõ lý do trên giao diện.
-\end{itemize}
-
-\begin{figure}[!htbp]
-\centering
-\includegraphics[width=\linewidth]{figures/demo_04_what_if.png}
-\caption{Màn hình What-if biến cố: mô phỏng tác động của các cú sốc vĩ mô và cá nhân lên điểm tín dụng}
-\end{figure}
-
-\begin{itemize}
-\tightlist
-\item
-  \textbf{Tab 5 -- Lời khuyên (LLM).} Khi nhấn tạo tư vấn, hệ thống hiển thị văn bản bốn mục bằng tiếng Việt dễ hiểu cho người không chuyên, đi kèm thanh trạng thái hậu kiểm (\texttt{(đạt)\ Trung\ thành\ với\ dữ\ kiện} hoặc \texttt{(!)\ Có\ điểm\ chưa\ khớp\ dữ\ kiện}), thông tin nhà cung cấp/mô hình, tỷ lệ khớp số liệu và độ bao phủ dữ kiện. Người dùng hoặc kiểm thử viên có thể mở khung \emph{``Dữ kiện gửi cho LLM (JSON)''} ngay bên dưới để đối chiếu từng con số trong lời khuyên với đầu ra gốc của Mạng Bayes.
-\end{itemize}
-
-\begin{figure}[!htbp]
-\centering
-\includegraphics[width=\linewidth]{figures/demo_05_llm.png}
-\caption{Màn hình Lời khuyên LLM kèm nhãn kiểm tra độ trung thành tự động và dữ kiện JSON gốc}
-\end{figure}
-
-\begin{itemize}
-\tightlist
-\item
-  \textbf{Tab 6 -- Tri thức \& CPT.} Màn hình tra cứu phục vụ kiểm toán mô hình: cho phép chọn bất kỳ nút nào trong mạng để xem lớp thuộc tính (dữ liệu hay chuyên gia), danh sách nút cha, trích dẫn nguồn xây dựng CPT và bảng xác suất có điều kiện chi tiết (với các nút có kích thước bảng vừa phải). Cuối trang tổng hợp danh mục toàn bộ cạnh nhân quả kèm lý do/bằng chứng đã được nhóm phê duyệt và bảng đối chiếu nguyên lý giữa đề tài FICO rule-based cũ với Mạng Bayes hiện tại.
-\end{itemize}
-
-\begin{figure}[!htbp]
-\centering
-\includegraphics[width=\linewidth]{figures/demo_06_tri_thuc.png}
-\caption{Màn hình Tri thức \& CPT: tra cứu bảng xác suất có điều kiện, nguồn tri thức và lý do từng cạnh}
-\end{figure}
-
-\subsection{LLM diễn giải và kiểm tra độ trung thành}
-
-Nguy cơ lớn nhất khi tích hợp LLM vào hệ thống hỗ trợ quyết định tài chính là hiện tượng \textbf{ảo giác số liệu} (tự bịa xác suất, tính nhẩm sai chênh lệch điểm) hoặc diễn giải ngược chiều tác động nhân quả. Để kiểm soát rủi ro này, nhóm áp dụng nguyên tắc thiết kế xuyên suốt: \textbf{LLM không tự tính xác suất mà chỉ diễn đạt lại dữ kiện đã được Mạng Bayes tính sẵn}.
-
-Cụ thể, prompt hệ thống (\texttt{src/llm/prompt.py}) đặt sáu ràng buộc cứng: (1) chỉ sử dụng đúng các con số xuất hiện trong JSON dữ kiện, không tự ước lượng hay làm tròn khác đi; (2) không suy diễn nguyên nhân ngoài danh sách yếu tố đã cho và tuyệt đối không đề cập thuộc tính nhạy cảm (giới tính, dân tộc, tôn giáo); (3) trình bày tiếng Việt tôn trọng, ngắn gọn (không quá 220 từ); (4) tuân thủ đúng bốn mục tiêu đề in đậm gồm \textbf{Tóm tắt}, \textbf{Yếu tố chính}, \textbf{Nên làm gì}, \textbf{Lưu ý}; (5) phần khuyến nghị hành động chỉ được dựa trên danh sách \texttt{ke\_hoach} phản thực và kịch bản \texttt{what\_if} trong dữ kiện; (6) nêu rõ đây là mô hình minh họa học từ dữ liệu công khai, không phải quyết định cấp tín dụng chính thức.
-
-Sau khi LLM trả lời, mô-đun \texttt{src/llm/faithfulness.py} tự động kiểm tra từng văn bản trên ba tiêu chí định lượng:
-- \textbf{Độ chính xác con số (\texttt{number\_precision}):} tỷ lệ con số xuất hiện trong văn bản khớp với tập số liệu cho phép trích từ JSON dữ kiện (hỗ trợ cả định dạng dấu phẩy thập phân và dấu chấm phân tách hàng nghìn kiểu Việt Nam, đồng thời loại trừ các nhãn thứ tự như \emph{``kế hoạch 2''}, \emph{``phương án 1''} để tránh bắt nhầm).
-- \textbf{Độ bao phủ dữ kiện bắt buộc (\texttt{fact\_coverage}):} kiểm tra văn bản có nêu đầy đủ điểm số ước tính, mức phân hạng rủi ro và tên yếu tố kéo điểm xuống mạnh nhất (nếu hồ sơ có yếu tố bất lợi) hay không.
-- \textbf{Đúng hướng tác động (\texttt{direction\_ok}):} kiểm tra heuristic từng câu trong phần mô tả hiện trạng (trước mục khuyến nghị) nhằm phát hiện lỗi gọi nhầm yếu tố kéo điểm xuống thành \emph{``điểm mạnh / giúp tăng điểm''} hoặc ngược lại.
-
-Một lời khuyên chỉ được gắn nhãn \textbf{trung thành (\texttt{faithful})} khi đạt tuyệt đối cả ba tiêu chí trên. Để xác nhận bộ kiểm tra thực sự phát hiện được lỗi thay vì luôn cho qua, nhóm xây dựng thêm nguồn \textbf{đối chứng âm (\texttt{template\_corrupted})} bằng cách lấy lời khuyên chuẩn từ \texttt{template} rồi cố ý thay đổi điểm số và đảo ngược từ khóa hướng tác động của một yếu tố.
-
-\textbf{Bảng 10 -- Độ trung thành của lời khuyên LLM (kiểm tra tự động)}
-
-{\def\LTcaptype{none} % do not increment counter
-\begin{table*}[!htbp]
-\centering\small
-\begin{adjustbox}{max width=\textwidth}
-\begin{tabular}{@{}lrrrrrrrr@{}}
-\toprule
-provider & number\_precision & fact\_coverage & direction\_ok & faithful & latency\_s & n & n\_so\_ngoai\_du\_kien & n\_sai\_huong \\
-\midrule
-groq:gpt-oss-120b & 0.989 & 0.993 & 0.98 & 0.72 & 2.044 & 50 & 12 & 1 \\
-groq:qwen3.8-27b & 1 & 0.993 & 0.96 & 0.94 & 14.646 & 50 & 0 & 2 \\
-template & 1 & 1 & 1 & 1 & 0 & 50 & 0 & 0 \\
-template\_corrupted & 0.959 & 0.823 & 0.04 & 0 & 0 & 50 & 48 & 48 \\
-\bottomrule
-\end{tabular}
-\end{adjustbox}
-\end{table*}
-}
-
-\emph{number\_precision: tỷ lệ con số trong lời khuyên có trong dữ kiện BN cung cấp; fact\_coverage: tỷ lệ dữ kiện bắt buộc được nhắc; direction\_ok: không nói sai hướng tác động; faithful: đạt cả ba. n\_so\_ngoai\_du\_kien / n\_sai\_huong: số lời khuyên có ≥ 1 con số không có trong dữ kiện / nói sai hướng. template\_corrupted: đối chứng âm (cố ý sửa sai). latency\_s (giây) gồm cả thời gian chờ khi bị giới hạn tốc độ (HTTP 429) của gói miễn phí → không dùng để so tốc độ model.}
-
-Kết quả đánh giá tự động trên 50 hồ sơ kiểm thử (Bảng 10) xác nhận \texttt{template} đạt độ trung thành 100\%, trong khi đối chứng âm \texttt{template\_corrupted} giảm về 0\%, chứng minh bộ lọc bắt được hoàn toàn các ca sai lệch cố ý. Trên hai mô hình thực tế chạy qua Groq API, \texttt{qwen3.8-27b} đạt tỷ lệ trung thành 94\% (không bịa bất kỳ con số nào ngoài dữ kiện, chỉ có 2 trường hợp vướng cảnh báo hướng heuristic), vượt xa mô hình có quy mô tham số lớn hơn là \texttt{gpt-oss-120b} (72\%, do 12/50 lời khuyên tự thực hiện phép cộng trừ điểm dù prompt đã cấm). Từ bằng chứng thực nghiệm này, hệ thống chốt \texttt{qwen/qwen3.8-27b} làm mô hình Groq mặc định cho demo (\texttt{configs/llm.yaml}), đồng thời tự động chuyển về lời khuyên tất định \texttt{template} nếu gặp lỗi kết nối hoặc hết hạn mức truy cập sau khi đã thử lại (HTTP 429 retry).
-
-Vì quy tắc kiểm tra hướng \texttt{direction\_ok} dựa trên khớp từ khóa nên vẫn có giới hạn với câu ghép phức tạp, nhóm kết hợp thêm bước \textbf{đánh giá thủ công độc lập} của ba thành viên trên bộ 150 lời khuyên (\texttt{experiments/llm\_faithfulness/samples\_for\_rating.csv}, gồm 3 nguồn × 50 hồ sơ; mỗi người chấm 15 hồ sơ riêng và 5 hồ sơ chung để đo độ đồng thuận) theo thang điểm Rubric 1--5 (\texttt{docs/handoff/llm\_rating\_rubric.md}) trên ba khía cạnh: \emph{Đúng dữ kiện}, \emph{Dễ hiểu} và \emph{Hữu ích}.
-
-Kết quả chấm tay (điểm trung bình theo nguồn, độ đồng thuận Krippendorff α và kiểm tra chất lượng người chấm) nằm ở Bảng 11, mục 4.11.
-
-\subsection{Triển khai}
-
-Ứng dụng được đóng gói gọn nhẹ để vận hành hoàn toàn trên hạ tầng miễn phí mà \textbf{không cần tải tập dữ liệu gốc Home Credit} lên máy chủ (\texttt{docs/DEPLOY.md}). Toàn bộ tham số cần thiết cho suy luận trực tuyến đã được xuất sẵn ra định dạng văn bản JSON đặt trong thư mục \texttt{models/} (gồm \texttt{bn\_expert\_mono.json}, \texttt{bn\_expert.json}, \texttt{discretizer.json} và mô hình đối sánh \texttt{xgb\_disc.json} khoảng vài trăm KB), kết hợp cùng \texttt{configs/}, \texttt{knowledge\_base/} và \texttt{data/samples/profiles.csv}. Tệp phụ thuộc riêng \texttt{src/app/requirements.txt} chỉ giữ các thư viện phục vụ giao diện và suy luận nhẹ (\texttt{streamlit}, \texttt{numpy}, \texttt{pandas}, \texttt{pyyaml}, \texttt{altair}, \texttt{graphviz}, \texttt{xgboost}), loại bỏ các thư viện huấn luyện/kiểm định nặng như \texttt{lightgbm}, \texttt{optuna}, \texttt{shap} hay \texttt{pgmpy} để rút ngắn thời gian khởi tạo container.
-
-Hệ thống đã được triển khai trên \textbf{Streamlit Community Cloud} (Python 3.12, điểm vào \texttt{src/app/streamlit\_app.py}, hướng dẫn ở \texttt{docs/DEPLOY.md}), với Hugging Face Spaces làm phương án dự phòng. Về bảo mật, khóa API (\texttt{GROQ\_API\_KEY}, \texttt{GEMINI\_API\_KEY}) tuyệt đối không lưu trong mã nguồn hay lịch sử Git mà chỉ nạp qua biến môi trường \texttt{.env} khi chạy cục bộ hoặc qua kho \textbf{Secrets} (\texttt{st.secrets}) trên đám mây; khóa Gemini được truyền qua HTTP header \texttt{x-goog-api-key} thay vì gắn vào URL, và thông báo lỗi trên giao diện chỉ hiển thị loại sự cố mà không làm lộ thông tin xác thực. Ngay cả khi triển khai ở môi trường không cấu hình khóa API, toàn bộ sáu màn hình của demo vẫn hoạt động đầy đủ với chế độ lời khuyên \texttt{template}.
-
-Địa chỉ truy cập bản demo trực tuyến: \url{https://congnghetrithuccs230711ch-qqbq3en2jbwbtqmn8q54nj.streamlit.app/} (mã nguồn: \url{https://github.com/HiimDManh/cong_nghe_tri_thuc_CS2307.11.CH}). Ứng dụng tự cập nhật theo nhánh \texttt{main}; khi lâu không có người dùng, ứng dụng ngủ và cần khoảng một phút để khởi động lại.
-
-\section{Kết luận, hạn chế và hướng phát triển}
-
-\subsection{Kết luận}
-
-\begin{enumerate}
-\def\labelenumi{\arabic{enumi}.}
-\tightlist
-\item
-  \textbf{Đáp ứng đề bài.}
-
-  \begin{itemize}
-  \tightlist
-  \item
-    Xây dựng được Mạng Bayes cho chuỗi \texttt{Ngành\ →\ Thu\ nhập\ →\ Biến\ cố\ →\ Khả\ năng\ vỡ\ nợ} trên 307.511 hồ sơ thật.
-    Lớp tri thức được sinh từ số liệu chính thức của Việt Nam và quốc tế.
-  \item
-    Suy luận xuôi ra điểm 300--850.
-  \item
-    Suy luận ngược bằng ba công cụ: hậu nghiệm ngược, MAP, phản thực do() có chi phí.
-  \item
-    LLM diễn giải có kiểm tra độ trung thành tự động.
-  \item
-    Demo Streamlit có đồ thị nhân quả.
-  \end{itemize}
-\item
-  \textbf{So với ML hộp đen} (Chương 4). BN-Expert-Mono \emph{không} thắng về phân biệt: kém XGBoost
-  0.026 AUC, khác biệt có ý nghĩa thống kê. BN có lợi thế rõ ở:
-
-  \begin{itemize}
-  \tightlist
-  \item
-    chịu thiếu thông tin ngẫu nhiên;
-  \item
-    nhất quán với tri thức chuyên gia;
-  \item
-    ổn định giải thích (so với boosting);
-  \item
-    chi phí;
-  \item
-    các chức năng ML hộp đen không có: suy luận ngược, what-if biến cố, giải thích theo cấu trúc nhân quả.
-  \end{itemize}
-
-  BN thua ở ba điểm: dữ liệu ít, ngoại suy sang trạng thái chưa gặp, và thiếu biến mạnh nhất.
-\item
-  \textbf{So với đề tài FICO rule-based cũ.} BN-Expert-Mono hơn 0.022 AUC và hiệu chỉnh tốt hơn.
-  BN giữ được điểm mạnh của luật là tính nhất quán tri thức nhờ ràng buộc đơn điệu, đồng thời thêm ngành nghề, biến
-  cố, xử lý thiếu thông tin và suy luận ngược.
-\item
-  \textbf{Bài học về tri thức.}
-
-  \begin{itemize}
-  \tightlist
-  \item
-    Dữ liệu tín dụng chứa quan hệ ngược tri thức do thiên lệch chọn mẫu: DSTI và thu nhập liên hệ yếu, không đơn
-    điệu.
-  \item
-    Mô hình học thuần (kể cả LR) hấp thụ các quan hệ này. Tri thức chuyên gia đưa vào cấu trúc và ràng buộc giúp
-    chặn chúng mà không làm giảm độ chính xác (BN-Expert-Mono tốt hơn BN-Expert).
-  \item
-    Lịch sử tín dụng chi phối rủi ro. Vì vậy lời khuyên thực tế nhất từ suy luận ngược thường là cải thiện lịch sử
-    trả nợ và gắn bó công việc, hơn là chỉ tăng thu nhập hay giảm chi tiêu.
-  \end{itemize}
-\end{enumerate}
-
-\subsection{Hạn chế}
-
-\begin{itemize}
-\tightlist
-\item
-  \textbf{Dữ liệu.}
-
-  \begin{itemize}
-  \tightlist
-  \item
-    Home Credit không phải dữ liệu Việt Nam, không công bố đơn vị tiền tệ, và ẩn danh một phần ngành.
-  \item
-    Quy đổi VND sang ngũ phân vị trong demo là xấp xỉ (\emph{giả định}).
-  \end{itemize}
-\item
-  \textbf{Giả định của lớp tri thức.} Các hệ số noisy-OR, đệm tài sản, hệ số thâm niên, λ và chi phí đòn bẩy không có dữ
-  liệu kiểm chứng. Calibrated noisy-OR làm AUC giảm nhẹ (0.7168 → 0.7146) do phải cắt
-  p0.
-\item
-  \textbf{CPT dạng bảng.} Nút Vỡ nợ nhiều cha nên cần nhiều dữ liệu và không ngoại suy được sang trạng thái chưa gặp. Ví
-  dụ: nhóm ``không đi làm'' khi bị loại khỏi dữ liệu học.
-\item
-  \textbf{Cấu trúc thưa.} Khi thiếu điểm tín dụng ngoài, BN kém ML vì các biến khác chỉ tác động gián tiếp.
-\item
-  \textbf{Ràng buộc đơn điệu chưa đủ.} Chỉ áp cho DSTI và lịch sử tín dụng; thâm niên vẫn còn vi phạm. Một số biến không có
-  tác động trong BN do d-separation (LTI, tra cứu tín dụng).
-\item
-  \textbf{LLM.} Bộ kiểm tra hướng tác động là heuristic. LLM thật vẫn tự tính thêm số dù bị cấm (gpt-oss-120b trung thành
-  72\%). Hướng cải tiến: tự động chuyển về template, hoặc yêu cầu LLM viết lại, khi
-  bộ kiểm tra không đạt. Chỉ thử hai model trên một nhà cung cấp; chấm tay còn ít người.
-\item
-  \textbf{Công bằng.} Không dùng giới tính hay hôn nhân, nhưng ngành, nghề và vùng có thể tương quan với thuộc tính nhạy
-  cảm. Nhóm chưa đo các chỉ số công bằng.
-\end{itemize}
-
-\subsection{Hướng phát triển}
-
-\begin{enumerate}
-\def\labelenumi{\arabic{enumi}.}
-\tightlist
-\item
-  \textbf{CPT tham số hóa} (noisy-OR/noisy-MAX, logistic CPD) cho nút nhiều cha: giảm số tham số, ngoại suy tốt hơn, hợp
-  với dữ liệu ít.
-\item
-  \textbf{Mở rộng ràng buộc đơn điệu} (thâm niên, thu nhập) và học cấu trúc có ràng buộc tri thức chặt hơn.
-\item
-  \textbf{Học tham số lớp tri thức (λ, noisy-OR)} từ dữ liệu có biến cố thật, ví dụ dữ liệu vay theo thời gian hoặc dữ
-  liệu khảo sát hộ gia đình.
-\item
-  \textbf{Dữ liệu tín dụng Việt Nam và thu nhập theo ngành của GSO} để thay các xấp xỉ.
-\item
-  \textbf{Kết hợp:} ML để xếp hạng, BN để tư vấn, what-if và suy luận ngược. Kiểm tra nhất quán giữa hai mô hình.
-\item
-  \textbf{Đánh giá công bằng} (demographic parity, equalized odds) theo vùng, ngành, nhóm tuổi.
-\end{enumerate}
+\textbf{Hướng phát triển.} CPT tham số hóa (noisy-OR, logistic CPD) cho nút nhiều cha; mở rộng ràng buộc đơn điệu sang thâm niên; học λ từ dữ liệu có biến cố thật; dùng dữ liệu tín dụng và thu nhập theo ngành của Việt Nam; đánh giá công bằng theo vùng, ngành và tuổi.
 
 \section*{Tài liệu tham khảo}
 
-\textbf{Dữ liệu và tri thức}
-1. Home Credit Group. \emph{Home Credit Default Risk} (Kaggle competition), 2018. https://www.kaggle.com/competitions/home-credit-default-risk
-2. Hofmann, H. \emph{Statlog (German Credit Data)}. UCI Machine Learning Repository / OpenML \texttt{credit-g}.
-3. World Bank. \emph{World Development Indicators} (FP.CPI.TOTL.ZG, SL.UEM.TOTL.ZS, NY.GDP.MKTP.KD.ZG). https://data.worldbank.org/
-4. WHO. \emph{Global Health Observatory -- SDG 3.8.2 catastrophic health spending}. https://ghoapi.azureedge.net/api/
-5. Tổng cục Thống kê (NSO). \emph{Thông cáo báo chí kết quả Khảo sát mức sống dân cư năm 2024}, 05/2025. https://nso.gov.vn/tin-tuc-thong-ke/2025/05/thong-cao-bao-chi-ket-qua-khao-sat-muc-song-dan-cu-nam-2024/
-6. FCA. \emph{FG17/2 -- FPC recommendation on loan to income ratios in mortgage lending}. https://www.fca.org.uk/publications/finalised-guidance/fg17-2-fpc-recommendation-loan-income-ratios-mortgage-lending
-7. ECB. \emph{Macroprudential Bulletin} 2023 (borrower-based measures). https://www.ecb.europa.eu/pub/financial-stability/macroprudential-bulletin/focus/2023/html/ecb.mpbu202307\_focus2.en.html
-8. myFICO. \emph{What's in my FICO Scores}. https://www.myfico.com/credit-education/whats-in-your-credit-score
-9. United Nations. \emph{ISIC Rev.4}; ILO. \emph{ISCO-08}.
-
-\textbf{Phương pháp}
-
 \begin{enumerate}
 \def\labelenumi{\arabic{enumi}.}
-\setcounter{enumi}{9}
 \tightlist
 \item
-  Pearl, J. \emph{Causality}, 2nd ed., Cambridge University Press, 2009. (Can thiệp do(), graph surgery)
+  Home Credit Group. \emph{Home Credit Default Risk}, Kaggle, 2018.
+\item
+  Hofmann, H. \emph{Statlog (German Credit Data)}. UCI Machine Learning Repository.
+\item
+  World Bank. \emph{World Development Indicators}. https://data.worldbank.org/
+\item
+  WHO. \emph{Global Health Observatory, SDG 3.8.2 catastrophic health spending}.
+\item
+  Tổng cục Thống kê. \emph{Kết quả Khảo sát mức sống dân cư năm 2024}, 2025.
+\item
+  FCA. \emph{FG17/2: FPC recommendation on loan to income ratios in mortgage lending}, 2017.
+\item
+  HCSF. \emph{Décision D-HCSF-2021-7}, 2021; Eesti Pank. \emph{Decree No.~17}, 2025.
+\item
+  myFICO. \emph{What's in my FICO Scores}.
+\item
+  Pearl, J. \emph{Causality}, 2nd ed., Cambridge University Press, 2009.
 \item
   Koller, D., Friedman, N. \emph{Probabilistic Graphical Models}, MIT Press, 2009.
 \item
-  Cestnik, B. Estimating probabilities: a crucial task in machine learning. \emph{ECAI}, 1990. (m-estimate)
+  Cestnik, B. Estimating probabilities: a crucial task in machine learning. \emph{ECAI}, 1990.
 \item
-  Friedman, N., Geiger, D., Goldszmidt, M. Bayesian network classifiers. \emph{Machine Learning} 29, 1997. (TAN)
+  Friedman, N., Geiger, D., Goldszmidt, M. Bayesian network classifiers. \emph{Machine Learning} 29, 1997.
 \item
-  DeLong, E. R. et al.~Comparing the areas under two or more correlated ROC curves. \emph{Biometrics} 44, 1988;
-  Sun, X., Xu, W. Fast implementation of DeLong's algorithm. \emph{IEEE SPL} 21, 2014.
+  DeLong, E. R. et al.~Comparing the areas under two or more correlated ROC curves. \emph{Biometrics} 44, 1988.
 \item
   Nadeau, C., Bengio, Y. Inference for the generalization error. \emph{Machine Learning} 52, 2003.
 \item
-  Lundberg, S. M. et al.~From local explanations to global understanding with explainable AI for trees.
-  \emph{Nature Machine Intelligence} 2, 2020. (TreeSHAP)
+  Lundberg, S. M. et al.~From local explanations to global understanding with explainable AI for trees. \emph{Nature Machine Intelligence} 2, 2020.
 \item
   Ankan, A., Textor, J. pgmpy: a Python toolkit for Bayesian networks. \emph{JMLR} 25, 2024.
 \item

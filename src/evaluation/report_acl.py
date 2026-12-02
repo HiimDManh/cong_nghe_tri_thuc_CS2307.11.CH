@@ -1,4 +1,4 @@
-"""Bản báo cáo theo template ACL: reports/report.md -> reports/acl/ (main.tex + acl.sty + hình), biên dịch XeLaTeX.
+"""Bản báo cáo RÚT GỌN theo template ACL: reports/chapters/acl_abstract.md + acl_body.md -> reports/acl/ (main.tex + acl.sty + hình), biên dịch XeLaTeX.
 
 Cần `pip install -r requirements-report.txt` (pypandoc_binary, kèm pandoc). Không sinh số mới: chỉ đổi định dạng
 report.md (đã ghép từ chương + bảng do script sinh) và tóm tắt `reports/chapters/acl_abstract.md`.
@@ -17,7 +17,7 @@ from src.evaluation.report import render
 ACL = path("reports", "acl")
 
 PREAMBLE = r"""% !TEX program = xelatex
-% SINH TỰ ĐỘNG bởi `python -m src.cli report_acl` từ reports/report.md – KHÔNG sửa tay.
+% SINH TỰ ĐỘNG bởi `python -m src.cli report_acl` từ reports/chapters/acl_*.md – KHÔNG sửa tay.
 % Overleaf: Menu -> Compiler = XeLaTeX. Template: https://github.com/acl-org/acl-style-files
 \documentclass[11pt]{article}
 \usepackage[final]{acl}
@@ -137,7 +137,8 @@ def build() -> None:
     key = json.loads(path("reports", "results", "key_numbers.json").read_text(encoding="utf-8"))
     missing: list[str] = []
     abstract = render(path("reports", "chapters", "acl_abstract.md").read_text(encoding="utf-8"), key, missing)
-    md = _md_body(path("reports", "report.md").read_text(encoding="utf-8"))
+    # Bản rút gọn ~8 trang (acl_body.md); bản đầy đủ vẫn là reports/report.md
+    md = _md_body(render(path("reports", "chapters", "acl_body.md").read_text(encoding="utf-8"), key, missing))
     md_ref = md[md.index("## Tài liệu tham khảo"):]
     md_main = md[:md.index("## Tài liệu tham khảo")]
     args = ["--columns=10000", "--shift-heading-level-by=-1", "--wrap=preserve"]
