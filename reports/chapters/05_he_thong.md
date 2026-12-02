@@ -1,6 +1,5 @@
 ## 5. Hệ thống demo và LLM diễn giải
 
-<!-- Ghi chú: Sau khi deploy xong (28/11), điền đường dẫn công khai của ứng dụng vào mục 5.4. -->
 
 ### 5.1. Kiến trúc
 ```
@@ -76,6 +75,6 @@ Kết quả chấm tay (điểm trung bình theo nguồn, độ đồng thuận 
 ### 5.4. Triển khai
 Ứng dụng được đóng gói gọn nhẹ để vận hành hoàn toàn trên hạ tầng miễn phí mà **không cần tải tập dữ liệu gốc Home Credit** lên máy chủ (`docs/DEPLOY.md`). Toàn bộ tham số cần thiết cho suy luận trực tuyến đã được xuất sẵn ra định dạng văn bản JSON đặt trong thư mục `models/` (gồm `bn_expert_mono.json`, `bn_expert.json`, `discretizer.json` và mô hình đối sánh `xgb_disc.json` khoảng vài trăm KB), kết hợp cùng `configs/`, `knowledge_base/` và `data/samples/profiles.csv`. Tệp phụ thuộc riêng `src/app/requirements.txt` chỉ giữ các thư viện phục vụ giao diện và suy luận nhẹ (`streamlit`, `numpy`, `pandas`, `pyyaml`, `altair`, `graphviz`, `xgboost`), loại bỏ các thư viện huấn luyện/kiểm định nặng như `lightgbm`, `optuna`, `shap` hay `pgmpy` để rút ngắn thời gian khởi tạo container.
 
-Hệ thống được chuẩn bị để triển khai trên **Streamlit Community Cloud** (Python 3.12, điểm vào `src/app/streamlit_app.py`, hướng dẫn ở `docs/DEPLOY.md`), với Hugging Face Spaces làm phương án dự phòng. Về bảo mật, khóa API (`GROQ_API_KEY`, `GEMINI_API_KEY`) tuyệt đối không lưu trong mã nguồn hay lịch sử Git mà chỉ nạp qua biến môi trường `.env` khi chạy cục bộ hoặc qua kho **Secrets** (`st.secrets`) trên đám mây; khóa Gemini được truyền qua HTTP header `x-goog-api-key` thay vì gắn vào URL, và thông báo lỗi trên giao diện chỉ hiển thị loại sự cố mà không làm lộ thông tin xác thực. Ngay cả khi triển khai ở môi trường không cấu hình khóa API, toàn bộ sáu màn hình của demo vẫn hoạt động đầy đủ với chế độ lời khuyên `template`.
+Hệ thống đã được triển khai trên **Streamlit Community Cloud** (Python 3.12, điểm vào `src/app/streamlit_app.py`, hướng dẫn ở `docs/DEPLOY.md`), với Hugging Face Spaces làm phương án dự phòng. Về bảo mật, khóa API (`GROQ_API_KEY`, `GEMINI_API_KEY`) tuyệt đối không lưu trong mã nguồn hay lịch sử Git mà chỉ nạp qua biến môi trường `.env` khi chạy cục bộ hoặc qua kho **Secrets** (`st.secrets`) trên đám mây; khóa Gemini được truyền qua HTTP header `x-goog-api-key` thay vì gắn vào URL, và thông báo lỗi trên giao diện chỉ hiển thị loại sự cố mà không làm lộ thông tin xác thực. Ngay cả khi triển khai ở môi trường không cấu hình khóa API, toàn bộ sáu màn hình của demo vẫn hoạt động đầy đủ với chế độ lời khuyên `template`.
 
-<!-- Điền link sau khi deploy (28/11): Địa chỉ truy cập bản demo trực tuyến: https://...streamlit.app -->
+Địa chỉ truy cập bản demo trực tuyến: <https://congnghetrithuccs230711ch-qqbq3en2jbwbtqmn8q54nj.streamlit.app/> (mã nguồn: <https://github.com/HiimDManh/cong_nghe_tri_thuc_CS2307.11.CH>). Ứng dụng tự cập nhật theo nhánh `main`; khi lâu không có người dùng, ứng dụng ngủ và cần khoảng một phút để khởi động lại.

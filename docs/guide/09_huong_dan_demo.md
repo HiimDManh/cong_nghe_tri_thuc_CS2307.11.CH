@@ -11,7 +11,7 @@
 ## 1. Chuẩn bị
 
 ### 1.1. Trước buổi báo cáo một ngày
-- [ ] Mở link demo trên Streamlit Cloud (điền link vào đây khi deploy xong: `https://…streamlit.app`) và nạp thử
+- [ ] Mở link demo trên Streamlit Cloud <https://congnghetrithuccs230711ch-qqbq3en2jbwbtqmn8q54nj.streamlit.app/> và nạp thử
       hồ sơ "Nhân viên bán hàng trẻ (TP.HCM)". Kết quả phải là **573 điểm**, mức **Kém**.
 - [ ] Trên Streamlit Cloud, mục *Secrets* có `GROQ_API_KEY`, và `LLM_PROVIDER = "groq"`. Nhóm **không** dùng Gemini
       khi demo, vì model Gemini mới chưa được nhóm tự kiểm.

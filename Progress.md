@@ -51,8 +51,8 @@
 - Demo chưa deploy (cần tài khoản – Phúc); Ch.5.4 đã sửa thành "chuẩn bị triển khai", còn chờ link.
 
 ## Tiếp theo (02/12 – ngày nộp)
-1. **Deploy** Streamlit Cloud (cần tài khoản Phúc, Secrets `GROQ_API_KEY`, `docs/DEPLOY.md`) → điền link Ch.5.4 + mục 1.1 hướng dẫn demo; nếu không kịp: demo chạy máy Mạnh.
-2. Phúc ghép slide 1–18 (9–15 từ `khoi_slides_9_15.md`); xuất PDF/PPTX ngoài git.
+1. ✅ Deploy: https://congnghetrithuccs230711ch-qqbq3en2jbwbtqmn8q54nj.streamlit.app/ (tự cập nhật theo `main`); link đã vào Ch.5.4 + hướng dẫn demo. Repo đổi tên `HiimDManh/cong_nghe_tri_thuc_CS2307.11.CH` (public).
+2. Slide `docs/Project6_MangBayes_19Slides_Nhom_V4.pptx` (ignored): Mạnh rà 02/12 – số khớp Bảng 1–9; cần sửa slide 17 (Bảng 11 cũ) và nhãn '3/13 ô' ở slide 16.
 3. Tập dượt demo theo `docs/guide/09_huong_dan_demo.md`; nộp báo cáo `reports/report.md`.
 4. Hạn chế còn lại (ghi khi bị hỏi): Khôi vẫn lệch ở hồ sơ chung 46/48/49 (α Khôi–Nam 0,13) – không chấm thay; Gemini chưa kiểm (không có key).
 
@@ -72,3 +72,4 @@
 - 01/12 – Nam chấm lại LLM 15–29 (45 dòng, có ghi chú) → `cli rating` + `eval tables` + `report`; sửa đoạn 'Chất lượng chấm' Ch.4.11. Số bảng 11 đổi so với bản 30/11.
 - 02/12 – Rà nhánh: chỉ `Nam-onMac` có mới (4 commit 01/12); kiểm số bảng 11 + ghi chú template; merge ff vào `main`, 33 test pass.
 - 02/12 – Làm thay Khôi: AppTest QA #1–6, F(a) Groq thật, đóng #7, slide 9–15 + câu phản biện; sửa văn mẫu what-if = 0 điểm (+test, 34 pass); push `main`.
+- 02/12 – Điền link deploy (Ch.5.4, hướng dẫn demo), ghép lại report; rà slide V4 đối chiếu Bảng 1–11.
