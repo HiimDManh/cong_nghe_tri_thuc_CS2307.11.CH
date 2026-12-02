@@ -1,0 +1,2 @@
+# Chỉ cần để dựng bản báo cáo ACL (python -m src.cli report_acl); không cài trên Streamlit Cloud.
+pypandoc_binary>=1.13

@@ -48,7 +48,7 @@ def main() -> None:
     utf8_stdout()
     kf = path("reports", "results", "key_numbers.json")
     key = json.loads(kf.read_text(encoding="utf-8")) if kf.exists() else {}
-    chapters = sorted(path("reports", "chapters").glob("*.md"))
+    chapters = sorted(path("reports", "chapters").glob("[0-9]*.md"))  # acl_*.md chỉ dùng cho bản ACL
     missing: list[str] = []
     parts = ["<!-- SINH TỰ ĐỘNG bởi `python -m src.cli report` từ reports/chapters/*.md + reports/results/. "
              "Sửa văn bản trong reports/chapters/, KHÔNG sửa file này. -->"]

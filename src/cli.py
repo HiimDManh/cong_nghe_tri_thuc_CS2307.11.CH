@@ -10,7 +10,8 @@
     python -m src.cli llm      # đánh giá độ trung thành của lời khuyên LLM -> experiments/llm_faithfulness/
     python -m src.cli rating   # tổng hợp chấm tay lời khuyên LLM của nhóm -> experiments/llm_rating/
     python -m src.cli report   # ghép chương + bảng số liệu -> reports/report.md
-    python -m src.cli app      # chạy Streamlit demo
+    python -m src.cli report_acl  # report.md -> reports/acl/main.tex (template ACL, XeLaTeX; cần requirements-report.txt)
+    python -m src.cli app     # chạy Streamlit demo
 """
 from __future__ import annotations
 
@@ -23,7 +24,7 @@ from src.common import load_config, path, set_seed, utf8_stdout
 
 def main(argv: list[str] | None = None) -> None:
     parser = argparse.ArgumentParser(prog="src.cli")
-    parser.add_argument("step", choices=["data", "eda", "knowledge", "dag", "train", "tune", "eval", "llm", "rating", "report", "app"])
+    parser.add_argument("step", choices=["data", "eda", "knowledge", "dag", "train", "tune", "eval", "llm", "rating", "report", "report_acl", "app"])
     parser.add_argument("extra", nargs="*", help="eval: tên thí nghiệm")
     args = parser.parse_args(argv)
     utf8_stdout()
@@ -70,6 +71,10 @@ def main(argv: list[str] | None = None) -> None:
         from src.evaluation.report import main as build_report
 
         build_report()
+    elif args.step == "report_acl":
+        from src.evaluation.report_acl import main as build_acl
+
+        build_acl()
     elif args.step == "dag":
         from src.bn.structure import main as dag
 

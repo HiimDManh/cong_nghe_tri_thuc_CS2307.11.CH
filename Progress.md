@@ -53,8 +53,9 @@
 ## Tiếp theo (02/12 – ngày nộp)
 1. ✅ Deploy: https://congnghetrithuccs230711ch-qqbq3en2jbwbtqmn8q54nj.streamlit.app/ (tự cập nhật theo `main`); link đã vào Ch.5.4 + hướng dẫn demo. Repo đổi tên `HiimDManh/cong_nghe_tri_thuc_CS2307.11.CH` (public).
 2. Slide `docs/Project6_MangBayes_19Slides_Nhom_V4.pptx` (ignored): Mạnh rà 02/12 – số khớp Bảng 1–9; cần sửa slide 17 (Bảng 11 cũ) và nhãn '3/13 ô' ở slide 16.
-3. Tập dượt demo theo `docs/guide/09_huong_dan_demo.md`; nộp báo cáo `reports/report.md`.
-4. Hạn chế còn lại (ghi khi bị hỏi): Khôi vẫn lệch ở hồ sơ chung 46/48/49 (α Khôi–Nam 0,13) – không chấm thay; Gemini chưa kiểm (không có key).
+3. Báo cáo ACL: `reports/acl/` (main.tex + acl.sty + figures) → tải lên Overleaf, Compiler = XeLaTeX; **chưa biên dịch thử trên máy** (không có LaTeX) – kiểm lỗi trên Overleaf.
+4. Tập dượt demo theo `docs/guide/09_huong_dan_demo.md`; nộp báo cáo `reports/report.md`.
+5. Hạn chế còn lại (ghi khi bị hỏi): Khôi vẫn lệch ở hồ sơ chung 46/48/49 (α Khôi–Nam 0,13) – không chấm thay; Gemini chưa kiểm (không có key).
 
 ## Nhật ký
 - 22/11 – G1 khởi tạo (`9d038ab`, `fc70414`, `d69f56a`); G2 tri thức & dữ liệu, DAG (`3c08196`).
@@ -73,3 +74,4 @@
 - 02/12 – Rà nhánh: chỉ `Nam-onMac` có mới (4 commit 01/12); kiểm số bảng 11 + ghi chú template; merge ff vào `main`, 33 test pass.
 - 02/12 – Làm thay Khôi: AppTest QA #1–6, F(a) Groq thật, đóng #7, slide 9–15 + câu phản biện; sửa văn mẫu what-if = 0 điểm (+test, 34 pass); push `main`.
 - 02/12 – Điền link deploy (Ch.5.4, hướng dẫn demo), ghép lại report; rà slide V4 đối chiếu Bảng 1–11.
+- 02/12 – Bản báo cáo template ACL: `src/evaluation/report_acl.py` (pandoc, bảng → table*/p{}, hình, tóm tắt từ key_numbers), `cli report_acl`; tick TASKS.
