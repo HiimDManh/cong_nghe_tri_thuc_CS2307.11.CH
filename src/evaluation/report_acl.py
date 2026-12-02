@@ -120,7 +120,14 @@ def _figures(tex: str) -> str:
     tex = re.sub(r"\\pandocbounded\{\\includegraphics\[[^\]]*\]\{([^}]*)\}\}",
                  r"\\includegraphics[width=\\linewidth]{\1}", tex)
     tex = re.sub(r"\\includegraphics\[[^\]]*\]\{", r"\\includegraphics[width=\\linewidth]{", tex)
-    return re.sub(r"\\begin\{figure\}(?!\[)", r"\\begin{figure}[!htbp]", tex)
+    tex = re.sub(r"\\begin\{figure\}(?!\[)", r"\\begin{figure}[!htbp]", tex)
+    # Sơ đồ ASCII (verbatim) rộng hơn 1 cột -> hình toàn trang, chữ 7pt (dòng ≤ ~125 ký tự vừa \textwidth)
+    return re.sub(r"\\begin\{verbatim\}(.*?)\\end\{verbatim\}",
+                  lambda m: ("\\begin{figure*}[!htbp]\n\\centering\n\\begin{minipage}{\\textwidth}\n"
+                             "\\fontsize{7}{8.5}\\selectfont\n\\begin{verbatim}" + m.group(1) +
+                             "\\end{verbatim}\n\\end{minipage}\n\\end{figure*}"
+                             if max(map(len, m.group(1).splitlines()), default=0) > 45 else m.group(0)),
+                  tex, flags=re.S)
 
 
 def build() -> None:

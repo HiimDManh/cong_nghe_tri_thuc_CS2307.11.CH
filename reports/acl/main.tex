@@ -1359,6 +1359,10 @@ phần tính toán thống kê trong mô hình, đồng thời cho phép ngôn n
 
 \subsection{Kiến trúc}
 
+\begin{figure*}[!htbp]
+\centering
+\begin{minipage}{\textwidth}
+\fontsize{7}{8.5}\selectfont
 \begin{verbatim}
 Người dùng (form tiếng Việt, VND)
    │  src/app/convert.py: VND → trạng thái BN (ngũ phân vị GSO 2024, DSTI, LTI – giả định quy đổi)
@@ -1372,6 +1376,8 @@ src/llm/facts.py: dữ kiện JSON (mọi con số do BN tính)
    ▼
 LLMClient (Gemini / Groq / Ollama / template; cache) → lời khuyên → faithfulness.py kiểm tra số & hướng
 \end{verbatim}
+\end{minipage}
+\end{figure*}
 
 Hệ thống demo được thiết kế theo kiến trúc tách biệt rõ ràng giữa \textbf{tầng suy luận xác suất chính xác} và \textbf{tầng diễn đạt ngôn ngữ tự nhiên}, gồm bốn bước nối tiếp:
 
