@@ -16,7 +16,8 @@ from src.evaluation.report import render
 
 ACL = path("reports", "acl")
 
-PREAMBLE = r"""% SINH TỰ ĐỘNG bởi `python -m src.cli report_acl` từ reports/report.md – KHÔNG sửa tay.
+PREAMBLE = r"""% !TEX program = xelatex
+% SINH TỰ ĐỘNG bởi `python -m src.cli report_acl` từ reports/report.md – KHÔNG sửa tay.
 % Overleaf: Menu -> Compiler = XeLaTeX. Template: https://github.com/acl-org/acl-style-files
 \documentclass[11pt]{article}
 \usepackage[final]{acl}

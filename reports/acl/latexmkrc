@@ -1,0 +1,2 @@
+# Overleaf/latexmk: biên dịch bằng XeLaTeX (tiếng Việt + ký tự Unicode)
+$pdf_mode = 5;
